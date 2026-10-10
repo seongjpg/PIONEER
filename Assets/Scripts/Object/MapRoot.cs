@@ -1,7 +1,6 @@
 // 역할: 맵 프리팹의 루트로서 GridObject를 등록하고, 배치 반영과 런 상태 저장·복원을 맡는다.
 // 의존: MapGrid, PlacementInventory, GridObject, PlaceableTile, Grid·Tilemap
 // MapLoader가 Instantiate하며, 배치 명령은 이 클래스를 통해서만 맵을 바꾼다.
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -14,47 +13,131 @@ namespace Pioneer.Objects
         [SerializeField] private Grid _grid;
         [SerializeField] private Tilemap _objectTilemap;
         [SerializeField] private PlacementInventory _inventory;
+        [SerializeField] private BoundsInt _cellBounds;
 
         private MapGrid _mapGrid;
         private readonly List<GridObject> _objects = new List<GridObject>();
+        private readonly HashSet<Vector3Int> _playerPlacedCells = new HashSet<Vector3Int>();
 
-        public MapGrid MapGrid => _mapGrid;
+        // 타일 오브젝트가 MapRoot.Awake보다 먼저 초기화될 수 있어 처음 접근할 때 만든다
+        public MapGrid MapGrid
+        {
+            get
+            {
+                if (_mapGrid == null) _mapGrid = new MapGrid(_grid, _objectTilemap, _cellBounds);
+                return _mapGrid;
+            }
+        }
         public PlacementInventory Inventory => _inventory;
 
         // MapGrid 생성과 참조 캐싱
-        private void Awake() { }
+        private void Awake()
+        {
+            _ = MapGrid;
+        }
 
         // 오브젝트를 등록한다
-        public void Register(GridObject gridObject) => throw new NotImplementedException();
+        public void Register(GridObject gridObject)
+        {
+            if (!_objects.Contains(gridObject)) _objects.Add(gridObject);
+        }
 
         // 오브젝트 등록을 해제한다
-        public void Unregister(GridObject gridObject) => throw new NotImplementedException();
+        public void Unregister(GridObject gridObject)
+        {
+            _objects.Remove(gridObject);
+        }
 
         // 해당 칸에 배치 오브젝트를 놓는다
-        public bool TryPlace(PlaceableTile tile, Vector3Int cell) => throw new NotImplementedException();
+        public bool TryPlace(PlaceableTile tile, Vector3Int cell)
+        {
+            //if (tile == null || !MapGrid.CanPlace(cell)) return false;
+            //if (!_inventory.TryConsume(tile)) return false;
+
+            // SetTile 안에서 ObjectTile.StartUp이 IsPlacedByPlayer를 묻기 때문에 먼저 기록한다
+            _playerPlacedCells.Add(cell);
+            _objectTilemap.SetTile(cell, tile);
+            return true;
+        }
 
         // 해당 칸의 배치 오브젝트를 제거한다
-        public bool TryRemove(Vector3Int cell, out PlaceableTile removedTile) => throw new NotImplementedException();
+        public bool TryRemove(Vector3Int cell, out PlaceableTile removedTile)
+        {
+            removedTile = null;
+            if (!_playerPlacedCells.Contains(cell)) return false;
+
+            removedTile = _objectTilemap.GetTile<PlaceableTile>(cell);
+            ClearPlayerCell(cell);
+            if (removedTile != null) _inventory.Refund(removedTile);
+            return true;
+        }
 
         // 배치 오브젝트를 다른 칸으로 옮긴다
-        public bool TryMove(Vector3Int fromCell, Vector3Int toCell) => throw new NotImplementedException();
+        public bool TryMove(Vector3Int fromCell, Vector3Int toCell)
+        {
+            if (!_playerPlacedCells.Contains(fromCell) || !MapGrid.CanPlace(toCell)) return false;
+
+            PlaceableTile tile = _objectTilemap.GetTile<PlaceableTile>(fromCell);
+            if (tile == null) return false;
+
+            ClearPlayerCell(fromCell);
+            _playerPlacedCells.Add(toCell);
+            _objectTilemap.SetTile(toCell, tile);
+            return true;
+        }
 
         // 해당 칸에 놓인 오브젝트가 플레이어 배치인지 반환한다
-        public bool IsPlacedByPlayer(Vector3Int cell) => throw new NotImplementedException();
+        public bool IsPlacedByPlayer(Vector3Int cell)
+        {
+            return _playerPlacedCells.Contains(cell);
+        }
 
         // 플레이어가 배치한 오브젝트를 모두 제거한다
-        public void RemoveAllPlaced() => throw new NotImplementedException();
+        public void RemoveAllPlaced()
+        {
+            foreach (Vector3Int cell in new List<Vector3Int>(_playerPlacedCells))
+            {
+                ClearPlayerCell(cell);
+            }
+            _inventory.ResetAll();
+        }
 
         // 런 시작 전 모든 오브젝트 상태를 저장한다
-        public void SaveRunState() => throw new NotImplementedException();
+        public void SaveRunState()
+        {
+            for (int i = 0; i < _objects.Count; i++) _objects[i].SaveRunState();
+        }
 
         // 런 종료 후 모든 오브젝트 상태를 복원한다
-        public void RestoreRunState() => throw new NotImplementedException();
+        public void RestoreRunState()
+        {
+            for (int i = 0; i < _objects.Count; i++) _objects[i].RestoreRunState();
+        }
 
         // 신호를 맵의 다른 오브젝트들에 전달한다
-        public void BroadcastSignal(GridObject sender) => throw new NotImplementedException();
+        public void BroadcastSignal(GridObject sender)
+        {
+            for (int i = 0; i < _objects.Count; i++)
+            {
+                if (_objects[i] != sender) _objects[i].ReceiveSignal(sender);
+            }
+        }
 
         // 카메라 맞춤용 맵 영역을 반환한다
-        public Bounds GetWorldBounds() => throw new NotImplementedException();
+        public Bounds GetWorldBounds()
+        {
+            Vector3 min = _grid.CellToWorld(_cellBounds.min);
+            Vector3 max = _grid.CellToWorld(_cellBounds.max);
+            Bounds bounds = new Bounds();
+            bounds.SetMinMax(Vector3.Min(min, max), Vector3.Max(min, max));
+            return bounds;
+        }
+
+        // 플레이어 배치 칸을 비운다 (타일을 지우면 생성된 오브젝트도 함께 파괴된다)
+        private void ClearPlayerCell(Vector3Int cell)
+        {
+            _playerPlacedCells.Remove(cell);
+            _objectTilemap.SetTile(cell, null);
+        }
     }
 }

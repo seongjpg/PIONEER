@@ -14,7 +14,11 @@ namespace Pioneer.Ball
         public bool IsTemporary => _isTemporary;
 
         // 방향과 일시 여부로 이동 방식을 만든다
-        public BallMovement(Vector2Int direction, bool isTemporary) { }
+        public BallMovement(Vector2Int direction, bool isTemporary)
+        {
+            _direction = direction;
+            _isTemporary = isTemporary;
+        }
 
         // 영구 직진 이동을 만든다
         public static BallMovement Straight(Vector2Int direction) { return new BallMovement(direction, false); }

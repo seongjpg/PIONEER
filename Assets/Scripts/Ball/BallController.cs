@@ -14,8 +14,8 @@ namespace Pioneer.Ball
     public class BallController : MonoBehaviour
     {
         [SerializeField] private BallView _view;
-        [SerializeField] private float _cellsPerSecond;
-        [SerializeField] private int _deathEffectSteps;
+        [SerializeField] private float _cellsPerSecond = 7.5f;
+        [SerializeField] private int _deathEffectSteps = 25;
 
         private Rigidbody2D _rigidbody;
         private BallModel _model;
@@ -38,64 +38,229 @@ namespace Pioneer.Ball
         public BallModel Model => _model;
         public bool IsRunning => _isRunning;
 
+        // 한 FixedUpdate 스텝에 움직이는 거리 (칸 크기 1 기준)
+        private float StepDistance => _cellsPerSecond * Time.fixedDeltaTime;
+        private bool HasPendingChange => _pendingMovementChanger != null || _pendingStateChanger != null;
+
         // Rigidbody2D 캐싱과 Model 생성
-        private void Awake() { }
+        private void Awake()
+        {
+            _rigidbody = GetComponent<Rigidbody2D>();
+            if (_rigidbody != null) Debug.Log("rigidbody 등록!");
+            _rigidbody.bodyType = RigidbodyType2D.Kinematic;
+            _rigidbody.useFullKinematicContacts = true;
+            _model = new BallModel();
+        }
 
         // Model 이벤트 구독
-        private void OnEnable() { }
+        private void OnEnable()
+        {
+            _model.StarCollected += HandleStarCollected;
+            _model.Died += HandleDied;
+            _model.Cleared += HandleCleared;
+        }
 
         // Model 이벤트 구독 해제
-        private void OnDisable() { }
+        private void OnDisable()
+        {
+            _model.StarCollected -= HandleStarCollected;
+            _model.Died -= HandleDied;
+            _model.Cleared -= HandleCleared;
+        }
 
         // 현재 이동으로 한 스텝 움직이고, 정렬·사망 연출 대기 스텝을 센다
-        private void FixedUpdate() { }
+        private void FixedUpdate()
+        {
+            if (!_isRunning || _isPaused) return;
+
+            if (_isDying)
+            {
+                _deathStepsRemaining--;
+                if (_deathStepsRemaining <= 0) FinishDeath();
+                return;
+            }
+
+            // 정렬이 끝난 스텝에는 스냅·적용 후 바뀐 이동으로 이어서 움직여 멈칫거림을 없앤다
+            if (HasPendingChange && _alignStepsRemaining <= 0)
+            {
+                ApplyPendingChange();
+                if (!_isRunning || _isDying) return;
+            }
+
+            if (_currentMovement == null) return;
+
+            Vector2 delta = (Vector2)_currentMovement.Direction * StepDistance;
+            _rigidbody.MovePosition(_rigidbody.position + delta);
+            if (HasPendingChange) _alignStepsRemaining--;
+        }
 
         // 닿은 오브젝트의 두 인터페이스와 스냅 위치를 보관하고 정렬 대기 스텝을 정한다
-        private void OnTriggerEnter2D(Collider2D other) { }
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (!_isRunning || _isDying || _currentMovement == null) return;
+            if (!other.TryGetComponent(out IBallMovementChanger movementChanger)) return;
+            other.TryGetComponent(out IBallStateChanger stateChanger);
+
+            if (HasPendingChange)
+            {
+                Debug.LogWarning($"[BallController] 정렬 중에 새 오브젝트({other.name})에 닿아 이전 대기를 덮어씁니다.");
+            }
+
+            _pendingMovementChanger = movementChanger;
+            _pendingStateChanger = stateChanger;
+            _pendingSnapPosition = GetSnapPosition(other.transform.position, movementChanger.IsSolid);
+            _alignStepsRemaining = CalculateAlignSteps(_pendingSnapPosition);
+        }
 
         // 맵 좌표계와 스폰 칸을 정하고 공을 그 자리에 둔다
-        public void SetSpawn(MapGrid mapGrid, Vector3Int spawnCell) { }
+        public void SetSpawn(MapGrid mapGrid, Vector3Int spawnCell)
+        {
+            _mapGrid = mapGrid;
+            _spawnPosition = mapGrid.CellToWorldCenter(spawnCell);
+            Teleport(_spawnPosition);
+        }
 
         // 별을 초기화하고 출발 방향으로 공을 출발시킨다
-        public void Launch(Vector2Int direction) { }
+        public void Launch(Vector2Int direction)
+        {
+            if (_isRunning) return;
+
+            _model.ResetStars();
+            ClearMotionState();
+            _currentMovement = BallMovement.Straight(direction);
+            _isRunning = true;
+        }
 
         // 공을 멈추고 이동 기록을 비운 뒤 스폰 위치로 되돌린다
-        public void Stop() { }
+        public void Stop()
+        {
+            _isRunning = false;
+            _isDying = false;
+            ClearMotionState();
+            Teleport(_spawnPosition);
+            if (_view != null) _view.SetVisible(true);
+        }
 
         // 일시정지 여부를 바꾼다
-        public void SetPaused(bool paused) { }
+        public void SetPaused(bool paused)
+        {
+            _isPaused = paused;
+        }
 
         // 새 이동의 영구·일시 여부에 따라 교체 또는 일시 진입을 고른다
-        private void ApplyMovement(BallMovement next) { }
+        private void ApplyMovement(BallMovement next)
+        {
+            if (next == null || next == _currentMovement) return;
+
+            if (next.IsTemporary) PushTemporaryMovement(next);
+            else ReplaceMovement(next);
+        }
 
         // 현재 이동을 영구 교체한다
-        private void ReplaceMovement(BallMovement next) { }
+        private void ReplaceMovement(BallMovement next)
+        {
+            _currentMovement = next;
+        }
 
         // 현재 이동을 보관하고 일시 이동에 들어간다
-        private void PushTemporaryMovement(BallMovement next) { }
+        private void PushTemporaryMovement(BallMovement next)
+        {
+            _suspendedMovements.Push(_currentMovement);
+            _currentMovement = next;
+        }
 
         // 일시 이동을 끝내고 보관해 둔 이동으로 돌아간다
-        private void PopTemporaryMovement() { }
+        private void PopTemporaryMovement()
+        {
+            if (_suspendedMovements.Count > 0) _currentMovement = _suspendedMovements.Pop();
+        }
 
         // 속도와 칸 중앙까지 남은 거리로 정렬 대기 스텝 수를 계산한다
-        private int CalculateAlignSteps(Vector3 snapPosition) { return 0; }
+        private int CalculateAlignSteps(Vector3 snapPosition)
+        {
+            Vector2 toSnap = (Vector2)snapPosition - _rigidbody.position;
+            float distance = Vector2.Dot(toSnap, _currentMovement.Direction);
+            return distance <= 0f ? 0 : Mathf.FloorToInt(distance / StepDistance);
+        }
 
         // 막는 오브젝트면 앞 칸 중앙, 아니면 오브젝트 칸 중앙을 스냅 위치로 반환한다
-        private Vector3 GetSnapPosition(Vector3 targetPosition, bool isSolid) { return Vector3.zero; }
+        private Vector3 GetSnapPosition(Vector3 targetPosition, bool isSolid)
+        {
+            Vector3Int targetCell = _mapGrid.WorldToCell(targetPosition);
+            if (!isSolid) return _mapGrid.CellToWorldCenter(targetCell);
+
+            Vector3Int back = (Vector3Int)_currentMovement.Direction;
+            return _mapGrid.CellToWorldCenter(targetCell - back);
+        }
 
         // 정렬이 끝나면 스냅 후 상태 변경, 이동 변경 순서로 적용한다
-        private void ApplyPendingChange() { }
+        private void ApplyPendingChange()
+        {
+            IBallMovementChanger movementChanger = _pendingMovementChanger;
+            IBallStateChanger stateChanger = _pendingStateChanger;
+            ClearPending();
+            Teleport(_pendingSnapPosition);
+
+            if (stateChanger != null) stateChanger.ApplyState(_model);
+
+            // 상태 변경으로 사망·클리어가 났으면 이동은 바꾸지 않는다
+            if (!_isRunning || _isDying) return;
+
+            if (movementChanger != null) ApplyMovement(movementChanger.CreateMovement(_currentMovement));
+        }
 
         // Model의 별 획득을 View 연출로 전달한다
-        private void HandleStarCollected(int tier) { }
+        private void HandleStarCollected(int tier)
+        {
+            if (_view != null) _view.PlayStarCollected(tier);
+        }
 
         // Model의 사망을 받아 이동을 멈추고 사망 연출을 시작한다
-        private void HandleDied() { }
+        private void HandleDied()
+        {
+            _isDying = true;
+            _deathStepsRemaining = _deathEffectSteps;
+            ClearPending();
+            if (_view != null) _view.PlayDeath();
+        }
 
         // 사망 연출 스텝이 끝나면 Died를 알려 InGameManager가 정지하게 한다
-        private void FinishDeath() { }
+        private void FinishDeath()
+        {
+            _isDying = false;
+            Died?.Invoke();
+        }
 
         // Model의 클리어를 받아 공을 멈추고 알린다
-        private void HandleCleared() { }
+        private void HandleCleared()
+        {
+            _isRunning = false;
+            ClearPending();
+            Cleared?.Invoke();
+        }
+
+        // 대기 중인 정렬 정보를 비운다
+        private void ClearPending()
+        {
+            _pendingMovementChanger = null;
+            _pendingStateChanger = null;
+            _alignStepsRemaining = 0;
+        }
+
+        // 이동·일시 이동·정렬 대기를 모두 비운다
+        private void ClearMotionState()
+        {
+            ClearPending();
+            _suspendedMovements.Clear();
+            _currentMovement = null;
+        }
+
+        // 물리 보간 없이 공을 즉시 옮긴다
+        private void Teleport(Vector3 position)
+        {
+
+            _rigidbody.position = position;
+            transform.position = position;
+        }
     }
 }
