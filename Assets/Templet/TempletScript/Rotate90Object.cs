@@ -1,5 +1,5 @@
 // 역할: 공 방향 전환 오브젝트, 공의 방향을 90도로 전환시킨다.
-// 의존: GridObject(상속), BallMovement
+// 의존: GridObject(상속)
 // 템플릿 스크립트 입니다.
 
 using UnityEngine;
@@ -13,22 +13,20 @@ namespace Pioneer.Templet
     {
         [SerializeField] private bool clockwise = true;
 
-        public override bool IsSolid => true;
-
         public override BallMovement CreateMovement(BallMovement current){
             var direction = current.Direction;
 
             if (clockwise){
-                // 시계 방향 90도
+                // "/" 형태 
                 return BallMovement.Straight(
-                    new(direction.y, -direction.x)
+                    new Vector2Int(direction.y, direction.x)
                 );
             }
             else
             {
-                // 반시계 방향 90도
+                // "\" 형태
                 return BallMovement.Straight(
-                    new(-direction.y, direction.x)
+                    new Vector2Int(-direction.y, -direction.x)
                 );
             }
         }
