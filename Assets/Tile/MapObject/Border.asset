@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Border
   m_EditorClassIdentifier: 
   _sprite: {fileID: 0}
-  _objectPrefab: {fileID: 0}
+  _objectPrefab: {fileID: -2398273559443956597, guid: 46216ec1bb6a35745a897b3c7a493428, type: 3}

@@ -1,6 +1,6 @@
-// 역할: InGame 씬의 모든 View 입력을 InGameManager·PlacementController에 전달하고 상태를 화면에 반영한다.
+﻿// 역할: InGame 씬의 모든 View 입력을 InGameManager·PlacementController에 전달하고 상태를 화면에 반영한다.
 // 의존: InGameManager, MapLoader, PlacementController, InGameInputRouter, 각 View, MapRoot·PlacementInventory·PlaceableTile(Objects), GameManager
-// 비고: InGame 씬의 유일한 UI Controller다. 클리어는 지금 로그만 남기며 ClearView는 아직 열지 않는다.
+// 비고: InGame 씬의 유일한 UI Controller다. 볼륨 값은 PauseView 안의 VolumeSettingsView에서 받아 GameManager에 넘긴다.
 using Pioneer.Objects;
 using UnityEngine;
 
@@ -40,9 +40,9 @@ namespace Pioneer.UI
             {
                 _pauseView.ResumeClicked += HandleResumeClicked;
                 _pauseView.ExitClicked += HandleExitClicked;
-                _pauseView.MasterVolumeChanged += HandleMasterVolumeChanged;
-                _pauseView.SfxVolumeChanged += HandleSfxVolumeChanged;
-                _pauseView.BgmVolumeChanged += HandleBgmVolumeChanged;
+                _pauseView.Volume.MasterVolumeChanged += HandleMasterVolumeChanged;
+                _pauseView.Volume.SfxVolumeChanged += HandleSfxVolumeChanged;
+                _pauseView.Volume.BgmVolumeChanged += HandleBgmVolumeChanged;
             }
 
             if (_clearView != null)
@@ -71,9 +71,9 @@ namespace Pioneer.UI
             {
                 _pauseView.ResumeClicked -= HandleResumeClicked;
                 _pauseView.ExitClicked -= HandleExitClicked;
-                _pauseView.MasterVolumeChanged -= HandleMasterVolumeChanged;
-                _pauseView.SfxVolumeChanged -= HandleSfxVolumeChanged;
-                _pauseView.BgmVolumeChanged -= HandleBgmVolumeChanged;
+                _pauseView.Volume.MasterVolumeChanged -= HandleMasterVolumeChanged;
+                _pauseView.Volume.SfxVolumeChanged -= HandleSfxVolumeChanged;
+                _pauseView.Volume.BgmVolumeChanged -= HandleBgmVolumeChanged;
             }
 
             if (_clearView != null)
@@ -112,19 +112,20 @@ namespace Pioneer.UI
             _hudView.SetMapLabel(_mapLoader.CurrentWorld, _mapLoader.CurrentMapIndex);
         }
 
-        // 상태에 맞춰 실행 버튼·목록 활성 여부를 바꾼다
+        // 상태에 맞춰 실행 버튼·목록 활성 여부를 바꾸고, 편집 상태로 돌아오면 클리어 창을 닫는다
         private void HandleStateChanged(InGameState state)
         {
             bool canEdit = state.CanEditPlacement;
             _runPanelView.SetRunning(!canEdit);
             _runPanelView.SetEditInteractable(canEdit);
             _objectListView.SetInteractable(canEdit);
+            if (canEdit && _clearView != null) _clearView.Hide();
         }
 
-        // 클리어를 기록한다 (ClearView는 다음 단계에서 연결)
+        // 클리어 창을 연다 (월드의 마지막 맵이면 다음 맵 버튼을 숨김)
         private void HandleCleared()
         {
-            Debug.Log("[InGame] 클리어! 정지 버튼을 눌러 편집으로 돌아가기.");
+            if (_clearView != null) _clearView.Show(_mapLoader.HasNextMap());
         }
 
         // 남은 수량을 목록에 반영한다
@@ -169,12 +170,19 @@ namespace Pioneer.UI
             _inGameManager.ResetPlacements();
         }
 
-        // 일시정지 버튼 처리: 공·입력을 멈추고 창을 연다
+        // 일시정지 버튼 처리: 공·입력을 멈추고, pauseview의 volume 창에 현재 volume을 반영한 뒤 창을 연다
         private void HandlePauseClicked()
         {
             _inGameManager.SetPaused(true);
             _inputRouter.SetEnabled(false);
-            if (_pauseView != null) _pauseView.SetVisible(true);
+            if (_pauseView == null) return;
+
+            GameManager gameManager = GameManager.Instance;
+            if (gameManager != null && gameManager.Settings != null)
+            {
+                _pauseView.Volume.SetVolumes(gameManager.Settings.MasterVolume, gameManager.Settings.SfxVolume, gameManager.Settings.BgmVolume);
+            }
+            _pauseView.SetVisible(true);
         }
 
         // 재개 버튼 처리
@@ -219,10 +227,17 @@ namespace Pioneer.UI
             _inGameManager.GoToNextMap();
         }
 
-        // 월드로 나가기 버튼 처리
+        // 월드로 나가기 버튼 처리 (GameManager가 없는 현재는 창을 닫고 편집 상태로 돌아간다)
         private void HandleExitToWorldClicked()
         {
-            _inGameManager.ExitToMapSelect();
+            if (GameManager.Instance != null)
+            {
+                _inGameManager.ExitToMapSelect();
+                return;
+            }
+
+            Debug.Log("[InGame] GameManager가 없어 월드로 나갈 수 없어 편집 상태로 복귀");
+            _inGameManager.Stop();
         }
     }
 }
