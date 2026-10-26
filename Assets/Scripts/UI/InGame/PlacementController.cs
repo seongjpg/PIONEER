@@ -1,6 +1,6 @@
-// 역할: 탭·드래그·길게 누름 입력을 배치·제거·위치 변경 명령으로 바꿔 실행한다.
-// 의존: InGameInputRouter(구독), CameraController(좌표 변환), IPlacementCommand·PlaceCommand·RemoveCommand·MoveCommand, MapRoot·PlaceableTile(Objects)
-// 비고: 편집 상태에서만 동작하며, 제거·이동 가능 여부는 MapRoot가 플레이어 배치 칸인지로 판정한다. 실행 취소 이력은 두지 않는다.
+﻿// 역할: 탭·드래그·길게 누름 입력을 배치·제거·위치 변경 명령으로 바꿔 실행한다.
+// 의존: InGameInputRouter(구독), CameraController(좌표 변환), InGameManager, IPlacementCommand·Place·Remove·Move·SetDirectionCommand, MapRoot·PlaceableTile(Objects)
+// 비고: 편집 상태에서만 동작한다. 스폰 칸 탭은 출발 방향 회전으로 고정되며, 스폰 칸 배치 금지는 MapGrid.CanPlace가 판정한다.
 using System;
 using Pioneer.Objects;
 using UnityEngine;
@@ -12,6 +12,7 @@ namespace Pioneer.UI
     {
         [SerializeField] private InGameInputRouter _inputRouter;
         [SerializeField] private CameraController _cameraController;
+        [SerializeField] private InGameManager _inGameManager;
 
         private MapRoot _map;
         private PlaceableTile _selectedTile;
@@ -85,12 +86,18 @@ namespace Pioneer.UI
             if (_isEditable && _map != null) _map.RemoveAllPlaced();
         }
 
-        // 맵 탭: 플레이어가 놓은 칸이면 제거, 오브젝트를 선택 중이면 배치
+        // 맵 탭: 스폰 칸(공이 놓인 위치)이면 방향 회전, 플레이어가 놓은 칸이면 제거, 오브젝트를 선택 중이면 배치
         private void HandleMapTapped(Vector2 screenPosition)
         {
             if (!_isEditable || _map == null) return;
 
             Vector3Int cell = ScreenToCell(screenPosition);
+            if (_map.MapGrid.IsSpawnCell(cell))
+            {
+                Execute(new SetDirectionCommand(_inGameManager));
+                return;
+            }
+
             if (_map.IsPlacedByPlayer(cell))
             {
                 Execute(new RemoveCommand(cell));

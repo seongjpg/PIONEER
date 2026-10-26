@@ -1,4 +1,4 @@
-// 역할: (월드, 맵) 쌍으로 맵을 생성하고, 공을 스폰 좌표로 옮기고, 카메라를 맞춘다.
+﻿// 역할: (월드, 맵) 쌍으로 맵을 생성하고, 공을 스폰 좌표로 옮기고, 카메라를 맞춘다.
 // 의존: GameManager(MapContainer 조회), MapContainer·MapEntry, MapRoot(Objects), BallController(Ball), CameraController
 // GameManager가 없는 현재 상황에 대응하는 임시스크립트. 인스펙터의 대체 MapContainer를 쓰며, 공은 씬에 미리 둔 오브젝트를 참조한다.
 using System;
@@ -54,7 +54,8 @@ namespace Pioneer.UI
             CurrentWorld = worldIndex;
             CurrentMapIndex = mapIndex;
 
-            PlaceBall(_currentMap, entry.SpawnCell);
+            _currentMap.MapGrid.SetSpawnCell(entry.SpawnCell);
+            PlaceBall(_currentMap);
             if (_cameraController != null) _cameraController.FocusOn(_currentMap.GetWorldBounds());
             MapLoaded?.Invoke(_currentMap);
         }
@@ -79,10 +80,10 @@ namespace Pioneer.UI
             _currentMap = null;
         }
 
-        // 스폰 칸 좌표로 공을 옮긴다
-        private void PlaceBall(MapRoot map, Vector3Int spawnCell)
+        // MapGrid의 스폰 칸으로 공을 옮긴다
+        private void PlaceBall(MapRoot map)
         {
-            if (_ball != null) _ball.SetSpawn(map.MapGrid, spawnCell);
+            if (_ball != null) _ball.SetSpawn(map.MapGrid, map.MapGrid.SpawnCell);
         }
     }
 }

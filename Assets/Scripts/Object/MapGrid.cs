@@ -1,6 +1,6 @@
-// 역할: 칸 좌표와 월드 좌표를 변환하고 배치 가능한 칸인지 판정한다.
+﻿// 역할: 칸 좌표와 월드 좌표를 변환하고 배치 가능한 칸인지 판정한다.
 // 의존: Grid, Tilemap
-// MapRoot가 생성해 보유하는 순수 클래스. 맵 범위는 MapRoot가 인스펙터 값으로 넘긴다.
+// MapRoot가 생성해 보유하는 순수 클래스. 맵 범위는 MapRoot가, 스폰 칸은 MapLoader로부터 받으며, 이후 스폰 칸 정보는 이 클래스만 가진다.
 
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -13,6 +13,8 @@ namespace Pioneer.Objects
         private readonly Grid _grid;
         private readonly Tilemap _objectTilemap;
         private readonly BoundsInt _cellBounds;
+        private Vector3Int _spawnCell;
+        private bool _hasSpawnCell;
 
         // 맵의 Grid, 오브젝트 Tilemap, 칸 범위를 받아 만든다
         public MapGrid(Grid grid, Tilemap objectTilemap, BoundsInt cellBounds)
@@ -23,6 +25,20 @@ namespace Pioneer.Objects
         }
 
         public BoundsInt CellBounds => _cellBounds;
+        public Vector3Int SpawnCell => _spawnCell;
+
+        // 공의 스폰 칸을 정한다 (이 칸은 배치 불가, 탭하면 방향 회전)
+        public void SetSpawnCell(Vector3Int cell)
+        {
+            _spawnCell = cell;
+            _hasSpawnCell = true;
+        }
+
+        // 칸이 공의 스폰 칸인지 반환한다
+        public bool IsSpawnCell(Vector3Int cell)
+        {
+            return _hasSpawnCell && cell == _spawnCell;
+        }
 
         // 칸 좌표를 칸 중앙의 월드 좌표로 바꾼다
         public Vector3 CellToWorldCenter(Vector3Int cell)
@@ -42,10 +58,10 @@ namespace Pioneer.Objects
             return _cellBounds.Contains(cell);
         }
 
-        // 칸이 맵 안이고 비어 있어 배치할 수 있는지 반환한다
+        // 칸이 스폰칸이 아니고, 맵 안이고 비어 있어 배치할 수 있는지 반환한다
         public bool CanPlace(Vector3Int cell)
         {
-            return IsInside(cell) && !_objectTilemap.HasTile(cell);
+            return IsInside(cell) && !IsSpawnCell(cell) && !_objectTilemap.HasTile(cell);
         }
     }
 }

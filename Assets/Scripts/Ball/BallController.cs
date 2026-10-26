@@ -1,4 +1,4 @@
-// 역할: 공을 현재 이동 방식(BallMovement)대로 움직이고, 오브젝트 접촉 시 정렬 후 상태·이동 변경을 적용하며, 사망 시 연출 후 정지를 요청한다.
+﻿// 역할: 공을 현재 이동 방식(BallMovement)대로 움직이고, 오브젝트 접촉 시 정렬 후 상태·이동 변경을 적용하며, 사망 시 연출 후 정지를 요청한다.
 // 의존: BallModel, BallView, BallMovement, MapGrid·IBallMovementChanger·IBallStateChanger
 // 정렬·사망 연출 대기는 FixedUpdate 스텝 수로 세며, 사망·클리어는 이벤트로 InGameManager에 알린다.
 using System;
@@ -22,6 +22,7 @@ namespace Pioneer.Ball
         private BallMovement _currentMovement;
         private readonly Stack<BallMovement> _suspendedMovements = new Stack<BallMovement>();
         private Vector3 _spawnPosition;
+        private Vector2Int _facing = Vector2Int.down;
         private IBallMovementChanger _pendingMovementChanger;
         private IBallStateChanger _pendingStateChanger;
         private Vector3 _pendingSnapPosition;
@@ -34,8 +35,33 @@ namespace Pioneer.Ball
         public event Action Cleared;
         public event Action Died;
 
-        public BallModel Model => _model;
+        // 실행 순서와 상관없이 쓸 수 있도록 처음 접근할 때 만든다
+        public BallModel Model
+        {
+            get
+            {
+                if (_model == null) _model = new BallModel();
+                return _model;
+            }
+        }
+
         public bool IsRunning => _isRunning;
+
+        // 처음 접근할 때 Rigidbody2D를 캐싱하고 Kinematic·보간으로 설정한다
+        private Rigidbody2D Rigid
+        {
+            get
+            {
+                if (_rigidbody == null)
+                {
+                    _rigidbody = GetComponent<Rigidbody2D>();
+                    _rigidbody.bodyType = RigidbodyType2D.Kinematic;
+                    _rigidbody.useFullKinematicContacts = true;
+                    _rigidbody.interpolation = RigidbodyInterpolation2D.Interpolate;
+                }
+                return _rigidbody;
+            }
+        }
 
         // 한 FixedUpdate 스텝에 움직이는 거리 (칸 크기 1 기준)
         private float StepDistance => _cellsPerSecond * Time.fixedDeltaTime;
@@ -44,27 +70,24 @@ namespace Pioneer.Ball
         // Rigidbody2D 캐싱과 Model 생성
         private void Awake()
         {
-            _rigidbody = GetComponent<Rigidbody2D>();
-            if (_rigidbody != null) Debug.Log("rigidbody 등록!");
-            _rigidbody.bodyType = RigidbodyType2D.Kinematic;
-            _rigidbody.useFullKinematicContacts = true;
-            _model = new BallModel();
+            _ = Rigid;
+            _ = Model;
         }
 
         // Model 이벤트 구독
         private void OnEnable()
         {
-            _model.StarCollected += HandleStarCollected;
-            _model.Died += HandleDied;
-            _model.Cleared += HandleCleared;
+            Model.StarCollected += HandleStarCollected;
+            Model.Died += HandleDied;
+            Model.Cleared += HandleCleared;
         }
 
         // Model 이벤트 구독 해제
         private void OnDisable()
         {
-            _model.StarCollected -= HandleStarCollected;
-            _model.Died -= HandleDied;
-            _model.Cleared -= HandleCleared;
+            Model.StarCollected -= HandleStarCollected;
+            Model.Died -= HandleDied;
+            Model.Cleared -= HandleCleared;
         }
 
         // 현재 이동으로 한 스텝 움직이고, 정렬·사망 연출 대기 스텝을 센다
@@ -89,7 +112,7 @@ namespace Pioneer.Ball
             if (_currentMovement == null) return;
 
             Vector2 delta = (Vector2)_currentMovement.Direction * StepDistance;
-            _rigidbody.MovePosition(_rigidbody.position + delta);
+            Rigid.MovePosition(Rigid.position + delta);
             if (HasPendingChange) _alignStepsRemaining--;
         }
 
@@ -102,7 +125,7 @@ namespace Pioneer.Ball
 
             if (HasPendingChange)
             {
-                Debug.LogWarning($"[BallController] 정렬 중에 새 오브젝트({other.name})에 닿아 이전 대기를 덮어씁니다.");
+                Debug.LogWarning($"[BallController] 정렬 중에 새 오브젝트({other.name})에 닿아 이전 대기를 덮음.");
             }
 
             _pendingMovementChanger = movementChanger;
@@ -119,25 +142,37 @@ namespace Pioneer.Ball
             Teleport(_spawnPosition);
         }
 
-        // 별을 초기화하고 출발 방향으로 공을 출발시킨다
+        // 편집 중 표시할 출발 방향을 정하고 화살표를 갱신한다
+        public void SetFacing(Vector2Int direction)
+        {
+            _facing = direction;
+            if (!_isRunning && _view != null) _view.ShowDirection(_facing);
+        }
+
+        // 별을 초기화하고 출발 방향으로 공을 출발시킨다 (런 중에는 화살표를 숨긴다)
         public void Launch(Vector2Int direction)
         {
             if (_isRunning) return;
 
-            _model.ResetStars();
+            Model.ResetStars();
             ClearMotionState();
             _currentMovement = BallMovement.Straight(direction);
             _isRunning = true;
+            if (_view != null) _view.HideDirection();
         }
 
-        // 공을 멈추고 이동 기록을 비운 뒤 스폰 위치로 되돌린다
+        // 공을 멈추고 이동 기록을 비운 뒤 스폰 위치로 되돌리고 화살표를 다시 보인다
         public void Stop()
         {
             _isRunning = false;
             _isDying = false;
             ClearMotionState();
             Teleport(_spawnPosition);
-            if (_view != null) _view.SetVisible(true);
+            if (_view != null)
+            {
+                _view.SetVisible(true);
+                _view.ShowDirection(_facing);
+            }
         }
 
         // 일시정지 여부를 바꾼다
@@ -177,7 +212,7 @@ namespace Pioneer.Ball
         // 속도와 칸 중앙까지 남은 거리로 정렬 대기 스텝 수를 계산한다
         private int CalculateAlignSteps(Vector3 snapPosition)
         {
-            Vector2 toSnap = (Vector2)snapPosition - _rigidbody.position;
+            Vector2 toSnap = (Vector2)snapPosition - Rigid.position;
             float distance = Vector2.Dot(toSnap, _currentMovement.Direction);
             return distance <= 0f ? 0 : Mathf.FloorToInt(distance / StepDistance);
         }
@@ -200,7 +235,7 @@ namespace Pioneer.Ball
             ClearPending();
             Teleport(_pendingSnapPosition);
 
-            if (stateChanger != null) stateChanger.ApplyState(_model);
+            if (stateChanger != null) stateChanger.ApplyState(Model);
 
             // 상태 변경으로 사망·클리어가 났으면 이동은 바꾸지 않는다
             if (!_isRunning || _isDying) return;
@@ -257,8 +292,7 @@ namespace Pioneer.Ball
         // 물리 보간 없이 공을 즉시 옮긴다
         private void Teleport(Vector3 position)
         {
-
-            _rigidbody.position = position;
+            Rigid.position = position;
             transform.position = position;
         }
     }

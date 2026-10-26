@@ -1,4 +1,4 @@
-// 역할: 편집·실행·클리어 상태를 전환하고 런·정지·클리어·맵 이동 흐름을 총괄한다.
+﻿// 역할: 편집·실행·클리어 상태를 전환하고 런·정지·클리어·맵 이동 흐름을 총괄한다.
 // 의존: InGameState·EditState·RunState·ClearState, MapLoader, PlacementController, BallController(Ball), GameManager
 // 비고: 정지·사망은 모두 Stop으로 처리하고, 클리어는 Cleared 이벤트로 알리며 UI는 InGameUIController가 구독해 처리한다.
 using System;
@@ -78,10 +78,13 @@ namespace Pioneer.UI
             StateChanged?.Invoke(_currentState);
         }
 
-        // 공의 출발 방향을 정한다 (편집 상태에서만)
+        // 공의 출발 방향을 정하고 공의 방향 화살표를 갱신한다 (편집 상태에서만)
         public void SetStartDirection(Vector2Int direction)
         {
-            if (_currentState == _editState) StartDirection = direction;
+            if (_currentState != _editState) return;
+
+            StartDirection = direction;
+            _ball.SetFacing(StartDirection);
         }
 
         // 실행 상태로 전환한다
@@ -154,10 +157,11 @@ namespace Pioneer.UI
             Stop();
         }
 
-        // 새 맵을 배치 대상으로 넘긴다
+        // 새 맵을 배치 대상으로 넘기고 공의 방향 화살표를 표시한다
         private void HandleMapLoaded(MapRoot map)
         {
             _placementController.SetMap(map);
+            _ball.SetFacing(StartDirection);
         }
     }
 }

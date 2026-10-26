@@ -1,6 +1,6 @@
 // 역할: InGame 씬의 모든 View 입력을 InGameManager·PlacementController에 전달하고 상태를 화면에 반영한다.
 // 의존: InGameManager, MapLoader, PlacementController, InGameInputRouter, 각 View, MapRoot·PlacementInventory·PlaceableTile(Objects), GameManager
-// 비고: InGame 씬의 유일한 UI Controller다. 클리어는 지금 로그만 남기며 ClearView 표시는 추후 구현.
+// 비고: InGame 씬의 유일한 UI Controller다. 클리어는 지금 로그만 남기며 ClearView는 아직 열지 않는다.
 using Pioneer.Objects;
 using UnityEngine;
 
@@ -32,7 +32,6 @@ namespace Pioneer.UI
 
             _hudView.PauseClicked += HandlePauseClicked;
             _objectListView.ObjectSelected += HandleObjectSelected;
-            _runPanelView.DirectionSelected += HandleDirectionSelected;
             _runPanelView.RunClicked += HandleRunClicked;
             _runPanelView.StopClicked += HandleStopClicked;
             _runPanelView.ResetClicked += HandleResetClicked;
@@ -64,7 +63,6 @@ namespace Pioneer.UI
 
             _hudView.PauseClicked -= HandlePauseClicked;
             _objectListView.ObjectSelected -= HandleObjectSelected;
-            _runPanelView.DirectionSelected -= HandleDirectionSelected;
             _runPanelView.RunClicked -= HandleRunClicked;
             _runPanelView.StopClicked -= HandleStopClicked;
             _runPanelView.ResetClicked -= HandleResetClicked;
@@ -87,12 +85,11 @@ namespace Pioneer.UI
             if (_inventory != null) _inventory.CountChanged -= HandleInventoryChanged;
         }
 
-        // 시작할 때 창은 닫아 두고 출발 방향을 표시한다
+        // 시작할 때 창은 닫아 둔다
         private void Start()
         {
             if (_pauseView != null) _pauseView.SetVisible(false);
             if (_clearView != null) _clearView.Hide();
-            _runPanelView.SetDirection(_inGameManager.StartDirection);
         }
 
         // 새 맵의 인벤토리를 구독하고 HUD·오브젝트 목록을 다시 그린다
@@ -152,13 +149,6 @@ namespace Pioneer.UI
         private void HandleListDragStarted(Vector2 screenPosition)
         {
             if (_objectListView.TryGetTileAt(screenPosition, out PlaceableTile tile)) _placementController.BeginListDrag(tile);
-        }
-
-        // 출발 방향 선택 처리
-        private void HandleDirectionSelected(Vector2Int direction)
-        {
-            _inGameManager.SetStartDirection(direction);
-            _runPanelView.SetDirection(_inGameManager.StartDirection);
         }
 
         // 실행 버튼 처리

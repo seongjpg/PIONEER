@@ -9,11 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 203f5749975f083419c87c0ac7275399, type: 3}
-  m_Name: New Map Registry
+  m_Script: {fileID: 11500000, guid: 7aa9f025fae565042af5c49aa3951b42, type: 3}
+  m_Name: Spike
   m_EditorClassIdentifier: 
-  _worldName: test
-  _maps:
-  - _mapId: 1
-    _mapPrefab: {fileID: 1788056941533867803, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
-    _spawnCell: {x: 0, y: 0, z: 0}
+  _sprite: {fileID: 0}
+  _objectPrefab: {fileID: 0}
