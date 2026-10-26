@@ -13,7 +13,5 @@ namespace Pioneer.Objects
         [SerializeField] private Sprite _listIcon;
 
         public Sprite ListIcon => _listIcon;
-        public override bool CanRemove => true;
-        public override bool CanMove => true;
     }
 }
