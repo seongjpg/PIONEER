@@ -17,12 +17,23 @@ namespace Pioneer.UI
         public event Action ExitToWorldClicked;
 
         // 버튼 리스너 연결
-        private void Awake() { }
+        private void Awake()
+        {
+            _nextMapButton.onClick.AddListener(() => NextMapClicked?.Invoke());
+            _exitToWorldButton.onClick.AddListener(() => ExitToWorldClicked?.Invoke());
+        }
 
         // 다음 맵 존재 여부에 맞춰 창을 연다
-        public void Show(bool hasNextMap) => throw new NotImplementedException();
+        public void Show(bool hasNextMap)
+        {
+            _nextMapButton.gameObject.SetActive(hasNextMap);
+            gameObject.SetActive(true);
+        }
 
         // 창을 닫는다
-        public void Hide() => throw new NotImplementedException();
+        public void Hide()
+        {
+            gameObject.SetActive(false);
+        }
     }
 }

@@ -23,12 +23,27 @@ namespace Pioneer.UI
         public event Action ResumeClicked;
 
         // 슬라이더·버튼 리스너 연결
-        private void Awake() { }
+        private void Awake()
+        {
+            _masterSlider.onValueChanged.AddListener(value => MasterVolumeChanged?.Invoke(value));
+            _sfxSlider.onValueChanged.AddListener(value => SfxVolumeChanged?.Invoke(value));
+            _bgmSlider.onValueChanged.AddListener(value => BgmVolumeChanged?.Invoke(value));
+            _exitButton.onClick.AddListener(() => ExitClicked?.Invoke());
+            _resumeButton.onClick.AddListener(() => ResumeClicked?.Invoke());
+        }
 
-        // 슬라이더에 현재 볼륨을 표시한다
-        public void SetVolumes(float master, float sfx, float bgm) => throw new NotImplementedException();
+        // 슬라이더에 현재 볼륨을 표시한다 (값 표시만 하고 변경 이벤트는 내지 않는다)
+        public void SetVolumes(float master, float sfx, float bgm)
+        {
+            _masterSlider.SetValueWithoutNotify(master);
+            _sfxSlider.SetValueWithoutNotify(sfx);
+            _bgmSlider.SetValueWithoutNotify(bgm);
+        }
 
         // 창 표시 여부를 바꾼다
-        public void SetVisible(bool visible) => throw new NotImplementedException();
+        public void SetVisible(bool visible)
+        {
+            gameObject.SetActive(visible);
+        }
     }
 }
