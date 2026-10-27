@@ -1,0 +1,89 @@
+// 역할: 파괴 가능 벽 오브젝트, 공에 특정 횟수 접촉하면 맵에서 사라짐
+// 의존: GridObject(상속)
+// 템플릿 스크립트 입니다.
+
+using Pioneer.Ball;
+using Pioneer.Objects;
+using UnityEngine;
+
+namespace Pioneer.Templet
+{
+    public class BreakableWallObject : GridObject
+    {
+        [SerializeField, Min(1)]
+        private int _maxHits = 3;
+
+        [SerializeField]
+        private SpriteRenderer _renderer;
+
+        [SerializeField]
+        private Collider2D _collider;
+
+        private int _hitCount;
+        private bool _isBroken;
+
+        // 런 시작 전 상태 저장
+        private int _savedHitCount;
+        private bool _savedIsBroken;
+
+        public override bool IsSolid => !_isBroken;
+
+        private void Awake()
+        {
+            RefreshVisual();
+        }
+
+        // 공이 충돌하면 횟수를 증가시키고 반사
+        public override BallMovement CreateMovement(
+            BallMovement current)
+        {
+            if (_isBroken)
+                return current;
+
+            _hitCount++;
+
+            Debug.Log($"벽 충돌: {_hitCount}/{_maxHits}");
+
+            if (_hitCount >= _maxHits)
+            {
+                _isBroken = true;
+                RefreshVisual();
+
+                Debug.Log("벽 파괴!");
+            }
+
+            // 기존 벽처럼 반대 방향으로 반사
+            return BallMovement.Straight(
+                current.Direction * -1
+            );
+        }
+
+        // 런 시작 전 상태 저장
+        public override void SaveRunState()
+        {
+            _savedHitCount = _hitCount;
+            _savedIsBroken = _isBroken;
+        }
+
+        // 런 종료 후 저장된 상태로 복원
+        public override void RestoreRunState()
+        {
+            _hitCount = _savedHitCount;
+            _isBroken = _savedIsBroken;
+
+            RefreshVisual();
+
+            // Debug.Log("벽 복구 완료!");
+        }
+
+        // 파괴 여부에 따라 외형 및 충돌 활성화
+        private void RefreshVisual()
+        {
+            if (_renderer != null)
+                _renderer.enabled = !_isBroken;
+
+            if (_collider != null)
+                _collider.enabled = !_isBroken;
+        }
+    }
+}
