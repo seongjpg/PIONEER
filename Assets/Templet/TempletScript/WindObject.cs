@@ -1,4 +1,4 @@
-// 역할: 시범용 벽 오브젝트로, 공을 막아 앞 칸에서 반대 방향으로 튕긴다.
+// 역할: 시범용 바람 오브젝트로, 바람 Lane을 같이 설치함.
 // 의존: GridObject(상속), BallMovement
 // 템플릿 스크립트입니다.
 using System.Collections.Generic;
