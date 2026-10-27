@@ -13,18 +13,34 @@ namespace Pioneer.UI
     {
         [SerializeField] private List<MapRegistry> _worlds;
 
-        public int WorldCount => throw new NotImplementedException();
+        public int WorldCount => _worlds != null ? _worlds.Count : 0;
 
         // 해당 월드의 MapRegistry를 반환한다
-        public MapRegistry GetWorld(int worldIndex) => throw new NotImplementedException();
+        public MapRegistry GetWorld(int worldIndex)
+        {
+            return worldIndex >= 0 && worldIndex < WorldCount ? _worlds[worldIndex] : null;
+        }
 
         // 해당 월드의 맵 개수를 반환한다
-        public int GetMapCount(int worldIndex) => throw new NotImplementedException();
+        public int GetMapCount(int worldIndex)
+        {
+            MapRegistry world = GetWorld(worldIndex);
+            return world != null ? world.MapCount : 0;
+        }
 
         // (월드, 맵) 쌍의 맵 정보를 찾는다
-        public bool TryGetEntry(int worldIndex, int mapIndex, out MapEntry entry) => throw new NotImplementedException();
+        // out 키워드로 리턴값과 별개로 entry에 바로 값을 전달
+        public bool TryGetEntry(int worldIndex, int mapIndex, out MapEntry entry)
+        {
+            MapRegistry world = GetWorld(worldIndex);
+            entry = world != null ? world.GetEntry(mapIndex) : null;
+            return entry != null && entry.MapPrefab != null;
+        }
 
         // 같은 월드에 다음 맵이 있는지 반환한다
-        public bool HasNextMap(int worldIndex, int mapIndex) => throw new NotImplementedException();
+        public bool HasNextMap(int worldIndex, int mapIndex)
+        {
+            return mapIndex + 1 < GetMapCount(worldIndex);
+        }
     }
 }

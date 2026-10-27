@@ -1,0 +1,18 @@
+﻿// 역할: 시범용 사망 오브젝트로, 공이 닿으면 사망시킨다.
+// 의존: GridObject(상속), BallModel
+// 투명 블록과 가시에 쓴다. 그대로 써도 됨.
+using Pioneer.Ball;
+using Pioneer.Objects;
+
+namespace Pioneer.Objects
+{
+    // 시범용 사망 블록·가시
+    public class DeathObject : GridObject
+    {
+        // 공을 사망시킨다 (연출 후 InGameManager가 정지 처리)
+        public override void ApplyState(BallModel model)
+        {
+            model.Kill();
+        }
+    }
+}

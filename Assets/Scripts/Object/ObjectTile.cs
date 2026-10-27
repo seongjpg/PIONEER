@@ -16,8 +16,6 @@ namespace Pioneer.Objects
 
         public Sprite Sprite => _sprite;
         public GridObject ObjectPrefab => _objectPrefab;
-        public virtual bool CanRemove => false;
-        public virtual bool CanMove => false;
 
         // 타일맵에 표시할 스프라이트와 생성할 프리팹을 지정한다
         public override void GetTileData(Vector3Int position, ITilemap tilemap, ref TileData tileData)

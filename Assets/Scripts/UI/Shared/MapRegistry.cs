@@ -15,9 +15,12 @@ namespace Pioneer.UI
         [SerializeField] private List<MapEntry> _maps;
 
         public string WorldName => _worldName;
-        public int MapCount => throw new NotImplementedException();
+        public int MapCount => _maps != null ? _maps.Count : 0;
 
-        // 맵 번호로 맵 정보를 반환한다
-        public MapEntry GetEntry(int mapIndex) => throw new NotImplementedException();
+        // 맵 번호로 맵 엔트리를 반환한다
+        public MapEntry GetEntry(int mapIndex)
+        {
+            return mapIndex >= 0 && mapIndex < MapCount ? _maps[mapIndex] : null;
+        }
     }
 }
