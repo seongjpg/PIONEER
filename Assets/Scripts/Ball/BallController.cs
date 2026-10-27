@@ -26,8 +26,10 @@ namespace Pioneer.Ball
         private IBallMovementChanger _pendingMovementChanger;
         private IBallStateChanger _pendingStateChanger;
         private Vector3 _pendingSnapPosition;
+        private Vector3 _temporaryEndPosition;
         private int _alignStepsRemaining;
         private int _deathStepsRemaining;
+        private int _temporaryStepsRemaining;
         private bool _isRunning;
         private bool _isDying;
         private bool _isPaused;
@@ -66,6 +68,9 @@ namespace Pioneer.Ball
         // 한 FixedUpdate 스텝에 움직이는 거리 (칸 크기 1 기준)
         private float StepDistance => _cellsPerSecond * Time.fixedDeltaTime;
         private bool HasPendingChange => _pendingMovementChanger != null || _pendingStateChanger != null;
+
+        // 칸 수가 정해진 임시 이동 중인지 판정
+        private bool HasTimedTemporary => _currentMovement != null && _currentMovement.IsTemporary && _currentMovement.Cells > 0;
 
         // Rigidbody2D 캐싱과 Model 생성
         private void Awake()
@@ -109,11 +114,20 @@ namespace Pioneer.Ball
                 if (!_isRunning || _isDying) return;
             }
 
+            // 칸 수가 정해진 임시 이동이 끝나면 칸 중앙에 맞추고 보관해 둔 이동으로 돌아간다
+            if (HasTimedTemporary && _temporaryStepsRemaining <= 0)
+            {
+                Teleport(_temporaryEndPosition);
+                _temporaryStepsRemaining = 0;
+                PopTemporaryMovement();
+            }
+
             if (_currentMovement == null) return;
 
             Vector2 delta = (Vector2)_currentMovement.Direction * StepDistance;
             Rigid.MovePosition(Rigid.position + delta);
             if (HasPendingChange) _alignStepsRemaining--;
+            if (HasTimedTemporary) _temporaryStepsRemaining--;
         }
 
         // 닿은 오브젝트의 두 인터페이스와 스냅 위치를 보관하고 정렬 대기 스텝을 정한다
@@ -201,6 +215,11 @@ namespace Pioneer.Ball
         {
             _suspendedMovements.Push(_currentMovement);
             _currentMovement = next;
+            if (next.Cells <= 0) return;
+
+            // 칸 중앙에 스냅된 직후이므로 끝 위치와 남은 스텝을 칸 수로 정한다
+            _temporaryEndPosition = Rigid.position + (Vector2)next.Direction * next.Cells;
+            _temporaryStepsRemaining = Mathf.FloorToInt(next.Cells / StepDistance);
         }
 
         // 일시 이동을 끝내고 보관해 둔 이동으로 돌아간다
@@ -287,6 +306,7 @@ namespace Pioneer.Ball
             ClearPending();
             _suspendedMovements.Clear();
             _currentMovement = null;
+            _temporaryStepsRemaining = 0;
         }
 
         // 물리 보간 없이 공을 즉시 옮긴다
