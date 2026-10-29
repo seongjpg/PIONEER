@@ -272,7 +272,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.94509804, g: 0.9607843, b: 0.972549, a: 0}
+  m_BackGroundColor: {r: 0.86338913, g: 0.92779624, b: 0.93962264, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -1365,6 +1365,10 @@ PrefabInstance:
       propertyPath: _cameraController
       value: 
       objectReference: {fileID: 519420033}
+    - target: {fileID: 697424844934421957, guid: de6d5e0be4274584b926a7d9b4dc51ad, type: 3}
+      propertyPath: _fallbackContainer
+      value: 
+      objectReference: {fileID: 11400000, guid: 77940fa5a4c221741933cbed77a900fd, type: 2}
     - target: {fileID: 1297739062148262120, guid: de6d5e0be4274584b926a7d9b4dc51ad, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1935.3136

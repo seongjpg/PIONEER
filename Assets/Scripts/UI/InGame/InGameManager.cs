@@ -1,6 +1,6 @@
 ﻿// 역할: 편집·실행·클리어 상태를 전환하고 런·정지·클리어·맵 이동 흐름을 총괄한다.
 // 의존: InGameState·EditState·RunState·ClearState, MapLoader, PlacementController, BallController(Ball), GameManager
-// 비고: 정지·사망은 모두 Stop으로 처리하고, 클리어는 Cleared 이벤트로 알리며 UI는 InGameUIController가 구독해 처리한다.
+// 비고: 정지·사망은 모두 Stop으로 처리하고, 클리어는 Cleared 이벤트로 알린다. 맵 씬 로드 중에는 상태가 없고, 로드가 끝나면 편집 상태로 들어간다.
 using System;
 using Pioneer.Ball;
 using Pioneer.Objects;
@@ -56,15 +56,21 @@ namespace Pioneer.UI
             _mapLoader.MapLoaded -= HandleMapLoaded;
         }
 
-        // GameManager의 선택 맵(없으면 인스펙터의 에디터용 맵)을 불러오고 편집 상태로 시작한다
+        // 열린 맵 씬, GameManager의 선택 맵, 인스펙터의 에디터용 맵 순으로 첫 맵을 불러온다
         private void Start()
         {
             GameManager gameManager = GameManager.Instance;
             int world = gameManager != null ? gameManager.SelectedWorld : _editorWorld;
             int map = gameManager != null ? gameManager.SelectedMap : _editorMap;
 
-            _mapLoader.LoadMap(world, map);
-            ChangeState(_editState);
+            _mapLoader.LoadInitialMap(world, map);
+        }
+
+        // 맵을 교체하는 동안 현재 상태를 종료하고 상태 없음으로 둔다
+        private void ExitStateForLoading()
+        {
+            if (_currentState != null) _currentState.Exit();
+            _currentState = null;
         }
 
         // 현재 상태를 종료하고 새 상태로 진입한다
@@ -97,7 +103,7 @@ namespace Pioneer.UI
         // 공을 스폰 위치로, 맵을 런 이전 상태로 되돌리고 편집 상태로 돌아간다
         public void Stop()
         {
-            if (_currentState == _editState) return;
+            if (_currentState == null || _currentState == _editState) return;
 
             if (IsPaused) SetPaused(false);
             _ball.Stop();
@@ -118,15 +124,14 @@ namespace Pioneer.UI
             _ball.SetPaused(paused);
         }
 
-        // 다음 맵으로 이동하고 편집 상태로 돌아간다
+        // 다음 맵 씬으로 교체한다 (로드가 끝나면 편집 상태로 돌아간다)
         public void GoToNextMap()
         {
-            if (!_mapLoader.HasNextMap()) return;
+            if (!_mapLoader.HasNextMap() || _mapLoader.IsLoading) return;
 
             Stop();
+            ExitStateForLoading();
             _mapLoader.LoadNextMap();
-            GameManager gameManager = GameManager.Instance;
-            if (gameManager != null) gameManager.UpdateSelectedMap(_mapLoader.CurrentWorld, _mapLoader.CurrentMapIndex);
         }
 
         // 현재 월드의 맵 선택 화면으로 나간다
@@ -157,11 +162,15 @@ namespace Pioneer.UI
             Stop();
         }
 
-        // 새 맵을 배치 대상으로 넘기고 공의 방향 화살표를 표시한다
+        // 새 맵을 배치 대상으로 넘기고, 선택 맵을 갱신하고, 편집 상태로 들어간다
         private void HandleMapLoaded(MapRoot map)
         {
             _placementController.SetMap(map);
             _ball.SetFacing(StartDirection);
+
+            GameManager gameManager = GameManager.Instance;
+            if (gameManager != null) gameManager.UpdateSelectedMap(_mapLoader.CurrentWorld, _mapLoader.CurrentMapIndex);
+            ChangeState(_editState);
         }
     }
 }

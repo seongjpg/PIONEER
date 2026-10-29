@@ -2247,10 +2247,10 @@ RectTransform:
   - {fileID: 1706818740}
   m_Father: {fileID: 341171282}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &717088715
 MonoBehaviour:
@@ -3409,7 +3409,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7692552ec8e59b747874b0b3c451757e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _mapContainer: {fileID: 11400000, guid: 46630da981fe7c74c84a615eaa940c00, type: 2}
+  _mapContainer: {fileID: 11400000, guid: 77940fa5a4c221741933cbed77a900fd, type: 2}
   _audioController: {fileID: 0}
   _titleSceneName: Title
   _inGameSceneName: InGame
