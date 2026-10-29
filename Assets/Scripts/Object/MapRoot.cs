@@ -139,5 +139,16 @@ namespace Pioneer.Objects
             _playerPlacedCells.Remove(cell);
             _objectTilemap.SetTile(cell, null);
         }
+
+        // 해당 칸의 오브젝트를 반환한다 (없으면 null)
+        public GridObject GetObjectAt(Vector3Int cell)
+        {
+            for (int i = 0; i < _objects.Count; i++)
+            {
+                if (_objects[i].Cell == cell) return _objects[i];
+            }
+
+            return null;
+        }
     }
 }
