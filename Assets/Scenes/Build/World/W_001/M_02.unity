@@ -122,6 +122,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1839735485 &634896697 stripped
+Tilemap:
+  m_CorrespondingSourceObject: {fileID: 565849126702677521, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
+  m_PrefabInstance: {fileID: 1064149444}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &862155433
 GameObject:
   m_ObjectHideFlags: 0
@@ -4406,15 +4411,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1015285704382221284, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1839.8666
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1015285704382221284, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 85.8182
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1015285704382221284, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.5359026
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1015285704382221284, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4443,6 +4448,18 @@ PrefabInstance:
     - target: {fileID: 1015285704382221284, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1788056941533867803, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
+      propertyPath: _objectTilemap
+      value: 
+      objectReference: {fileID: 634896697}
+    - target: {fileID: 1788056941533867803, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
+      propertyPath: _cellBounds.m_Size.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1788056941533867803, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
+      propertyPath: _cellBounds.m_Position.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2601832861074619126, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
       propertyPath: m_Tiles.Array.size
@@ -4631,6 +4648,30 @@ PrefabInstance:
     - target: {fileID: 3852021820220968847, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
       propertyPath: _slots.Array.data[2]._count
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4679437327528549125, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4679437327528549125, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4679437327528549125, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5700043318249053726, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5700043318249053726, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5700043318249053726, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8860215448350543972, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
       propertyPath: m_Name
