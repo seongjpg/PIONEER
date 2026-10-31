@@ -15,5 +15,6 @@ MonoBehaviour:
   _worldName: test
   _maps:
   - _mapId: 1
-    _mapPrefab: {fileID: 1788056941533867803, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
+    _mapScene: {fileID: 102900000, guid: 65b6da7b725d3a1488c1046f7ffb922c, type: 3}
+    _mapSceneName: SampleScene
     _spawnCell: {x: 0, y: 0, z: 0}

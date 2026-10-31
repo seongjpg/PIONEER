@@ -47,7 +47,7 @@ namespace Pioneer.UI
             changed?.Invoke(value);
         }
 
-        // 0~1 값을 "80%" 형식으로 표시한다 (표시 칸이 없으면 건너뜀)
+        // 0~1 값을 "50%" 형식으로 표시한다 (표시 칸이 없으면 건너뜀)
         private static void SetValueLabel(TMP_Text label, float value)
         {
             if (label != null) label.text = $"{Mathf.RoundToInt(value * 100f)}%";
