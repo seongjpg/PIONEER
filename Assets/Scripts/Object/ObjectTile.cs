@@ -1,4 +1,4 @@
-// 역할: 맵에 미리 놓이는 오브젝트 칸으로, 런타임에 동작 프리팹(GridObject)을 생성한다.
+﻿// 역할: 맵에 미리 놓이는 오브젝트 칸으로, 런타임에 동작 프리팹(GridObject)을 생성한다.
 // 의존: TileBase(상속), GridObject, MapRoot
 // Tile Palette로 칠하며, 에디터에서는 스프라이트만 보이고 실행 중에는 프리팹이 그린다.
 
@@ -21,7 +21,8 @@ namespace Pioneer.Objects
         public override void GetTileData(Vector3Int position, ITilemap tilemap, ref TileData tileData)
         {
             // 실행 중에는 프리팹의 SpriteRenderer가 그리므로 타일 스프라이트를 비워 이중 표시를 막는다
-            tileData.sprite = Application.isPlaying ? null : _sprite;
+            //tileData.sprite = Application.isPlaying ? null : _sprite;
+            tileData.sprite = null;
             tileData.color = Color.white;
             tileData.transform = Matrix4x4.identity;
             tileData.colliderType = Tile.ColliderType.None;

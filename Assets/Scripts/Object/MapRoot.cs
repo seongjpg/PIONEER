@@ -51,7 +51,8 @@ namespace Pioneer.Objects
         // 해당 칸에 배치 오브젝트를 놓는다
         public bool TryPlace(PlaceableTile tile, Vector3Int cell)
         {
-            if (tile == null || !MapGrid.CanPlace(cell)) return false;
+            if (tile == null) return false;
+            if (!MapGrid.CanPlace(cell)) return false;
             if (!_inventory.TryConsume(tile)) return false;
 
             // SetTile 안에서 ObjectTile.StartUp이 IsPlacedByPlayer를 묻기 때문에 먼저 기록한다

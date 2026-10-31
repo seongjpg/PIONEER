@@ -103,7 +103,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44dbbd1ef9c8db04682020f3936bfbf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _mapParent: {fileID: 0}
   _ball: {fileID: 0}
   _cameraController: {fileID: 0}
   _fallbackContainer: {fileID: 11400000, guid: 46630da981fe7c74c84a615eaa940c00, type: 2}
