@@ -1,6 +1,6 @@
-// 역할: 설정 창의 볼륨 슬라이더 3종과 닫기 버튼을 표시한다.
-// 의존: 없음 (입력을 이벤트로 TitleUIController에 알린다)
-// 비고: 로직 없이 표시와 입력 전달만 한다.
+﻿// 역할: 설정 창으로, 볼륨 조절(VolumeSettingsView)과 닫기 버튼을 표시한다.
+// 의존: VolumeSettingsView, CanvasGroup (입력을 이벤트로 TitleUIController에 알린다)
+// 비고: InGame의 PauseView와 같은 VolumeSettingsView를 쓰며, 열고 닫기는 CanvasGroup으로 한다.
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,25 +8,31 @@ using UnityEngine.UI;
 namespace Pioneer.UI
 {
     // 설정 창 View
+    [RequireComponent(typeof(CanvasGroup))]
     public class SettingsView : MonoBehaviour
     {
-        [SerializeField] private Slider _masterSlider;
-        [SerializeField] private Slider _sfxSlider;
-        [SerializeField] private Slider _bgmSlider;
+        [SerializeField] private VolumeSettingsView _volume;
         [SerializeField] private Button _closeButton;
 
-        public event Action<float> MasterVolumeChanged;
-        public event Action<float> SfxVolumeChanged;
-        public event Action<float> BgmVolumeChanged;
+        private CanvasGroup _canvasGroup;
+
         public event Action CloseClicked;
 
-        // 슬라이더·버튼 리스너 연결
-        private void Awake() { }
+        public VolumeSettingsView Volume => _volume;
 
-        // 슬라이더에 현재 볼륨을 표시한다
-        public void SetVolumes(float master, float sfx, float bgm) => throw new NotImplementedException();
+        // CanvasGroup 캐싱과 버튼 리스너 연결
+        private void Awake()
+        {
+            _canvasGroup = GetComponent<CanvasGroup>();
+            _closeButton.onClick.AddListener(() => CloseClicked?.Invoke());
+        }
 
         // 화면 표시 여부를 바꾼다
-        public void SetVisible(bool visible) => throw new NotImplementedException();
+        public void SetVisible(bool visible)
+        {
+            _canvasGroup.alpha = visible ? 1f : 0f;
+            _canvasGroup.interactable = visible;
+            _canvasGroup.blocksRaycasts = visible;
+        }
     }
 }

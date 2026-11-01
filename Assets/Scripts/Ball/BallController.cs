@@ -193,6 +193,12 @@ namespace Pioneer.Ball
             }
         }
 
+        // 접촉이 겹쳐도 사망 연출은 한 번만 시작한다.
+        public void Kill()
+        {
+            if (_isRunning && !_isDying && !_isPaused) _model.Kill();
+        }
+
         // 일시정지 여부를 바꾼다
         public void SetPaused(bool paused)
         {

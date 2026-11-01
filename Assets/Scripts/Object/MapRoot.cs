@@ -1,4 +1,4 @@
-// 역할: 맵 프리팹의 루트로서 GridObject를 등록하고, 배치 반영과 런 상태 저장·복원을 맡는다.
+﻿// 역할: 맵 프리팹의 루트로서 GridObject를 등록하고, 배치 반영과 런 상태 저장·복원을 맡는다.
 // 의존: MapGrid, PlacementInventory, GridObject, PlaceableTile, Grid·Tilemap
 // MapLoader가 Instantiate하며, 배치 명령은 이 클래스를 통해서만 맵을 바꾼다.
 using System.Collections.Generic;
@@ -51,8 +51,9 @@ namespace Pioneer.Objects
         // 해당 칸에 배치 오브젝트를 놓는다
         public bool TryPlace(PlaceableTile tile, Vector3Int cell)
         {
-            //if (tile == null || !MapGrid.CanPlace(cell)) return false;
-            //if (!_inventory.TryConsume(tile)) return false;
+            if (tile == null) return false;
+            if (!MapGrid.CanPlace(cell)) return false;
+            if (!_inventory.TryConsume(tile)) return false;
 
             // SetTile 안에서 ObjectTile.StartUp이 IsPlacedByPlayer를 묻기 때문에 먼저 기록한다
             _playerPlacedCells.Add(cell);

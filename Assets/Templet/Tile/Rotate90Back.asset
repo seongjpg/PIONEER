@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d60e98972819184795cab1d4edea264, type: 3}
   m_Name: Rotate90Back
   m_EditorClassIdentifier: 
-  _sprite: {fileID: 0}
+  _sprite: {fileID: 21300000, guid: ea6ab017d0d789b41806e69f34cb5a36, type: 3}
   _objectPrefab: {fileID: 389104959405871853, guid: c4c075b7ade99ff49b6baa2c0ad6c4a6, type: 3}
-  _listIcon: {fileID: 0}
+  _listIcon: {fileID: 21300000, guid: ea6ab017d0d789b41806e69f34cb5a36, type: 3}
