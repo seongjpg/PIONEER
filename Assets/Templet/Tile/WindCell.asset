@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7aa9f025fae565042af5c49aa3951b42, type: 3}
+  m_Name: WindCell
+  m_EditorClassIdentifier: 
+  _sprite: {fileID: 21300000, guid: e6f7d296204a8ed458f96137ff9439ee, type: 3}
+  _objectPrefab: {fileID: 4718203956120384714, guid: 8d2e4b6a1c3f4e7a9b5d0c2e6f8a1b34, type: 3}
