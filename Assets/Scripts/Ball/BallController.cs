@@ -10,7 +10,7 @@ namespace Pioneer.Ball
 {
     // 공 이동·접촉·사망 제어
     [RequireComponent(typeof(Rigidbody2D))]
-    public class BallController : MonoBehaviour
+    public class BallController : MonoBehaviour, IDirectionalInteractor
     {
         [SerializeField] private BallView _view;
         [SerializeField] private float _cellsPerSecond = 7.5f;
@@ -36,6 +36,8 @@ namespace Pioneer.Ball
 
         public BallModel Model => _model;
         public bool IsRunning => _isRunning;
+        // 방향 블록에 현재 이동 방향만 제공한다.
+        public Vector2Int InteractionDirection => _currentMovement?.Direction ?? Vector2Int.zero;
 
         // 한 FixedUpdate 스텝에 움직이는 거리 (칸 크기 1 기준)
         private float StepDistance => _cellsPerSecond * Time.fixedDeltaTime;
