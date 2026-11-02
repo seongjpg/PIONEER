@@ -177,7 +177,7 @@ namespace Pioneer.Ball
 
         // 공을 멈추고 이동 기록을 비운 뒤 스폰 위치로 되돌리고 화살표를 다시 보인다
         public void Stop()
-        {
+        {   
             _isRunning = false;
             _isDying = false;
             ClearMotionState();
@@ -191,7 +191,7 @@ namespace Pioneer.Ball
 
         // 접촉이 겹쳐도 사망 연출은 한 번만 시작한다.
         public void Kill()
-        {
+        {   
             if (_isRunning && !_isDying && !_isPaused) _model.Kill();
         }
 
@@ -276,7 +276,12 @@ namespace Pioneer.Ball
 
         // Model의 사망을 받아 이동을 멈추고 사망 연출을 시작한다
         private void HandleDied()
-        {
+        {   
+            Debug.Log(
+                    $"[Ball 사망 시작] 위치: {Rigid.position}\n" +
+                    Environment.StackTrace
+            );
+
             _isDying = true;
             _deathStepsRemaining = _deathEffectSteps;
             ClearPending();

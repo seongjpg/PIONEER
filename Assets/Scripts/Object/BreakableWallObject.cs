@@ -6,15 +6,16 @@ using Pioneer.Ball;
 using Pioneer.Objects;
 using UnityEngine;
 
-namespace Pioneer.Templet
+namespace Pioneer.Objects
 {
     public class BreakableWallObject : GridObject
     {
         [SerializeField, Min(1)]
         private int _maxHits = 3;
 
+        // 3D 모델 전체를 관리
         [SerializeField]
-        private SpriteRenderer _renderer;
+        private GameObject _visualRoot;
 
         [SerializeField]
         private Collider2D _collider;
@@ -79,8 +80,8 @@ namespace Pioneer.Templet
         // 파괴 여부에 따라 외형 및 충돌 활성화
         private void RefreshVisual()
         {
-            if (_renderer != null)
-                _renderer.enabled = !_isBroken;
+            if (_visualRoot != null)
+                _visualRoot.SetActive(!_isBroken);
 
             if (_collider != null)
                 _collider.enabled = !_isBroken;
