@@ -25,6 +25,8 @@ namespace Pioneer.Ball
         private Vector2Int _facing = Vector2Int.down;
         private IBallMovementChanger _pendingMovementChanger;
         private IBallStateChanger _pendingStateChanger;
+        private bool _pendingTransport;
+        private TransportObject _transportExit;
         private Vector3 _pendingSnapPosition;
         private Vector3 _temporaryEndPosition;
         private int _alignStepsRemaining;
@@ -85,6 +87,7 @@ namespace Pioneer.Ball
             Model.StarCollected += HandleStarCollected;
             Model.Died += HandleDied;
             Model.Cleared += HandleCleared;
+            Model.MaterialChanged += HandleMaterialChanged;
         }
 
         // Model 이벤트 구독 해제
@@ -93,6 +96,7 @@ namespace Pioneer.Ball
             Model.StarCollected -= HandleStarCollected;
             Model.Died -= HandleDied;
             Model.Cleared -= HandleCleared;
+            Model.MaterialChanged -= HandleMaterialChanged;
         }
 
         // 현재 이동으로 한 스텝 움직이고, 정렬·사망 연출 대기 스텝을 센다
@@ -134,6 +138,8 @@ namespace Pioneer.Ball
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (!_isRunning || _isDying || _currentMovement == null) return;
+            TransportObject transport = other.GetComponent<TransportObject>();
+            if (transport != null && transport == _transportExit) return;
             if (!other.TryGetComponent(out IBallMovementChanger movementChanger)) return;
             other.TryGetComponent(out IBallStateChanger stateChanger);
 
@@ -144,13 +150,23 @@ namespace Pioneer.Ball
 
             _pendingMovementChanger = movementChanger;
             _pendingStateChanger = stateChanger;
-            _pendingSnapPosition = GetSnapPosition(other.transform.position, movementChanger.IsSolid);
+            _pendingTransport = transport != null &&
+                transport.TryGetExit(_currentMovement.Direction, out _, out _);
+            bool isSolid = transport != null ? !_pendingTransport : movementChanger.IsSolid;
+            _pendingSnapPosition = GetSnapPosition(other.transform.position, isSolid);
             _alignStepsRemaining = CalculateAlignSteps(_pendingSnapPosition);
+        }
+
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (_transportExit != null && other.gameObject == _transportExit.gameObject)
+                _transportExit = null;
         }
 
         // 맵 좌표계와 스폰 칸을 정하고 공을 그 자리에 둔다
         public void SetSpawn(MapGrid mapGrid, Vector3Int spawnCell)
         {
+            _transportExit = null;
             _mapGrid = mapGrid;
             _spawnPosition = mapGrid.CellToWorldCenter(spawnCell);
             Teleport(_spawnPosition);
@@ -169,6 +185,7 @@ namespace Pioneer.Ball
             if (_isRunning) return;
 
             Model.ResetStars();
+            Model.ResetMaterial();
             ClearMotionState();
             _currentMovement = BallMovement.Straight(direction);
             _isRunning = true;
@@ -181,6 +198,7 @@ namespace Pioneer.Ball
             _isRunning = false;
             _isDying = false;
             ClearMotionState();
+            Model.ResetMaterial();
             Teleport(_spawnPosition);
             if (_view != null)
             {
@@ -257,7 +275,13 @@ namespace Pioneer.Ball
         {
             IBallMovementChanger movementChanger = _pendingMovementChanger;
             IBallStateChanger stateChanger = _pendingStateChanger;
+            bool shouldTransport = _pendingTransport;
             ClearPending();
+            if (movementChanger is TransportObject transport)
+            {
+                if (transport != null) ApplyTransport(transport, shouldTransport);
+                return;
+            }
             Teleport(_pendingSnapPosition);
 
             if (stateChanger != null) stateChanger.ApplyState(Model);
@@ -268,10 +292,42 @@ namespace Pioneer.Ball
             if (movementChanger != null) ApplyMovement(movementChanger.CreateMovement(_currentMovement));
         }
 
+        private void ApplyTransport(TransportObject entrance, bool shouldTransport)
+        {
+            Vector2Int incoming = _currentMovement.Direction;
+            if (!shouldTransport || !entrance.TryGetExit(incoming, out TransportObject exit, out Vector2Int direction))
+            {
+                Teleport(GetSnapPosition(entrance.transform.position, true));
+                ReplaceWithTransportDirection(-incoming);
+                return;
+            }
+
+            Vector3 destination = _mapGrid.CellToWorldCenter(exit.Cell);
+            _transportExit = exit;
+            Teleport(destination);
+            if (entrance is PipeObject)
+                ReplaceWithTransportDirection(direction);
+            else if (HasTimedTemporary)
+                _temporaryEndPosition += destination - _pendingSnapPosition;
+        }
+
+        private void ReplaceWithTransportDirection(Vector2Int direction)
+        {
+            _suspendedMovements.Clear();
+            _temporaryStepsRemaining = 0;
+            ApplyMovement(BallMovement.Straight(direction));
+        }
+
         // Model의 별 획득을 View 연출로 전달한다
         private void HandleStarCollected(int tier)
         {
             if (_view != null) _view.PlayStarCollected(tier);
+        }
+
+        // Model의 재질 변경을 View 외관으로 전달한다
+        private void HandleMaterialChanged(BallMaterial material)
+        {
+            if (_view != null) _view.ShowMaterial(material);
         }
 
         // Model의 사망을 받아 이동을 멈추고 사망 연출을 시작한다
@@ -306,6 +362,7 @@ namespace Pioneer.Ball
         // 대기 중인 정렬 정보를 비운다
         private void ClearPending()
         {
+            _pendingTransport = false;
             _pendingMovementChanger = null;
             _pendingStateChanger = null;
             _alignStepsRemaining = 0;
@@ -315,6 +372,7 @@ namespace Pioneer.Ball
         private void ClearMotionState()
         {
             ClearPending();
+            _transportExit = null;
             _suspendedMovements.Clear();
             _currentMovement = null;
             _temporaryStepsRemaining = 0;

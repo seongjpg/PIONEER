@@ -14,6 +14,9 @@ namespace Pioneer.Templet
         [SerializeField] private BallController _ball;
         [SerializeField] private PlaceableTile _wallTile;
         [SerializeField] private Vector3Int _spawnCell = new Vector3Int(4, 0, 0);
+        [SerializeField] private bool _playOnStart;
+
+        internal bool PlayOnStart => _playOnStart;
 
         private static readonly Vector2Int StartDirection = Vector2Int.down;
 
@@ -27,6 +30,11 @@ namespace Pioneer.Templet
             _ball.Died += HandleDied;
             _ball.Model.StarCollected += HandleStarCollected;
             Debug.Log("1: 브론즈 아래에 벽 배치 / Enter: 런·정지");
+        }
+
+        private void Start()
+        {
+            if (_playOnStart) StartRun();
         }
 
         // 구독을 해제한다

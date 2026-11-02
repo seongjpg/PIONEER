@@ -14,6 +14,30 @@ namespace Pioneer.Ball
         [SerializeField] private SpriteRenderer _deathEffect;// 애니메이션 연출을 사용할 예정이므로 SpriteRender는 수정할 예정
         [SerializeField] private Transform _directionArrow;
 
+        // 재질과 그 재질일 때 보일 스프라이트 한 쌍
+        [Serializable]
+        private struct MaterialSprite
+        {
+            public BallMaterial material;
+            public Sprite sprite;
+        }
+
+        [SerializeField] private MaterialSprite[] _materialSprites;
+
+        // 재질에 맞는 스프라이트로 공 외관을 바꾼다 (목록에 없으면 그대로 둔다)
+        public void ShowMaterial(BallMaterial material)
+        {
+            if (_spriteRenderer == null || _materialSprites == null) return;
+
+            for (int i = 0; i < _materialSprites.Length; i++)
+            {
+                if (_materialSprites[i].material != material) continue;
+
+                _spriteRenderer.sprite = _materialSprites[i].sprite;
+                return;
+            }
+        }
+
         // 별 획득 연출을 재생한다
         public void PlayStarCollected(int tier) { }
 

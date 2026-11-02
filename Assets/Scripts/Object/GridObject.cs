@@ -23,10 +23,15 @@ namespace Pioneer.Objects
         public void Initialize(MapRoot map, Vector3Int cell, bool isPlacedByPlayer)
         {
             _map = map;
-            Cell = cell;
             IsPlacedByPlayer = isPlacedByPlayer;
-            transform.position = map.MapGrid.CellToWorldCenter(cell);
+            MoveToCell(cell);
             map.Register(this);
+        }
+
+        protected void MoveToCell(Vector3Int cell)
+        {
+            Cell = cell;
+            transform.position = _map.MapGrid.CellToWorldCenter(cell);
         }
 
         // 파괴될 때 맵 등록을 해제한다
