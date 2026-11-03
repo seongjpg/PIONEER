@@ -21,8 +21,7 @@ namespace Pioneer.Objects
         public override void GetTileData(Vector3Int position, ITilemap tilemap, ref TileData tileData)
         {
             // 실행 중에는 프리팹의 SpriteRenderer가 그리므로 타일 스프라이트를 비워 이중 표시를 막는다
-            //tileData.sprite = Application.isPlaying ? null : _sprite;
-            tileData.sprite = null;
+            tileData.sprite = Application.isPlaying ? null : _sprite;
             tileData.color = Color.white;
             tileData.transform = Matrix4x4.identity;
             tileData.colliderType = Tile.ColliderType.None;
