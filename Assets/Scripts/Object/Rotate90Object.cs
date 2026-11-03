@@ -6,7 +6,7 @@ using UnityEngine;
 using Pioneer.Ball;
 using Pioneer.Objects;
 
-namespace Pioneer.Templet
+namespace Pioneer.Objects
 {
     // 90도 방향 전환 판
     public class Rotate90Object : GridObject

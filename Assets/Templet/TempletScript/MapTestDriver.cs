@@ -92,7 +92,7 @@ namespace Pioneer.Templet
 
         // 공을 스폰 위치로, 맵을 런 이전 상태로 되돌린다
         private void StopRun(string reason)
-        {
+        {   
             _ball.Stop();
             _map.RestoreRunState();
             _isRunPhase = false;

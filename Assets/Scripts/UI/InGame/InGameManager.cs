@@ -158,7 +158,7 @@ namespace Pioneer.UI
 
         // 공 사망 연출이 끝나면 Stop을 재사용해 공을 스폰 위치로, 맵을 런 이전 상태로 되돌린다
         private void HandleBallDied()
-        {
+        {   
             Stop();
         }
 
