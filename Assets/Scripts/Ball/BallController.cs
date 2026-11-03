@@ -85,6 +85,7 @@ namespace Pioneer.Ball
             Model.StarCollected += HandleStarCollected;
             Model.Died += HandleDied;
             Model.Cleared += HandleCleared;
+            Model.MaterialChanged += HandleMaterialChanged;
         }
 
         // Model 이벤트 구독 해제
@@ -93,6 +94,7 @@ namespace Pioneer.Ball
             Model.StarCollected -= HandleStarCollected;
             Model.Died -= HandleDied;
             Model.Cleared -= HandleCleared;
+            Model.MaterialChanged -= HandleMaterialChanged;
         }
 
         // 현재 이동으로 한 스텝 움직이고, 정렬·사망 연출 대기 스텝을 센다
@@ -169,6 +171,7 @@ namespace Pioneer.Ball
             if (_isRunning) return;
 
             Model.ResetStars();
+            Model.ResetMaterial();
             ClearMotionState();
             _currentMovement = BallMovement.Straight(direction);
             _isRunning = true;
@@ -181,6 +184,7 @@ namespace Pioneer.Ball
             _isRunning = false;
             _isDying = false;
             ClearMotionState();
+            Model.ResetMaterial();
             Teleport(_spawnPosition);
             if (_view != null)
             {
@@ -272,6 +276,12 @@ namespace Pioneer.Ball
         private void HandleStarCollected(int tier)
         {
             if (_view != null) _view.PlayStarCollected(tier);
+        }
+
+        // Model의 재질 변경을 View 외관으로 전달한다
+        private void HandleMaterialChanged(BallMaterial material)
+        {
+            if (_view != null) _view.ShowMaterial(material);
         }
 
         // Model의 사망을 받아 이동을 멈추고 사망 연출을 시작한다

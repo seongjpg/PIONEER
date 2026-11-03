@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d60e98972819184795cab1d4edea264, type: 3}
   m_Name: BreakableWall
   m_EditorClassIdentifier: 
-  _sprite: {fileID: 0}
-  _objectPrefab: {fileID: 0}
+  _sprite: {fileID: 21300000, guid: c8021b9b30910944eb53c48116d0725b, type: 3}
+  _objectPrefab: {fileID: 7323076114798305348, guid: 4a3231b405fc253428326b278b7e5031, type: 3}
   _listIcon: {fileID: 0}

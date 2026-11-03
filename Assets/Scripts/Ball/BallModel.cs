@@ -19,6 +19,27 @@ namespace Pioneer.Ball
 
         public int CollectedCount => _collectedCount;
 
+        private BallMaterial _material = BallMaterial.Normal;
+
+        public event Action<BallMaterial> MaterialChanged;
+
+        public BallMaterial Material => _material;
+
+        // 공의 재질을 바꾸고, 실제로 바뀌었을 때만 알린다
+        public void SetMaterial(BallMaterial material)
+        {
+            if (_material == material) return;
+
+            _material = material;
+            MaterialChanged?.Invoke(material);
+        }
+
+        // 재질을 기본으로 되돌린다 - 런 시작(Launch)·정지(Stop) 시 사용
+        public void ResetMaterial()
+        {
+            SetMaterial(BallMaterial.Normal);
+        }
+
         // 해당 등급(브론즈 1, 실버 2, 골드 3)의 별이 지금 획득 가능한지 반환한다
         public bool IsStarActive(int tier)
         {
