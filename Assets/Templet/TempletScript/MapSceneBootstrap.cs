@@ -3,6 +3,7 @@
 // 비고: 에디터 전용이며 빌드에는 포함되지 않는다. 이후 MapLoader가 열린 맵 씬을 씬 이름으로 찾아 그 맵으로 시작한다.
 #if UNITY_EDITOR
 using Pioneer.Objects;
+using Pioneer.Templet;
 using Pioneer.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -20,6 +21,12 @@ namespace Pioneer.Test
         {
             if (Object.FindObjectsByType<InGameManager>(FindObjectsSortMode.None).Length > 0) return;
             if (Object.FindObjectsByType<MapRoot>(FindObjectsSortMode.None).Length == 0) return;
+
+            Scene activeScene = SceneManager.GetActiveScene();
+            foreach (MapTestDriver driver in Object.FindObjectsByType<MapTestDriver>(FindObjectsSortMode.None))
+            {
+                if (driver.gameObject.scene == activeScene && driver.PlayOnStart) return;
+            }
 
             if (SceneManager.LoadSceneAsync(InGameSceneName, LoadSceneMode.Additive) == null)
             {
