@@ -23,6 +23,7 @@ namespace Pioneer.Objects
         {
             _isOn = !_isOn;
             RefreshVisual();
+            if (Map != null) ShiftBlockObject.ResolveSwitchMoves(Map, this);
             SendSignal();
         }
 
