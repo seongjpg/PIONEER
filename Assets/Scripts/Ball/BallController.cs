@@ -10,7 +10,7 @@ namespace Pioneer.Ball
 {
     // 공 이동·접촉·사망 제어
     [RequireComponent(typeof(Rigidbody2D))]
-    public class BallController : MonoBehaviour
+    public class BallController : MonoBehaviour, IDirectionalInteractor
     {
         [SerializeField] private BallView _view;
         [SerializeField] private float _cellsPerSecond = 7.5f;
@@ -50,6 +50,8 @@ namespace Pioneer.Ball
         }
 
         public bool IsRunning => _isRunning;
+        // 방향 블록에 현재 이동 방향만 제공한다.
+        public Vector2Int InteractionDirection => _currentMovement?.Direction ?? Vector2Int.zero;
 
         // 처음 접근할 때 Rigidbody2D를 캐싱하고 Kinematic·보간으로 설정한다
         private Rigidbody2D Rigid
