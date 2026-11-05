@@ -13,22 +13,15 @@ namespace Pioneer.Objects
     {
         [SerializeField] private bool clockwise = true;
 
-        public override BallMovement CreateMovement(BallMovement current){
-            var direction = current.Direction;
+        public override BallMovement CreateMovement(BallMovement current)
+        {
+            return Reflect(current.Direction, clockwise);
+        }
 
-            if (clockwise){
-                // "/" 형태 
-                return BallMovement.Straight(
-                    new Vector2Int(direction.y, direction.x)
-                );
-            }
-            else
-            {
-                // "\" 형태
-                return BallMovement.Straight(
-                    new Vector2Int(-direction.y, -direction.x)
-                );
-            }
+        internal static BallMovement Reflect(Vector2Int direction, bool isSlash)
+        {
+            var reflected = new Vector2Int(direction.y, direction.x);
+            return BallMovement.Straight(isSlash ? reflected : -reflected);
         }
     }
 }
