@@ -224,6 +224,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2800322069855637891, guid: ed904b822e685b04db81a91ead8a9b5c, type: 3}
+      propertyPath: m_Name
+      value: 01_Object
+      objectReference: {fileID: 0}
     - target: {fileID: 6512159368323028310, guid: ed904b822e685b04db81a91ead8a9b5c, type: 3}
       propertyPath: m_Name
       value: MapGrid
@@ -267,6 +271,10 @@ PrefabInstance:
     - target: {fileID: 7838212768301172576, guid: ed904b822e685b04db81a91ead8a9b5c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8486130263860966573, guid: ed904b822e685b04db81a91ead8a9b5c, type: 3}
+      propertyPath: m_Name
+      value: 02_Border
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
