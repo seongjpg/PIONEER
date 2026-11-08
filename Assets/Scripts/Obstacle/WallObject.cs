@@ -4,17 +4,25 @@
 
 using Pioneer.Ball;
 using Pioneer.Objects;
+using Pioneer.Sound;
 
 namespace Pioneer.Templet
 {
     // 시범용 벽
     public class WallObject : GridObject
     {
+        private ObjectSound objectSound;
         public override bool IsSolid => true;
+
+        public void Awake()
+        {
+            objectSound = GetComponent<ObjectSound>();
+        }
 
         // 들어온 방향의 반대로 영구 이동을 바꾼다
         public override BallMovement CreateMovement(BallMovement current)
-        {
+        {   
+            objectSound.PlayInteractionSound();
             return BallMovement.Straight(current.Direction * -1);
         }
     }

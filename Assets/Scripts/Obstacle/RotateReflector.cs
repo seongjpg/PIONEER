@@ -1,5 +1,6 @@
 using Pioneer.Ball;
 using UnityEngine;
+using Pioneer.Sound;
 
 namespace Pioneer.Objects
 {
@@ -12,9 +13,17 @@ namespace Pioneer.Objects
         private bool _isSlash;
         private bool _savedIsSlash;
         private Quaternion _savedVisualRotation;
+        private ObjectSound objectSound;
+
+        public void Awake()
+        {
+            objectSound = GetComponent<ObjectSound>();
+        }
 
         public override BallMovement CreateMovement(BallMovement current)
-        {
+        {   
+            objectSound.PlayInteractionSound();
+            
             BallMovement reflected = Rotate90Object.Reflect(current.Direction, _isSlash);
             _isSlash = !_isSlash;
             _visual.Rotate(0f, 0f, -90f);
