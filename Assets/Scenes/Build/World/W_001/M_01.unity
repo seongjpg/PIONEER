@@ -312,6 +312,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4323241772325215221, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
+      propertyPath: m_Name
+      value: 02_Border
+      objectReference: {fileID: 0}
+    - target: {fileID: 7600756892155143615, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
+      propertyPath: m_Name
+      value: 01_Object
+      objectReference: {fileID: 0}
     - target: {fileID: 8860215448350543972, guid: 0f20401ec1509d64f92bc206d33f0708, type: 3}
       propertyPath: m_Name
       value: MapGrid
