@@ -101,6 +101,7 @@ MonoBehaviour:
   _starEffect: {fileID: 411431858257900950}
   _deathEffect: {fileID: 411431858257900950}
   _directionArrow: {fileID: 0}
+  _materialSprites: []
 --- !u!1 &3193844726695414716
 GameObject:
   m_ObjectHideFlags: 0

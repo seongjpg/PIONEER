@@ -335,11 +335,6 @@ namespace Pioneer.Ball
         // Model의 사망을 받아 이동을 멈추고 사망 연출을 시작한다
         private void HandleDied()
         {   
-            Debug.Log(
-                    $"[Ball 사망 시작] 위치: {Rigid.position}\n" +
-                    Environment.StackTrace
-            );
-
             _isDying = true;
             _deathStepsRemaining = _deathEffectSteps;
             ClearPending();

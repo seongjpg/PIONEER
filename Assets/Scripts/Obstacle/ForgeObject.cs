@@ -5,6 +5,7 @@
 using Pioneer.Ball;
 using Pioneer.Objects;
 using UnityEngine;
+using Pioneer.Sound;
 
 namespace Pioneer.Templet
 {
@@ -12,10 +13,17 @@ namespace Pioneer.Templet
     public class ForgeObject : GridObject
     {
         [SerializeField] private BallMaterial _material = BallMaterial.Iron;
+        private ObjectSound objectSound;
+
+        public void Awake()
+        {
+            objectSound = GetComponent<ObjectSound>();
+        }
 
         // 공의 재질을 이 블록의 재질로 바꾼다 (막지 않고 이동도 그대로 둔다)
         public override void ApplyState(BallModel model)
-        {
+        {   
+            objectSound.PlayInteractionSound();
             model.SetMaterial(_material);
         }
     }

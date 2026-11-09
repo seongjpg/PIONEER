@@ -5,6 +5,7 @@
 using Pioneer.Ball;
 using Pioneer.Objects;
 using UnityEngine;
+using Pioneer.Sound;
 
 namespace Pioneer.Objects
 {
@@ -22,6 +23,7 @@ namespace Pioneer.Objects
 
         private int _hitCount;
         private bool _isBroken;
+        private ObjectSound objectSound;
 
         // 런 시작 전 상태 저장
         private int _savedHitCount;
@@ -31,13 +33,16 @@ namespace Pioneer.Objects
 
         private void Awake()
         {
+            objectSound = GetComponent<ObjectSound>();
             RefreshVisual();
         }
 
         // 공이 충돌하면 횟수를 증가시키고 반사
         public override BallMovement CreateMovement(
             BallMovement current)
-        {
+        {  
+            objectSound.PlayInteractionSound();
+
             if (_isBroken)
                 return current;
 
@@ -62,8 +67,10 @@ namespace Pioneer.Objects
         // 쇠 공이면 횟수와 상관없이 바로 부서진다
         // BallController가 CreateMovement보다 먼저 호출하므로, 이어지는 CreateMovement는 반사 없이 현재 이동을 돌려준다
         public override void ApplyState(BallModel model)
-        {
+        {   
             if (_isBroken || model.Material != BallMaterial.Iron) return;
+
+            objectSound.PlayInteractionSound();
 
             _isBroken = true;
             RefreshVisual();

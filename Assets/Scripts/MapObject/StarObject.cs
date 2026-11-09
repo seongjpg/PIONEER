@@ -5,6 +5,7 @@
 using Pioneer.Ball;
 using Pioneer.Objects;
 using UnityEngine;
+using Pioneer.Sound;
 
 namespace Pioneer.Templet
 {
@@ -20,12 +21,14 @@ namespace Pioneer.Templet
         private bool _isActive;
         private bool _savedCollected;
         private bool _savedActive;
+        private ObjectSound objectSound;
 
         public int Tier => _tier;
 
         // 브론즈만 처음부터 활성으로 시작한다
         private void Awake()
-        {
+        {   
+            objectSound = GetComponent<ObjectSound>();
             _isActive = _tier == 1;
             RefreshVisual();
         }
@@ -36,6 +39,8 @@ namespace Pioneer.Templet
             if (_isCollected || !model.TryCollectStar(_tier)) return;
 
             _isCollected = true;
+
+            objectSound.PlayInteractionSound();
             RefreshVisual();
             SendSignal();
         }
