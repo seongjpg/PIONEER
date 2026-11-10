@@ -138,6 +138,7 @@ namespace Pioneer.UI
         // 설정 닫기 처리
         private void HandleSettingsClosed()
         {
+            _gameManager.SavePendingSettings();
             _settingsView.SetVisible(false);
         }
 

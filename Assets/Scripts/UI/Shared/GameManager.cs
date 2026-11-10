@@ -1,13 +1,15 @@
 ﻿// 역할: 씬 전환 후에도 유지되며 설정·진척도·맵 데이터, 오디오의 진입점이 되고, 해금 판정과 씬 전환 담당.
 // 의존: ISaveRepository·LocalSaveRepository·SettingsData·ProgressData(Data), MapContainer, AudioController, SceneManager
-// 비고: 프로젝트 유일한 싱글톤이며 DontDestroyOnLoad로 유지된다. 진척도·설정은 메모리에만 있고 저장 및 오디오 설정은 연결되어 있지 않다.
+// 비고: 씬 전환 후에도 유지되며 클리어 기록을 로컬 파일에 저장한다.
+using System;
+using System.IO;
 using Pioneer.Data;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace Pioneer.UI
 {
-    // 전역 진입점 싱글톤: 저장(미반영), 해금 판정, 선택 맵 전달, 씬 전환
+    // 전역 진입점 싱글톤: 클리어 기록 저장, 해금 판정, 선택 맵 전달, 씬 전환
     public class GameManager : MonoBehaviour
     {
         [SerializeField] private MapContainer _mapContainer;
@@ -19,6 +21,8 @@ namespace Pioneer.UI
         private ISaveRepository _saveRepository;
         private SettingsData _settings;
         private ProgressData _progress;
+        private bool _progressDirty;
+        private bool _settingsDirty;
 
         public static GameManager Instance { get; private set; }
 
@@ -54,8 +58,9 @@ namespace Pioneer.UI
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            _settings = SettingsData.CreateDefault();
-            _progress = new ProgressData();
+            _saveRepository = new LocalSaveRepository(Path.Combine(Application.persistentDataPath, "progress.json"));
+            _settings = _saveRepository.LoadSettings();
+            _progress = _saveRepository.LoadProgress();
         }
 
         // 파괴될 때 싱글톤 등록을 해제한다
@@ -109,18 +114,35 @@ namespace Pioneer.UI
         public void SetMasterVolume(float volume)
         {
             _settings.MasterVolume = Mathf.Clamp01(volume);
+            _settingsDirty = true;
         }
 
         // 효과음 볼륨 설정값을 바꾼다
         public void SetSfxVolume(float volume)
         {
             _settings.SfxVolume = Mathf.Clamp01(volume);
+            _settingsDirty = true;
         }
 
         // 배경음 볼륨 설정값을 바꾼다
         public void SetBgmVolume(float volume)
         {
             _settings.BgmVolume = Mathf.Clamp01(volume);
+            _settingsDirty = true;
+        }
+
+        public void SavePendingSettings()
+        {
+            if (!_settingsDirty) return;
+            try
+            {
+                _saveRepository.SaveSettings(_settings);
+                _settingsDirty = false;
+            }
+            catch (PlayerPrefsException error)
+            {
+                Debug.LogWarning($"볼륨 설정을 저장하지 못했습니다: {error.Message}");
+            }
         }
 
         // 선택 맵을 기록하고 InGame 씬을 불러온다
@@ -142,7 +164,40 @@ namespace Pioneer.UI
         public void ReportClear(int worldIndex, int mapIndex)
         {
             string mapId = GetMapId(worldIndex, mapIndex);
-            if (mapId != null) _progress.MarkCleared(mapId);
+            if (mapId == null) return;
+            if (!_progress.IsCleared(mapId))
+            {
+                _progress.MarkCleared(mapId);
+                _progressDirty = true;
+            }
+            SavePendingProgress();
+        }
+
+        private void OnApplicationPause(bool paused)
+        {
+            if (!paused) return;
+            SavePendingSettings();
+            SavePendingProgress();
+        }
+
+        private void OnApplicationQuit()
+        {
+            SavePendingSettings();
+            SavePendingProgress();
+        }
+
+        private void SavePendingProgress()
+        {
+            if (!_progressDirty) return;
+            try
+            {
+                _saveRepository.SaveProgress(_progress);
+                _progressDirty = false;
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"클리어 기록 저장을 다시 시도할 예정입니다: {error.Message}");
+            }
         }
 
         // 해당 월드의 맵 선택 화면으로 돌아가도록 기록하고 Title 씬을 불러온다

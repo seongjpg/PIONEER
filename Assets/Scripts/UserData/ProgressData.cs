@@ -12,6 +12,7 @@ namespace Pioneer.Data
     public class ProgressData
     {
         [SerializeField] private List<string> _clearedMapIds = new List<string>();
+        internal bool HasMapList => _clearedMapIds != null;
 
         // 해당 맵의 클리어 여부를 반환한다
         public bool IsCleared(string mapId)
