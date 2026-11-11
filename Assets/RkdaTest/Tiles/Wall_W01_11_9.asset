@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d60e98972819184795cab1d4edea264, type: 3}
+  m_Name: Wall_W01_11_9
+  m_EditorClassIdentifier: 
+  _sprite: {fileID: 21300000, guid: e9bdaf63ecaefa04c88d56f939a40e9b, type: 3}
+  _objectPrefab: {fileID: 8258968821678573605, guid: 53fba18c1d6c03f42bebd510e5244af0, type: 3}
+  _listIcon: {fileID: 21300000, guid: e9bdaf63ecaefa04c88d56f939a40e9b, type: 3}

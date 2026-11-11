@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45ef953b6069a8f49bcfb3c615adeb94, type: 3}
+  m_Name: RkdaTheme
+  m_EditorClassIdentifier: 
+  Floor: {r: 0.8980392, g: 0.6745098, b: 0.5647059, a: 1}
+  FloorEdge: {r: 0.3843137, g: 0.2745098, b: 0.33725488, a: 1}
+  WallCap: {r: 1, g: 0.8980392, b: 0.8235294, a: 1}
+  WallBody: {r: 0.35294116, g: 0.2313725, b: 0.31372547, a: 1}
+  ReflectorBody: {r: 0.22352937, g: 0.1568627, b: 0.24705878, a: 1}
+  ReflectorTrack: {r: 1, g: 0.9490196, b: 0.84705883, a: 1}
+  ReflectorGuide: {r: 0.6666667, g: 0.5137254, b: 0.5803921, a: 1}
+  BackgroundTexture: {fileID: 2800000, guid: 45f40267fe6f1b045bc342f2a7abc380, type: 2}
+  UseBackgroundColors: 0
+  BackgroundTop: {r: 0.22745098, g: 0.21176471, b: 0.29803923, a: 1}
+  BackgroundBottom: {r: 0.29411766, g: 0.23529412, b: 0.32156864, a: 1}
+  MistTint: {r: 0.7647059, g: 0.69803923, b: 0.7921569, a: 1}
+  RimFadeTexture: {fileID: 2800000, guid: 73b192ee50ded14439748bc2e226e6a3, type: 2}
+  BackgroundMaterial: {fileID: 2100000, guid: 31ef36a21a69df34aa9ed4b8640b62d8, type: 2}
+  MistMaterial: {fileID: 2100000, guid: d8648ce5880e5b24eaa6ee8d932f6c5a, type: 2}
+  RimMaterial: {fileID: 2100000, guid: 1465c3eced852894ebd8a2d7917662cb, type: 2}
+  _materialBindings:
+  - Material: {fileID: 2100000, guid: 27e74454f1cb92d48b26b7cf086fda10, type: 2}
+    Role: 0
+  - Material: {fileID: 2100000, guid: dcdb9312ae365e9438efad4e7c0a001f, type: 2}
+    Role: 1
+  - Material: {fileID: 2100000, guid: b328cb40b07efc649b4f26cd1ea6968c, type: 2}
+    Role: 2
+  - Material: {fileID: 2100000, guid: 0ccbefac83b962044948ce4ee76bf5ee, type: 2}
+    Role: 3
+  - Material: {fileID: 2100000, guid: b76d61fa6cb300b4c8344090f26e5286, type: 2}
+    Role: 4
+  - Material: {fileID: 2100000, guid: ea12c3d98ee01994aaa483002e5429b0, type: 2}
+    Role: 5
+  - Material: {fileID: 2100000, guid: f571e97c45528054dbc396236b5d8076, type: 2}
+    Role: 6
+  - Material: {fileID: 2100000, guid: a357c4ba1882394479ad12dd51672632, type: 2}
+    Role: 4
+  - Material: {fileID: 2100000, guid: 7bc60bb49ac697147a8733dc8bc2ef99, type: 2}
+    Role: 2
+  - Material: {fileID: 2100000, guid: cdce7b7b7fc1fc54a9ef97830eb19093, type: 2}
+    Role: 3

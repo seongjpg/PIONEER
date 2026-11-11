@@ -474,7 +474,7 @@ MonoBehaviour:
   _unlockedSprite: {fileID: 21300000, guid: 03f2e6501e59a494e808209d3a7a0a0a, type: 3}
   _lockedSprite: {fileID: 21300000, guid: 7693a3a393cf2cf4f9219762f3f5e021, type: 3}
   _numberLabel: {fileID: 0}
-  _nameLabel: {fileID: 0}
+  _nameLabel: {fileID: 5182825951746488180}
   _progressLabel: {fileID: 0}
   _progressFill: {fileID: 88210439632103885}
   _lockIcon: {fileID: 0}

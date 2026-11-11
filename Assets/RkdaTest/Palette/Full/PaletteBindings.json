@@ -1,0 +1,829 @@
+{
+  "palettes": [
+    {
+      "source": "Assets/Tile/TilePalette.prefab",
+      "target": "Assets/RkdaTest/Palette/Full/RkdaBasePalette.prefab",
+      "slots": [
+        {
+          "cell": {
+            "x": -2,
+            "y": -2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Wind/WindCell.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_WindCell.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Wind/WindCell.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_WindCell.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": -1,
+            "y": -2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Wind/WindCellDown.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_WindCellDown.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Wind/WindCellDown.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_WindCellDown.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 0,
+            "y": -2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Wind/WindCellLeft.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_WindCellLeft.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Wind/WindCellLeft.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_WindCellLeft.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 1,
+            "y": -2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Wind/WindCellUp.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_WindCellUp.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Wind/WindCellUp.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_WindCellUp.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 2,
+            "y": -2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/RotateReflector.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_RotateReflector.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/RotateReflector.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_RotateReflector.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 3,
+            "y": -2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/RotateReflectorBack.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_RotateReflectorBack.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/RotateReflectorBack.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_RotateReflectorBack.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": -1,
+            "y": -1,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/MapObject/StarBronze.asset",
+          "targetTile": "Assets/RkdaTest/Tiles/Star_F14_Bronze.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/StarBronze.prefab",
+          "targetPrefab": "Assets/RkdaTest/Prefabs/Star_F14_Bronze.prefab",
+          "visual": "Existing #7 art",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 0,
+            "y": -1,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/MapObject/StarSilver.asset",
+          "targetTile": "Assets/RkdaTest/Tiles/Star_F14_Silver.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/StarSilver.prefab",
+          "targetPrefab": "Assets/RkdaTest/Prefabs/Star_F14_Silver.prefab",
+          "visual": "Existing #7 art",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 1,
+            "y": -1,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/MapObject/StarGold.asset",
+          "targetTile": "Assets/RkdaTest/Tiles/Star_F14_Gold.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/StarGold.prefab",
+          "targetPrefab": "Assets/RkdaTest/Prefabs/Star_F14_Gold.prefab",
+          "visual": "Existing #7 art",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": -10,
+            "y": 0,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/MapObject/Border.asset",
+          "targetTile": "Assets/Tile/MapObject/Border.asset",
+          "sourcePrefab": "Assets/Prefabs/MapObject/Border.prefab",
+          "targetPrefab": "Assets/Prefabs/MapObject/Border.prefab",
+          "visual": "Original Border",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": -2,
+            "y": 0,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/MapObject/Spike.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Spike.asset",
+          "sourcePrefab": "Assets/Prefabs/MapObject/Spike.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Spike.prefab",
+          "visual": "Stock spike shape with #7 sprite material",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/BreakableWall.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_BreakableWall.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/BreakableWall/BreakableWall.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_BreakableWall.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/pWall.asset",
+          "targetTile": "Assets/RkdaTest/Tiles/Wall_W01_1_5.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Wall.prefab",
+          "targetPrefab": "Assets/RkdaTest/Prefabs/Wall_W01_1_5.prefab",
+          "visual": "Existing #7 art",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 2,
+            "y": 0,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Reflector90.asset",
+          "targetTile": "Assets/RkdaTest/Tiles/Reflector_F03_Slash.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Reflector/Rotate90Object1.prefab",
+          "targetPrefab": "Assets/RkdaTest/Prefabs/Reflector_F03_Slash.prefab",
+          "visual": "Existing #7 art",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 3,
+            "y": 0,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Reflector90Back.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Reflector90Back.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Reflector/Rotate90Object2.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Reflector_F03_Backslash.prefab",
+          "visual": "F03 backslash with stock reflection",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 0
+        }
+      ]
+    },
+    {
+      "source": "Assets/Tile/InteractionObjectsPalette.prefab",
+      "target": "Assets/RkdaTest/Palette/Full/RkdaInteractionObjectsPalette.prefab",
+      "slots": [
+        {
+          "cell": {
+            "x": -7,
+            "y": -2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Forge.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Forge.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Forge.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Forge.prefab",
+          "visual": "Forge A review model with #7 materials and an icon",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": -9,
+            "y": -1,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/pWall.asset",
+          "targetTile": "Assets/RkdaTest/Tiles/Wall_W01_1_5.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Wall.prefab",
+          "targetPrefab": "Assets/RkdaTest/Prefabs/Wall_W01_1_5.prefab",
+          "visual": "Existing #7 art",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": -7,
+            "y": -1,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/BreakableWall/BreakableWall3D.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_BreakableWall3D.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/BreakableWall3D.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_BreakableWall3D.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 12,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Laser/Laser_2_Up.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Laser_2_Up.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Laser/Laser_2_Up.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Laser_2_Up.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Laser/Laser_2_Down.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Laser_2_Down.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Laser/Laser_2_Down.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Laser_2_Down.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 2,
+            "y": 0,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Laser/Laser_2_Left.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Laser_2_Left.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Laser/Laser_2_Left.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Laser_2_Left.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 3,
+            "y": 0,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Laser/Laser_2_Right.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Laser_2_Right.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Laser/Laser_2_Right.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Laser_2_Right.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Laser/Laser_1_Up.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Laser_1_Up.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Laser/Laser_1_Up.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Laser_1_Up.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 1,
+            "y": 1,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Laser/Laser_1_Down.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Laser_1_Down.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Laser/Laser_1_Down.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Laser_1_Down.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 2,
+            "y": 1,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Laser/Laser_1_Left.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Laser_1_Left.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Laser/Laser_1_Left.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Laser_1_Left.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 3,
+            "y": 1,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Laser/Laser_1_Right.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Laser_1_Right.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Laser/Laser_1_Right.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Laser_1_Right.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": -6,
+            "y": 2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Green_Down.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Green_Down.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Green_Down.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Green_Down.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 0,
+            "y": 2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Laser/Laser_0_Up.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Laser_0_Up.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Laser/Laser_0_Up.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Laser_0_Up.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 1,
+            "y": 2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Laser/Laser_0_Down.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Laser_0_Down.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Laser/Laser_0_Down.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Laser_0_Down.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 2,
+            "y": 2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Laser/Laser_0_Left.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Laser_0_Left.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Laser/Laser_0_Left.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Laser_0_Left.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 3,
+            "y": 2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Laser/Laser_0_Right.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Laser_0_Right.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Laser/Laser_0_Right.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Laser_0_Right.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 6,
+            "y": 2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Green_Down.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Green_Down.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Green_Down.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Green_Down.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 7,
+            "y": 2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Purple_Down.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Purple_Down.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Purple_Down.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Purple_Down.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 8,
+            "y": 2,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Amber_Down.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Amber_Down.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Amber_Down.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Amber_Down.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 6,
+            "y": 3,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Green_Left.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Green_Left.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Green_Left.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Green_Left.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 7,
+            "y": 3,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Purple_Left.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Purple_Left.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Purple_Left.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Purple_Left.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 8,
+            "y": 3,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Amber_Left.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Amber_Left.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Amber_Left.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Amber_Left.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 0,
+            "y": 4,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/ShiftBlock/ShiftBlock_1_Up.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_ShiftBlock_1_Up.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/ShiftBlock/ShiftBlock_1_Up.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_ShiftBlock_1_Up.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 1,
+            "y": 4,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/ShiftBlock/ShiftBlock_1_Down.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_ShiftBlock_1_Down.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/ShiftBlock/ShiftBlock_1_Down.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_ShiftBlock_1_Down.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 2,
+            "y": 4,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/ShiftBlock/ShiftBlock_1_Left.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_ShiftBlock_1_Left.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/ShiftBlock/ShiftBlock_1_Left.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_ShiftBlock_1_Left.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 3,
+            "y": 4,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/ShiftBlock/ShiftBlock_1_Right.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_ShiftBlock_1_Right.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/ShiftBlock/ShiftBlock_1_Right.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_ShiftBlock_1_Right.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 6,
+            "y": 4,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Green_Up.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Green_Up.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Green_Up.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Green_Up.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 7,
+            "y": 4,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Purple_Up.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Purple_Up.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Purple_Up.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Purple_Up.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 8,
+            "y": 4,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Amber_Up.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Amber_Up.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Amber_Up.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Amber_Up.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 0,
+            "y": 5,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/ToggleBlock/ToggleBlock_1.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_ToggleBlock_1.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/ToggleBlock/ToggleBlock_1.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_ToggleBlock_1.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 1,
+            "y": 5,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/ToggleBlock/ToggleBlock_2.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_ToggleBlock_2.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/ToggleBlock/ToggleBlock_2.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_ToggleBlock_2.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 6,
+            "y": 5,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Green_Right.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Green_Right.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Green_Right.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Green_Right.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 7,
+            "y": 5,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Purple_Right.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Purple_Right.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Purple_Right.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Purple_Right.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 8,
+            "y": 5,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Amber_Right.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Amber_Right.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Amber_Right.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Amber_Right.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 0,
+            "y": 6,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Switch/Switch_1.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Switch_1.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Switch/Switch_1.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Switch_1.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 1,
+            "y": 6,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Switch/Switch_2.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Switch_2.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Switch/Switch_2.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Switch_2.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 1
+        },
+        {
+          "cell": {
+            "x": 6,
+            "y": 6,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Portal/Portal_Green.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Portal_Green.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Portal/Portal_Green.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Portal_Green.prefab",
+          "visual": "Stock portal with #7 rim and original pair colors",
+          "materialSlots": 1,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 7,
+            "y": 6,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Portal/Portal_Purple.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Portal_Purple.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Portal/Portal_Purple.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Portal_Purple.prefab",
+          "visual": "Stock portal with #7 rim and original pair colors",
+          "materialSlots": 1,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": 8,
+            "y": 6,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Portal/Portal_Amber.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Portal_Amber.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Portal/Portal_Amber.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Portal_Amber.prefab",
+          "visual": "Stock portal with #7 rim and original pair colors",
+          "materialSlots": 1,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": -6,
+            "y": 7,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Reflector/ReflectorMirror1.asset",
+          "targetTile": "Assets/RkdaTest/Tiles/Reflector_F03_Slash.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Reflector/Rotate90Object1.prefab",
+          "targetPrefab": "Assets/RkdaTest/Prefabs/Reflector_F03_Slash.prefab",
+          "visual": "Existing #7 art",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": -5,
+            "y": 7,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Reflector/ReflectorMirror2.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_ReflectorMirror2.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Reflector/Rotate90Object2.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Reflector_F03_Backslash.prefab",
+          "visual": "F03 backslash with stock reflection",
+          "materialSlots": 0,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": -10,
+            "y": 8,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Amber_Down.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Amber_Down.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Amber_Down.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Amber_Down.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        },
+        {
+          "cell": {
+            "x": -9,
+            "y": 8,
+            "z": 0
+          },
+          "sourceTile": "Assets/Tile/Obstacle/Transport/Pipe/Pipe_Purple_Down.asset",
+          "targetTile": "Assets/RkdaTest/Palette/Full/Tiles/Rkda_Pipe_Purple_Down.asset",
+          "sourcePrefab": "Assets/Prefabs/Obstacle/Transport/Pipe/Pipe_Purple_Down.prefab",
+          "targetPrefab": "Assets/RkdaTest/Palette/Full/Prefabs/Rkda_Pipe_Purple_Down.prefab",
+          "visual": "Stock shape with #7 body materials",
+          "materialSlots": 2,
+          "spriteMaterialSlots": 0
+        }
+      ]
+    }
+  ],
+  "originalFilesVerified": true
+}
