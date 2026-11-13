@@ -188,6 +188,7 @@ namespace Pioneer.UI
         // 재개 버튼 처리
         private void HandleResumeClicked()
         {
+            GameManager.Instance?.SavePendingSettings();
             if (_pauseView != null) _pauseView.SetVisible(false);
             _inputRouter.SetEnabled(true);
             _inGameManager.SetPaused(false);
@@ -196,6 +197,7 @@ namespace Pioneer.UI
         // 게임에서 나가기 버튼 처리
         private void HandleExitClicked()
         {
+            GameManager.Instance?.SavePendingSettings();
             _inGameManager.ExitToMapSelect();
         }
 
