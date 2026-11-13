@@ -1,6 +1,6 @@
-// 역할: 맵 전체가 보이도록 카메라를 맞추고, 드래그로 이동·핀치로 확대·축소한다.
+﻿// 역할: 맵 전체가 보이도록 카메라를 맞추고, 드래그로 이동·핀치로 확대·축소한다.
 // 의존: InGameInputRouter(팬·핀치 구독), Camera(Orthographic)
-// 비고: MapLoader가 맵을 불러올 때 FocusOn으로 초기 위치를 정하며, 확대 범위는 맵 맞춤 크기 대비 비율이다.
+// 비고: MapLoader가 맵을 불러올 때 FocusOn으로 초기 위치를 정함
 using UnityEngine;
 
 namespace Pioneer.UI
@@ -13,6 +13,8 @@ namespace Pioneer.UI
         [SerializeField] private float _fitPadding = 0.5f;
         [SerializeField] private float _minZoomRatio = 0.4f;
         [SerializeField] private float _maxZoomRatio = 1.2f;
+        [SerializeField] private float _gridPlaneZ = 0f;
+        [SerializeField] private float _distance = 20f;
 
         private Bounds _mapBounds;
         private float _fitSize;
@@ -38,28 +40,45 @@ namespace Pioneer.UI
         {
             _mapBounds = mapBounds;
 
-            float halfHeight = mapBounds.extents.y + _fitPadding;
-            float halfWidthAsHeight = (mapBounds.extents.x + _fitPadding) / _camera.aspect;
-            _fitSize = Mathf.Max(halfHeight, halfWidthAsHeight);
+            // 격자 평면 위 맵 네 꼭짓점을 카메라 기준 방향으로 돌려, 화면에서 차지하는 반폭·반높이를 구한다
+            Vector3 center = new Vector3(mapBounds.center.x, mapBounds.center.y, _gridPlaneZ);
+            Quaternion toCamera = Quaternion.Inverse(_camera.transform.rotation);
+            float halfWidth = 0f;
+            float halfHeight = 0f;
+            for (int i = 0; i < 4; i++)
+            {
+                float x = (i & 1) == 0 ? -mapBounds.extents.x : mapBounds.extents.x;
+                float y = (i & 2) == 0 ? -mapBounds.extents.y : mapBounds.extents.y;
+                Vector3 local = toCamera * new Vector3(x, y, 0f);
+                halfWidth = Mathf.Max(halfWidth, Mathf.Abs(local.x));
+                halfHeight = Mathf.Max(halfHeight, Mathf.Abs(local.y));
+            }
+
+            _fitSize = Mathf.Max(halfHeight + _fitPadding, (halfWidth + _fitPadding) / _camera.aspect);
             _camera.orthographicSize = _fitSize;
 
-            Vector3 center = mapBounds.center;
-            _camera.transform.position = new Vector3(center.x, center.y, _camera.transform.position.z);
+            // 맵 중앙을 바라보는 방향으로 _distance만큼 물러난 곳에 둔다
+            _camera.transform.position = center - _camera.transform.forward * _distance;
         }
 
-        // 화면 좌표를 월드 좌표로 바꾼다
+        // 화면 좌표를 그리드 위의 월드 좌표로 바꾼다
         public Vector3 ScreenToWorld(Vector2 screenPosition)
         {
-            Vector3 world = _camera.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y, 0f));
-            world.z = 0f;
+            Ray ray = _camera.ScreenPointToRay(new Vector3(screenPosition.x, screenPosition.y, 0f));
+            Plane gridPlane = new Plane(Vector3.back, new Vector3(0f, 0f, _gridPlaneZ));
+            gridPlane.Raycast(ray, out float enter);
+
+            Vector3 world = ray.GetPoint(enter);
+            world.z = _gridPlaneZ; // 부동소수 오차로 칸 좌표의 z가 어긋나지 않게 평면 값으로 고정
             return world;
         }
 
         // 드래그 이동량만큼 카메라를 옮긴다 (손가락을 따라 맵이 움직이도록 반대로 이동)
         private void HandlePanned(Vector2 screenDelta)
         {
-            float unitsPerPixel = 2f * _camera.orthographicSize / Screen.height;
-            _camera.transform.position -= new Vector3(screenDelta.x, screenDelta.y, 0f) * unitsPerPixel;
+            Vector2 screenCenter = ScreenCenter();
+            Vector3 worldDelta = ScreenToWorld(screenCenter + screenDelta) - ScreenToWorld(screenCenter);
+            _camera.transform.position -= worldDelta;
             ClampToBounds();
         }
 
@@ -76,13 +95,20 @@ namespace Pioneer.UI
             ClampToBounds();
         }
 
-        // 카메라 중심이 맵 밖으로 벗어나지 않게 제한한다
+        // 화면 중앙이 바라보는 격자 위 지점이 맵 밖으로 벗어나지 않게 제한한다
         private void ClampToBounds()
         {
-            Vector3 position = _camera.transform.position;
-            position.x = Mathf.Clamp(position.x, _mapBounds.min.x, _mapBounds.max.x);
-            position.y = Mathf.Clamp(position.y, _mapBounds.min.y, _mapBounds.max.y);
-            _camera.transform.position = position;
+            Vector3 focus = ScreenToWorld(ScreenCenter());
+            Vector3 clamped = focus;
+            clamped.x = Mathf.Clamp(clamped.x, _mapBounds.min.x, _mapBounds.max.x);
+            clamped.y = Mathf.Clamp(clamped.y, _mapBounds.min.y, _mapBounds.max.y);
+            _camera.transform.position += clamped - focus;
+        }
+
+        // 카메라가 그리는 화면 영역의 중앙 좌표
+        private Vector2 ScreenCenter()
+        {
+            return _camera.pixelRect.center;
         }
     }
 }
