@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7aa9f025fae565042af5c49aa3951b42, type: 3}
+  m_Name: Rkda_Laser_1_Right
+  m_EditorClassIdentifier: 
+  _sprite: {fileID: 21300000, guid: 65e6c31065969884ebbfce5faf4fa49a, type: 3}
+  _objectPrefab: {fileID: 7934317241699606576, guid: 9b8cb521656e8924cb631b628b52cb26, type: 3}

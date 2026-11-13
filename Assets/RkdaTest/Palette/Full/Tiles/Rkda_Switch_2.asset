@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7aa9f025fae565042af5c49aa3951b42, type: 3}
+  m_Name: Rkda_Switch_2
+  m_EditorClassIdentifier: 
+  _sprite: {fileID: 21300000, guid: 0404300d42e551743b5561b6b15c9f2a, type: 3}
+  _objectPrefab: {fileID: 5389047794492247570, guid: 71e146dc3fa04664595a41ff8fdb04eb, type: 3}

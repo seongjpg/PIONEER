@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 203f5749975f083419c87c0ac7275399, type: 3}
+  m_Name: M03Registry
+  m_EditorClassIdentifier: 
+  _worldName: RkdaTest
+  _maps:
+  - _mapId: rkda-m03-07
+    _mapScene: {fileID: 102900000, guid: ec4b19eede201e1439da0e64cba26f9d, type: 3}
+    _mapSceneName: 2026_11_11_AssetTestScene
+    _spawnCell: {x: 1, y: 1, z: 0}
