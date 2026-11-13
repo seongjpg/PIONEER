@@ -1,4 +1,4 @@
-using Pioneer.Ball;
+﻿using Pioneer.Ball;
 using UnityEngine;
 
 namespace Pioneer.Objects
@@ -10,7 +10,7 @@ namespace Pioneer.Objects
         public Sprite onSprite;
         public Sprite offSprite;
 
-        private bool _isOn;
+        public bool _isOn;
 
         public bool IsOn => _isOn;
 
@@ -25,6 +25,7 @@ namespace Pioneer.Objects
             RefreshVisual();
             if (Map != null) ShiftBlockObject.ResolveSwitchMoves(Map, this);
             SendSignal();
+            Debug.Log("스위치 on");
         }
 
         private void RefreshVisual()

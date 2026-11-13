@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Pioneer.Ball;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -31,6 +31,7 @@ namespace Pioneer.Objects
         public override void ReceiveSignal(GridObject sender)
         {
             if (sender is SwitchObject sw && sw.index == switchIndex) SetOn(sw.IsOn);
+            Debug.Log($"{this.transform.position}신호 수신");
         }
 
         public override BallMovement CreateMovement(BallMovement current)

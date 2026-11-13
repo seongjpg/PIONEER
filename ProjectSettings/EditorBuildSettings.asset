@@ -18,9 +18,21 @@ EditorBuildSettings:
     path: Assets/Scenes/Build/World/W_001/M_02.unity
     guid: 5b6d09e1bf6d08249a75496e5250f2cb
   - enabled: 1
+    path: Assets/RkdaTest/Scenes/2026_11_11_AssetTestScene.unity
+    guid: ec4b19eede201e1439da0e64cba26f9d
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_005/00501.unity
+    guid: ca2ee43321f509a4ead8cadf583b754a
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_005/00502.unity
+    guid: 3b8ffcd6bd6699e43857ffa467eeb6a4
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_005/00505.unity
+    guid: ec01df66b2ebac745ba9d88e201872a5
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 65b6da7b725d3a1488c1046f7ffb922c
   - enabled: 1
-    path: Assets/RkdaTest/Scenes/2026_11_11_AssetTestScene.unity
-    guid: ec4b19eede201e1439da0e64cba26f9d
+    path: Assets/Scenes/Build/World/W_005/00509.unity
+    guid: f400d7eb80625164bab6934803ee0c13
   m_configObjects: {}
