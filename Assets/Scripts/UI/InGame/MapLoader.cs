@@ -131,6 +131,7 @@ namespace Pioneer.UI
             _currentMap.MapGrid.SetSpawnCell(entry.SpawnCell);
             PlaceBall(_currentMap);
             if (_cameraController != null) _cameraController.FocusOn(_currentMap.GetWorldBounds());
+            AudioController.Current?.PlayMapBgm(entry.BgmClip);
             MapLoaded?.Invoke(_currentMap);
         }
 

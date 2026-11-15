@@ -1,4 +1,5 @@
 using Pioneer.Ball;
+using Pioneer.Sound;
 using UnityEngine;
 
 namespace Pioneer.Objects
@@ -14,8 +15,11 @@ namespace Pioneer.Objects
 
         public bool IsOn => _isOn;
 
+        private ObjectSound _objectSound;
+
         private void Awake()
         {
+            _objectSound = GetComponent<ObjectSound>();
             RefreshVisual();
         }
 
@@ -23,6 +27,7 @@ namespace Pioneer.Objects
         {
             _isOn = !_isOn;
             RefreshVisual();
+            _objectSound?.PlayInteractionSound();
             if (Map != null) ShiftBlockObject.ResolveSwitchMoves(Map, this);
             SendSignal();
         }

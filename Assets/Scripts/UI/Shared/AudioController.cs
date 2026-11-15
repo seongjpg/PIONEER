@@ -1,36 +1,130 @@
-// 역할: AudioMixer에 볼륨을 적용하고 BGM·효과음을 재생한다.
-// 의존: SettingsData(Data), AudioMixer, AudioSource
-// 비고: GameManager와 같은 오브젝트에 붙어 GameManager가 소유한다.
+// 역할: 씬의 배경음과 공용 AudioMixer를 제어한다.
 using System;
+using System.IO;
 using Pioneer.Data;
 using UnityEngine;
 using UnityEngine.Audio;
 
 namespace Pioneer.UI
 {
-    // 볼륨 적용과 BGM·효과음 재생
     public class AudioController : MonoBehaviour
     {
         [SerializeField] private AudioMixer _mixer;
         [SerializeField] private AudioSource _bgmSource;
         [SerializeField] private AudioSource _sfxSource;
-        [SerializeField] private string _masterParameter;
-        [SerializeField] private string _sfxParameter;
-        [SerializeField] private string _bgmParameter;
+        [SerializeField] private bool _playOnStart;
 
-        // 설정 값 3종을 믹서에 적용한다
-        public void ApplyVolumes(SettingsData settings) => throw new NotImplementedException();
+        private AudioClip _defaultBgm;
+        private AudioClip _requestedBgm;
+        private LocalSaveRepository _standaloneRepository;
+        private SettingsData _standaloneSettings;
+        private bool _standaloneSettingsDirty;
+        private bool _started;
 
-        // BGM을 교체해 반복 재생한다
-        public void PlayBgm(AudioClip clip) => throw new NotImplementedException();
+        internal static AudioController Current { get; private set; }
 
-        // BGM을 멈춘다
-        public void StopBgm() => throw new NotImplementedException();
+        internal SettingsData Settings
+        {
+            get
+            {
+                if (GameManager.Instance != null) return GameManager.Instance.Settings;
+                if (_standaloneSettings == null)
+                {
+                    _standaloneRepository = new LocalSaveRepository(
+                        Path.Combine(Application.persistentDataPath, "progress.json"));
+                    _standaloneSettings = _standaloneRepository.LoadSettings();
+                }
+                return _standaloneSettings;
+            }
+        }
 
-        // 효과음을 한 번 재생한다
-        public void PlaySfx(AudioClip clip) => throw new NotImplementedException();
+        private void Awake()
+        {
+            if (_bgmSource == null) return;
+            _defaultBgm = _bgmSource.clip;
+            if (_playOnStart) _requestedBgm = _defaultBgm;
+        }
 
-        // 0~1 볼륨을 믹서용 dB 값으로 바꾼다
-        private static float ToDecibel(float volume) => throw new NotImplementedException();
+        private void OnEnable() => Current = this;
+
+        private void OnDisable()
+        {
+            if (Current == this) Current = null;
+            SaveStandaloneSettings();
+        }
+
+        private void Start()
+        {
+            ApplyVolumes(Settings);
+            _started = true;
+            PlayBgm(_requestedBgm);
+        }
+
+        public void ApplyVolumes(SettingsData settings)
+        {
+            if (_mixer == null || settings == null) return;
+            _mixer.SetFloat("MasterVolume", ToDecibel(settings.MasterVolume));
+            _mixer.SetFloat("BgmVolume", ToDecibel(settings.BgmVolume));
+            _mixer.SetFloat("SfxVolume", ToDecibel(settings.SfxVolume));
+        }
+
+        internal void PlayMapBgm(AudioClip clip) => PlayBgm(clip != null ? clip : _defaultBgm);
+
+        public void PlayBgm(AudioClip clip)
+        {
+            _requestedBgm = clip;
+            if (!_started || _bgmSource == null) return;
+            if (clip == null)
+            {
+                _bgmSource.Stop();
+                return;
+            }
+
+            if (_bgmSource.clip == clip && _bgmSource.isPlaying) return;
+
+            _bgmSource.clip = clip;
+            _bgmSource.loop = true;
+            _bgmSource.Play();
+        }
+
+        public void StopBgm() => PlayBgm(null);
+
+        public void PlaySfx(AudioClip clip)
+        {
+            if (_sfxSource != null && clip != null) _sfxSource.PlayOneShot(clip);
+        }
+
+        internal void ChangeStandaloneSettings(Action<SettingsData> change)
+        {
+            if (GameManager.Instance != null) return;
+            SettingsData settings = Settings;
+            change(settings);
+            _standaloneSettingsDirty = true;
+            ApplyVolumes(settings);
+        }
+
+        internal void SaveStandaloneSettings()
+        {
+            if (!_standaloneSettingsDirty) return;
+            try
+            {
+                _standaloneRepository.SaveSettings(_standaloneSettings);
+                _standaloneSettingsDirty = false;
+            }
+            catch (PlayerPrefsException error)
+            {
+                Debug.LogWarning($"볼륨 설정을 저장하지 못했습니다: {error.Message}");
+            }
+        }
+
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused) SaveStandaloneSettings();
+        }
+
+        private void OnApplicationQuit() => SaveStandaloneSettings();
+
+        private static float ToDecibel(float volume) =>
+            20f * Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f));
     }
 }

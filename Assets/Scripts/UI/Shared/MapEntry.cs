@@ -16,10 +16,12 @@ namespace Pioneer.UI
 #endif
         [SerializeField] private string _mapSceneName;
         [SerializeField] private Vector3Int _spawnCell;
+        [SerializeField] private AudioClip _bgmClip;
 
         public string MapId => _mapId;
         public string MapSceneName => _mapSceneName;
         public Vector3Int SpawnCell => _spawnCell;
+        public AudioClip BgmClip => _bgmClip;
         public bool HasScene => !string.IsNullOrEmpty(_mapSceneName);
 
 #if UNITY_EDITOR
