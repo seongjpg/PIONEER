@@ -1,4 +1,5 @@
 using Pioneer.Ball;
+using Pioneer.Sound;
 using UnityEngine;
 
 namespace Pioneer.Objects
@@ -15,15 +16,20 @@ namespace Pioneer.Objects
         public bool IsOn => _isOn;
         public override bool IsSolid => _isOn;
 
+        private ObjectSound _objectSound;
+
         private void Awake()
         {
+            _objectSound = GetComponent<ObjectSound>();
             RefreshVisual();
         }
 
         public bool TrySetOn(bool isOn)
         {
+            bool changed = _isOn != isOn;
             _isOn = isOn;
             RefreshVisual();
+            if (changed) _objectSound?.PlayInteractionSound();
             return true;
         }
 

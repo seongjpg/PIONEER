@@ -19,7 +19,7 @@ namespace Pioneer.Objects
         // 공을 사망시킨다 (연출 후 InGameManager가 정지 처리)
         public override void ApplyState(BallModel model)
         {   
-            objectSound.PlayInteractionSound();
+            objectSound?.PlayInteractionSound();
             model.Kill();
         }
     }
