@@ -1,0 +1,9 @@
+Temporary BGM by MintoDog (CC0 1.0)
+
+TitleBgm.ogg: Cozy Puzzle Title
+https://opengameart.org/content/cozy-puzzle-title
+
+InGameBgm.ogg: Cozy Puzzle In-Game 1
+https://opengameart.org/content/cozy-puzzle-in-game-1
+
+https://creativecommons.org/publicdomain/zero/1.0/

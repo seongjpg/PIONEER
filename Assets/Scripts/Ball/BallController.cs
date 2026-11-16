@@ -212,7 +212,15 @@ namespace Pioneer.Ball
         // 접촉이 겹쳐도 사망 연출은 한 번만 시작한다.
         public void Kill()
         {   
-            if (_isRunning && !_isDying && !_isPaused) _model.Kill();
+            TryKill();
+        }
+
+        internal bool TryKill()
+        {
+            if (!_isRunning || _isDying || _isPaused) return false;
+
+            _model.Kill();
+            return true;
         }
 
         // 일시정지 여부를 바꾼다
@@ -307,6 +315,7 @@ namespace Pioneer.Ball
             Vector3 destination = _mapGrid.CellToWorldCenter(exit.Cell);
             _transportExit = exit;
             Teleport(destination);
+            entrance.PlayTransportSound();
             if (entrance is PipeObject)
                 ReplaceWithTransportDirection(direction);
             else if (HasTimedTemporary)

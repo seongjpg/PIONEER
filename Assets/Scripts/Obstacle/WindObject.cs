@@ -4,6 +4,7 @@
 using System.Collections.Generic;
 using Pioneer.Ball;
 using Pioneer.Objects;
+using Pioneer.Sound;
 using UnityEngine;
 
 namespace Pioneer.Templet
@@ -17,6 +18,18 @@ namespace Pioneer.Templet
 
         public override bool IsSolid => true;
         public Vector2Int Direction => _direction;
+
+        private ObjectSound _objectSound;
+
+        private void Awake()
+        {
+            _objectSound = GetComponent<ObjectSound>();
+        }
+
+        internal void PlayPushSound()
+        {
+            _objectSound?.PlayInteractionSound();
+        }
 
         public override void SaveRunState()
         {

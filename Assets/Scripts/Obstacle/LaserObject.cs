@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Pioneer.Ball;
+using Pioneer.Sound;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -17,6 +18,13 @@ namespace Pioneer.Objects
         public bool IsOn => isOn;
         public override bool IsSolid => true;
 
+        private ObjectSound _objectSound;
+
+        private void Awake()
+        {
+            _objectSound = GetComponent<ObjectSound>();
+        }
+
         private void FixedUpdate()
         {
             RefreshBeam();
@@ -30,7 +38,11 @@ namespace Pioneer.Objects
 
         public override void ReceiveSignal(GridObject sender)
         {
-            if (sender is SwitchObject sw && sw.index == switchIndex) SetOn(sw.IsOn);
+            if (!(sender is SwitchObject sw) || sw.index != switchIndex) return;
+
+            bool activated = !isOn && sw.IsOn;
+            SetOn(sw.IsOn);
+            if (activated) _objectSound?.PlayInteractionSound();
         }
 
         public override BallMovement CreateMovement(BallMovement current)
