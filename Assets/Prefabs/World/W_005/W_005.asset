@@ -64,6 +64,16 @@ MonoBehaviour:
     _mapSceneName: 00510
     _spawnCell: {x: -3, y: -6, z: 0}
     _bgmClip: {fileID: 0}
+  - _mapId: 00511
+    _mapScene: {fileID: 102900000, guid: fbfe15cb316e1734dbf162f5d52b0aba, type: 3}
+    _mapSceneName: 00511
+    _spawnCell: {x: -7, y: 3, z: 0}
+    _bgmClip: {fileID: 0}
+  - _mapId: 00512
+    _mapScene: {fileID: 102900000, guid: d0dc5079f33e81246928a251c35e34ea, type: 3}
+    _mapSceneName: 00512
+    _spawnCell: {x: -7, y: 3, z: 0}
+    _bgmClip: {fileID: 0}
   - _mapId: 00515
     _mapScene: {fileID: 102900000, guid: f400d7eb80625164bab6934803ee0c13, type: 3}
     _mapSceneName: 00515

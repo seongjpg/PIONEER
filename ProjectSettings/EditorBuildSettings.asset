@@ -51,6 +51,12 @@ EditorBuildSettings:
     path: Assets/Scenes/Build/World/W_005/00510.unity
     guid: ec01df66b2ebac745ba9d88e201872a5
   - enabled: 1
+    path: Assets/Scenes/Build/World/W_005/00511.unity
+    guid: fbfe15cb316e1734dbf162f5d52b0aba
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_005/00512.unity
+    guid: d0dc5079f33e81246928a251c35e34ea
+  - enabled: 1
     path: Assets/Scenes/Build/World/W_005/00515.unity
     guid: f400d7eb80625164bab6934803ee0c13
   - enabled: 1
