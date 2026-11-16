@@ -3,6 +3,7 @@
 // 선풍기(WindObject) 없이 단독으로 놓는 바람 칸이다. 템플릿 스크립트입니다.
 using Pioneer.Ball;
 using Pioneer.Objects;
+using Pioneer.Sound;
 using UnityEngine;
 
 namespace Pioneer.Templet
@@ -11,12 +12,22 @@ namespace Pioneer.Templet
     {
         [SerializeField] private Vector2Int _direction = Vector2Int.right;
 
+        private ObjectSound _objectSound;
+
         public Vector2Int Direction => _direction;
+
+        private void Awake()
+        {
+            _objectSound = GetComponent<ObjectSound>();
+        }
 
         // 바람과 수직으로 들어온 공을 바람 방향으로 한 칸 민 뒤 원래 이동으로 돌려보낸다
         public override BallMovement CreateMovement(BallMovement current)
         {
-            return CanPush(current) ? BallMovement.TemporaryMove(_direction, 1) : current;
+            if (!CanPush(current)) return current;
+
+            _objectSound?.PlayInteractionSound();
+            return BallMovement.TemporaryMove(_direction, 1);
         }
 
         // 수직 진입이고, 임시 이동 중이 아니며, 밀려날 칸이 맵 안의 빈 칸(또는 통과 오브젝트)일 때만 민다

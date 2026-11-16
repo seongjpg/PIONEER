@@ -177,10 +177,10 @@ namespace Pioneer.UI
             _inputRouter.SetEnabled(false);
             if (_pauseView == null) return;
 
-            GameManager gameManager = GameManager.Instance;
-            if (gameManager != null && gameManager.Settings != null)
+            var settings = GameManager.Instance?.Settings ?? AudioController.Current?.Settings;
+            if (settings != null)
             {
-                _pauseView.Volume.SetVolumes(gameManager.Settings.MasterVolume, gameManager.Settings.SfxVolume, gameManager.Settings.BgmVolume);
+                _pauseView.Volume.SetVolumes(settings.MasterVolume, settings.SfxVolume, settings.BgmVolume);
             }
             _pauseView.SetVisible(true);
         }
@@ -188,7 +188,7 @@ namespace Pioneer.UI
         // 재개 버튼 처리
         private void HandleResumeClicked()
         {
-            GameManager.Instance?.SavePendingSettings();
+            SaveVolumeSettings();
             if (_pauseView != null) _pauseView.SetVisible(false);
             _inputRouter.SetEnabled(true);
             _inGameManager.SetPaused(false);
@@ -197,8 +197,15 @@ namespace Pioneer.UI
         // 게임에서 나가기 버튼 처리
         private void HandleExitClicked()
         {
-            GameManager.Instance?.SavePendingSettings();
+            SaveVolumeSettings();
             _inGameManager.ExitToMapSelect();
+        }
+
+        private static void SaveVolumeSettings()
+        {
+            GameManager gameManager = GameManager.Instance;
+            if (gameManager != null) gameManager.SavePendingSettings();
+            else AudioController.Current?.SaveStandaloneSettings();
         }
 
         // 마스터 볼륨 변경 처리
@@ -206,6 +213,7 @@ namespace Pioneer.UI
         {
             GameManager gameManager = GameManager.Instance;
             if (gameManager != null) gameManager.SetMasterVolume(volume);
+            else AudioController.Current?.ChangeStandaloneSettings(settings => settings.MasterVolume = Mathf.Clamp01(volume));
         }
 
         // 효과음 볼륨 변경 처리
@@ -213,6 +221,7 @@ namespace Pioneer.UI
         {
             GameManager gameManager = GameManager.Instance;
             if (gameManager != null) gameManager.SetSfxVolume(volume);
+            else AudioController.Current?.ChangeStandaloneSettings(settings => settings.SfxVolume = Mathf.Clamp01(volume));
         }
 
         // 배경음 볼륨 변경 처리
@@ -220,6 +229,7 @@ namespace Pioneer.UI
         {
             GameManager gameManager = GameManager.Instance;
             if (gameManager != null) gameManager.SetBgmVolume(volume);
+            else AudioController.Current?.ChangeStandaloneSettings(settings => settings.BgmVolume = Mathf.Clamp01(volume));
         }
 
         // 다음 맵으로 버튼 처리

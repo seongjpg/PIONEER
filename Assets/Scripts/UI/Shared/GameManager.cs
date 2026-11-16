@@ -13,7 +13,6 @@ namespace Pioneer.UI
     public class GameManager : MonoBehaviour
     {
         [SerializeField] private MapContainer _mapContainer;
-        [SerializeField] private AudioController _audioController;
         [SerializeField] private string _titleSceneName = "Title";
         [SerializeField] private string _inGameSceneName = "InGame";
         [SerializeField] private bool _unlockAllInEditor;
@@ -27,7 +26,7 @@ namespace Pioneer.UI
         public static GameManager Instance { get; private set; }
 
         public MapContainer MapContainer => _mapContainer;
-        public AudioController Audio => _audioController;
+        public AudioController Audio => AudioController.Current;
         public SettingsData Settings => _settings;
         public int SelectedWorld { get; private set; }
         public int SelectedMap { get; private set; }
@@ -115,6 +114,7 @@ namespace Pioneer.UI
         {
             _settings.MasterVolume = Mathf.Clamp01(volume);
             _settingsDirty = true;
+            Audio?.ApplyVolumes(_settings);
         }
 
         // 효과음 볼륨 설정값을 바꾼다
@@ -122,6 +122,7 @@ namespace Pioneer.UI
         {
             _settings.SfxVolume = Mathf.Clamp01(volume);
             _settingsDirty = true;
+            Audio?.ApplyVolumes(_settings);
         }
 
         // 배경음 볼륨 설정값을 바꾼다
@@ -129,6 +130,7 @@ namespace Pioneer.UI
         {
             _settings.BgmVolume = Mathf.Clamp01(volume);
             _settingsDirty = true;
+            Audio?.ApplyVolumes(_settings);
         }
 
         public void SavePendingSettings()

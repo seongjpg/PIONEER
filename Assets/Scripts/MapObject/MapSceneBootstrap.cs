@@ -23,6 +23,10 @@ namespace Pioneer.Test
             if (Object.FindObjectsByType<MapRoot>(FindObjectsSortMode.None).Length == 0) return;
 
             Scene activeScene = SceneManager.GetActiveScene();
+
+            // The SFX playtest supplies its own ball, camera and controls.
+            SfxPlaytestDriver sfxDriver = Object.FindFirstObjectByType<SfxPlaytestDriver>();
+            if (sfxDriver != null && sfxDriver.gameObject.scene == activeScene) return;
             foreach (MapTestDriver driver in Object.FindObjectsByType<MapTestDriver>(FindObjectsSortMode.None))
             {
                 if (driver.gameObject.scene == activeScene && driver.PlayOnStart) return;

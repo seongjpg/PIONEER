@@ -1,6 +1,7 @@
 
 using Pioneer.Ball;
 using Pioneer.Objects;
+using Pioneer.Sound;
 using UnityEngine;
 
 namespace Pioneer.Objects
@@ -17,8 +18,11 @@ namespace Pioneer.Objects
 
         public override bool IsSolid => true;
 
+        private ObjectSound _objectSound;
+
         private void Awake()
         {
+            _objectSound = GetComponent<ObjectSound>();
             _collider = GetComponent<BoxCollider2D>();
         }
 
@@ -53,6 +57,7 @@ namespace Pioneer.Objects
                 );
 
                 projectile.Initialize(direction, _ball, Map, this);
+                _objectSound?.PlayInteractionSound();
             }
 
             return BallMovement.Straight(current.Direction * -1);
