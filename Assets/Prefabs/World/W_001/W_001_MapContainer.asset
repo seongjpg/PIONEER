@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _worlds:
   - {fileID: 11400000, guid: e833ad20a78250841b166f81424a023e, type: 2}
+  - {fileID: 11400000, guid: 92d0aa5063eaff546af876d549219d98, type: 2}
+  - {fileID: 11400000, guid: f482c533927feb045be7206dd91e1594, type: 2}
