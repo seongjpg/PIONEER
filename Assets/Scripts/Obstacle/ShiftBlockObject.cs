@@ -70,7 +70,7 @@ namespace Pioneer.Objects
 
                 // 같은 신호를 받는 Toggle은 전환 후의 점유 상태로 판정한다.
                 bool isSolid = gridObject is ToggleBlockObject toggle && toggle.switchIndex == source.index
-                    ? isOn
+                    ? !isOn
                     : gridObject.IsSolid;
                 if (isSolid) occupants.Add((gridObject.Cell, request));
             }

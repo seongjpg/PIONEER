@@ -11,10 +11,10 @@ namespace Pioneer.Objects
         public Collider2D _collider;
         public Sprite _onSprite;
         public Sprite _offSprite;
-        public bool _isOn = true;
+        public bool _isOn;
 
         public bool IsOn => _isOn;
-        public override bool IsSolid => _isOn;
+        public override bool IsSolid => !_isOn;
 
         private ObjectSound _objectSound;
 
@@ -35,8 +35,7 @@ namespace Pioneer.Objects
 
         public override BallMovement CreateMovement(BallMovement current)
         {
-            return _isOn ? BallMovement.Straight(current.Direction * -1) : current;
-            // isOn 켜져있으면 튕기고 아니면 통과
+            return IsSolid ? BallMovement.Straight(current.Direction * -1) : current;
         }
 
         public override void ReceiveSignal(GridObject sender)
@@ -50,7 +49,7 @@ namespace Pioneer.Objects
             if (_collider == null) _collider = GetComponent<Collider2D>();
             if (_renderer == null) _renderer = GetComponentInChildren<SpriteRenderer>();
 
-            if (_collider != null) _collider.enabled = _isOn;
+            if (_collider != null) _collider.enabled = IsSolid;
             if (_renderer != null) _renderer.sprite = _isOn ? _onSprite : _offSprite;
         }
     }
