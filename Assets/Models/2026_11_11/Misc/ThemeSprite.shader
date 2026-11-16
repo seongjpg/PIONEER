@@ -1,4 +1,4 @@
-Shader "Pioneer/RkdaTest/Theme Sprite"
+Shader "Pioneer/Map Art/Theme Sprite"
 {
     Properties
     {
