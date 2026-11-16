@@ -228,6 +228,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: 01_Object
       objectReference: {fileID: 0}
+    - target: {fileID: 6110658325639630453, guid: ed904b822e685b04db81a91ead8a9b5c, type: 3}
+      propertyPath: _cellBounds.m_Position.x
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6110658325639630453, guid: ed904b822e685b04db81a91ead8a9b5c, type: 3}
+      propertyPath: _cellBounds.m_Position.y
+      value: -7
+      objectReference: {fileID: 0}
     - target: {fileID: 6512159368323028310, guid: ed904b822e685b04db81a91ead8a9b5c, type: 3}
       propertyPath: m_Name
       value: MapGrid
