@@ -99,7 +99,7 @@ MonoBehaviour:
   _rightSprite: {fileID: 21300000, guid: e063454bd47dca94fbc67dbdbfeee975, type: 3}
   _upSprite: {fileID: 21300000, guid: 068d4877fe1cc1c41a1c2c873b654f0e, type: 3}
   _downSprite: {fileID: 21300000, guid: a163216c382b05346942df300ae86839, type: 3}
-  _content: {fileID: 0}
+  _content: {fileID: -8143663308710013011, guid: 0de1517cc4bffe64f9f623c1d6bba28e, type: 3}
 --- !u!1 &5678865506759835863
 GameObject:
   m_ObjectHideFlags: 0
