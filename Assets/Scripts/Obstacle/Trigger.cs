@@ -29,8 +29,10 @@ namespace Pioneer.Objects
         [SerializeField] private Sprite _rightSprite;
         [SerializeField] private Sprite _upSprite;
         [SerializeField] private Sprite _downSprite;
-        [Tooltip("같은 칸 중앙에 둔 자식 GridObject. 비워 두면 빈 블록으로 동작합니다.")]
+        [Tooltip("내부에 생성할 GridObject 프리팹 또는 기존 자식 GridObject. 비워 두면 빈 블록으로 동작.")]
         [SerializeField] private GridObject _content;
+        // 프리팹에서 생성하거나 기존 자식에서 가져온 실제 내부 오브젝트
+        private GridObject _contentInstance;
 
         // 프리팹의 요구 조건(_requiredSides)과 실제 진입으로 켜진 상태를 분리
         private Sides _activeSides;
@@ -63,11 +65,6 @@ namespace Pioneer.Objects
             _collider.isTrigger = true;
             if (RequiredSides == Sides.None)
                 Debug.LogError("[Trigger] Required Sides에 최소 한 방향을 지정하세요.", this);
-            if (_content != null && (_content == this || !_content.transform.IsChildOf(transform)))
-            {
-                Debug.LogError("[Trigger] Content에는 Trigger의 자식 GridObject를 지정하세요.", this);
-                _content = null;
-            }
 
             if (_visual != null) _body = _visual.GetComponent<SpriteRenderer>();
             if (_body != null)
@@ -84,12 +81,27 @@ namespace Pioneer.Objects
         // 내부 오브젝트를 맵에 등록한 뒤 잠금 상태 적용
         private void Start()
         {
+            if (_content != null)
+            {
+                if (_content != this && _content.transform.IsChildOf(transform))
+                    _contentInstance = _content;
+                else if (!_content.gameObject.scene.IsValid())
+                {
+                    // 프리팹 에셋은 블록마다 한 번 생성하고 같은 칸 중앙에 배치
+                    _contentInstance = Instantiate(_content, transform, false);
+                    _contentInstance.transform.localPosition = Vector3.zero;
+                }
+                else
+                    Debug.LogError("[Trigger] Content에는 GridObject 프리팹 또는 이 블록의 자식을 지정하세요.", this);
+            }
+
             // 자식도 맵 신호와 실행 상태 저장·복원을 받도록 등록
             // ObjectTile.StartUp에서 부모 Initialize 완료 후 실행
-            if (_content != null && Map != null)
-                _content.Initialize(Map, Cell, IsPlacedByPlayer);
+            if (_contentInstance != null && Map != null)
+                _contentInstance.Initialize(Map, Cell, IsPlacedByPlayer);
             // 자식의 Awake 초기화 완료 후 잠금 상태에 맞춰 비활성화
-            if (_content != null && !_content.gameObject.activeSelf) _content.gameObject.SetActive(true);
+            if (_contentInstance != null && !_contentInstance.gameObject.activeSelf)
+                _contentInstance.gameObject.SetActive(true);
             _started = true;
             RefreshVisual();
         }
@@ -186,7 +198,7 @@ namespace Pioneer.Objects
             if (_collider != null) _collider.enabled = !IsOpen;
             // 잠금 중에는 내부 콜라이더도 비활성화. 해제 후 내부 오브젝트에서 직접 접촉 처리
             // 새 접촉은 다음 물리 처리에서 판정. 내부 효과는 해당 오브젝트의 접촉 로직에서 실행
-            if (_started && _content != null) _content.gameObject.SetActive(IsOpen);
+            if (_started && _contentInstance != null) _contentInstance.gameObject.SetActive(IsOpen);
             for (int i = 0; i < _indicators.Length; i++)
             {
                 if (_indicators[i] == null) continue;
