@@ -1,4 +1,4 @@
-﻿// 역할: 공을 현재 이동 방식(BallMovement)대로 움직이고, 오브젝트 접촉 시 정렬 후 상태·이동 변경을 적용하며, 사망 시 연출 후 정지를 요청한다.
+// 역할: 공을 현재 이동 방식(BallMovement)대로 움직이고, 오브젝트 접촉 시 정렬 후 상태·이동 변경을 적용하며, 사망 시 연출 후 정지를 요청한다.
 // 의존: BallModel, BallView, BallMovement, MapGrid·IBallMovementChanger·IBallStateChanger
 // 정렬·사망 연출 대기는 FixedUpdate 스텝 수로 세며, 사망·클리어는 이벤트로 InGameManager에 알린다.
 using System;
@@ -305,6 +305,12 @@ namespace Pioneer.Ball
         private void ApplyTransport(TransportObject entrance, bool shouldTransport)
         {
             Vector2Int incoming = _currentMovement.Direction;
+            if (entrance is PipeObject pipe && !pipe.AllowsEntry(incoming))
+            {
+                TryKill();
+                return;
+            }
+
             if (!shouldTransport || !entrance.TryGetExit(incoming, out TransportObject exit, out Vector2Int direction))
             {
                 Teleport(GetSnapPosition(entrance.transform.position, true));

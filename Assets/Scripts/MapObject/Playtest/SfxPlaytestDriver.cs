@@ -66,7 +66,7 @@ namespace Pioneer.Test
                 ("Portal transfers once at the entrance", () => ArrangePortal(true)),
                 ("Portal without a partner", () => ArrangePortal(false)),
                 ("Pipe accepts the correct direction", () => ArrangePipe(true)),
-                ("Pipe rejects the wrong direction", () => ArrangePipe(false)),
+                ("Pipe kills ball entering from the wrong side", () => ArrangePipe(false)),
                 ("Switch opens toggle, moves shift and extinguishes laser", () => ArrangeSwitch(false)),
                 ("Unchanged toggle, blocked shift, already-extinguished laser", () => ArrangeSwitch(true)),
                 ("Laser starts OFF and firing without sound", () =>
@@ -272,7 +272,7 @@ namespace Pioneer.Test
         {
             Place(correctEntry ? _pipeLeft : _pipeRight, 0, 0, correctEntry ? 1 : 0);
             Place(_pipeRight, 2, 3, 0);
-            return correctEntry ? () => _furthestY > 3f : () => _ball.InteractionDirection == Vector2Int.left;
+            return correctEntry ? () => _furthestY > 3f : () => _died;
         }
 
         private Func<bool> ArrangeSwitch(bool blocked)

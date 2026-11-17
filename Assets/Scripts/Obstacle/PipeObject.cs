@@ -9,7 +9,7 @@ namespace Pioneer.Objects
 
         protected override int ConnectionIndex => pipeIndex;
         public override bool IsSolid => true;
-        protected override bool AllowsEntry(Vector2Int incoming) => incoming == -openingDirection;
+        internal override bool AllowsEntry(Vector2Int incoming) => incoming == -openingDirection;
         protected override Vector2Int ExitDirection(Vector2Int incoming) => openingDirection;
     }
 }
