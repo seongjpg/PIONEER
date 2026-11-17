@@ -45,7 +45,6 @@ namespace Pioneer.Test
         private bool _alive;
         private bool _ballDied;
         private bool _expectBallDeath;
-        private float _minX;
         private bool _running;
         private string _status;
 
@@ -104,7 +103,8 @@ namespace Pioneer.Test
                 ("Pipe exits in partner's opening direction", () => ArrangeTransport(true)),
                 ("Pipe consumes projectile entering from the wrong side", () => StopsAt(_pipeRight)),
                 ("Pipe kills ball entering from the wrong side", ArrangeBallPipeDeath),
-                ("Pipe reflects when partner's exit is blocked", ArrangeBlockedPipe),
+                ("Pipe consumes projectile when partner's exit is blocked", ArrangeBlockedPipe),
+                ("Unpaired pipe consumes projectile", () => StopsAt(_pipeLeft)),
                 ("Reflector turns projectile north", () =>
                 {
                     Place(_reflector, 2, 0);
@@ -124,7 +124,6 @@ namespace Pioneer.Test
                 _alive = false;
                 _ballDied = false;
                 _expectBallDeath = false;
-                _minX = float.PositiveInfinity;
                 _firingBlock = Place(_shooter, 0, 0);
                 Func<bool> verify = test.Arrange();
                 yield return null;
@@ -141,9 +140,7 @@ namespace Pioneer.Test
                     if (_expectBallDeath && _ballDied) break;
                     ProjectileController projectile = _firingBlock.GetComponentInChildren<ProjectileController>();
                     _alive = projectile != null && projectile.isActiveAndEnabled;
-                    if (!_alive) continue;
-                    _fired = true;
-                    _minX = Mathf.Min(_minX, projectile.transform.position.x);
+                    _fired |= _alive;
                 }
 
                 bool success = _expectBallDeath
@@ -254,11 +251,9 @@ namespace Pioneer.Test
 
         private Func<bool> ArrangeBlockedPipe()
         {
-            Place(_pipeLeft, 2, 0);
             Place(_pipeRight, 3, 3);
             Place(_wall, 4, 3);
-            float beforeShooter = _map.MapGrid.CellToWorldCenter(Vector3Int.left).x;
-            return () => _minX < beforeShooter;
+            return StopsAt(_pipeLeft);
         }
 
         private Func<bool> ArrangeWind(bool fan)

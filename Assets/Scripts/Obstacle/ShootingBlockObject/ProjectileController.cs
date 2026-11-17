@@ -179,14 +179,13 @@ namespace Pioneer.Objects
 
         private bool ApplyTransport(TransportObject entrance, Collider2D contact)
         {
-            if (entrance is PipeObject pipe && !pipe.AllowsEntry(_movement.Direction))
+            if (!entrance.TryGetExit(_movement.Direction, out TransportObject exit, out Vector2Int direction))
             {
+                if (!(entrance is PipeObject)) return Reflect(entrance.Cell, contact);
+
                 Despawn();
                 return true;
             }
-
-            if (!entrance.TryGetExit(_movement.Direction, out TransportObject exit, out Vector2Int direction))
-                return Reflect(entrance.Cell, contact);
 
             Vector2 destination = _map.MapGrid.CellToWorldCenter(exit.Cell);
             _rigidbody.position = destination;
