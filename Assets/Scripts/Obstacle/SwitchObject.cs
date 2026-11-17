@@ -32,6 +32,14 @@ namespace Pioneer.Objects
             SendSignal();
         }
 
+        public override void ReceiveSignal(GridObject sender)
+        {
+            if (!(sender is SwitchObject other) || other.index != index) return;
+
+            _isOn = other.IsOn;
+            RefreshVisual();
+        }
+
         private void RefreshVisual()
         {
             switchRenderer.sprite = _isOn ? onSprite : offSprite;

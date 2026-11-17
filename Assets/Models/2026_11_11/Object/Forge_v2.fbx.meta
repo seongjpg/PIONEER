@@ -3,7 +3,37 @@ guid: c0aa09dcae0da7948bd77a6504f58e9a
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WC_Warm
+    second: {fileID: 2100000, guid: 0ccbefac83b962044948ce4ee76bf5ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WC_Cap
+    second: {fileID: 2100000, guid: b328cb40b07efc649b4f26cd1ea6968c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WC_Cavity
+    second: {fileID: 2100000, guid: b328cb40b07efc649b4f26cd1ea6968c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WC_Porcelain
+    second: {fileID: 2100000, guid: b328cb40b07efc649b4f26cd1ea6968c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WC_Steel
+    second: {fileID: 2100000, guid: dcdb9312ae365e9438efad4e7c0a001f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WC_Hot
+    second: {fileID: 2100000, guid: ea12c3d98ee01994aaa483002e5429b0, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
