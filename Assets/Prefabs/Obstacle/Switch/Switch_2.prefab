@@ -93,10 +93,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3aed4f5b3b304e9eb94abfdd581eefc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  index: 2
   switchRenderer: {fileID: 4777422430010281246}
   onSprite: {fileID: 21300000, guid: 2d80dfc2155d4d04d91a706899407bb9, type: 3}
   offSprite: {fileID: 21300000, guid: 0404300d42e551743b5561b6b15c9f2a, type: 3}
-  index: 2
+  _isOn: 1
 --- !u!1 &6560616487624017570
 GameObject:
   m_ObjectHideFlags: 0
