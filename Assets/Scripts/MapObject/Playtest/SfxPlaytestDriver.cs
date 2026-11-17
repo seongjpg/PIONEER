@@ -67,9 +67,9 @@ namespace Pioneer.Test
                 ("Portal without a partner", () => ArrangePortal(false)),
                 ("Pipe accepts the correct direction", () => ArrangePipe(true)),
                 ("Pipe rejects the wrong direction", () => ArrangePipe(false)),
-                ("Switch, toggle, shift and laser activate", () => ArrangeSwitch(false)),
-                ("Unchanged toggle, blocked shift, already-on laser", () => ArrangeSwitch(true)),
-                ("Laser starts on without sound", () =>
+                ("Switch opens toggle, moves shift and extinguishes laser", () => ArrangeSwitch(false)),
+                ("Unchanged toggle, blocked shift, already-extinguished laser", () => ArrangeSwitch(true)),
+                ("Laser starts OFF and firing without sound", () =>
                 {
                     Place(_laser, 0, 3, 0);
                     return () => _furthestX > 0;
@@ -280,13 +280,13 @@ namespace Pioneer.Test
             SwitchObject button = (SwitchObject)Place(_switch, 0, 0, 1);
             ToggleBlockObject toggle = (ToggleBlockObject)Place(_toggle, 2, -2, blocked ? 0 : 1);
             ShiftBlockObject shift = (ShiftBlockObject)Place(_shift, 0, -4, blocked ? 0 : 1);
-            LaserObject laser = (LaserObject)Place(_laser, 0, 3, blocked ? 0 : 1);
-            if (blocked) Place(_wall, 0, -3);
-            else
+            LaserObject laser = (LaserObject)Place(_laser, 0, 3, 0);
+            if (blocked)
             {
-                toggle._isOn = false;
-                toggle.TrySetOn(false);
-                laser.SetOn(false);
+                Place(_wall, 0, -3);
+                toggle._isOn = true;
+                toggle.TrySetOn(true);
+                laser.SetOn(true);
             }
             return () => button.IsOn && toggle.IsOn && laser.IsOn &&
                 shift.Cell.y == (blocked ? -4 : -3);

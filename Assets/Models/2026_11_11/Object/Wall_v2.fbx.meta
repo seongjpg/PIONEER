@@ -3,7 +3,17 @@ guid: 1a0855e293d69af4c9a56a0b851a9774
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NF_CeramicTeal
+    second: {fileID: 2100000, guid: 0ccbefac83b962044948ce4ee76bf5ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NF_MineralCap
+    second: {fileID: 2100000, guid: b328cb40b07efc649b4f26cd1ea6968c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
