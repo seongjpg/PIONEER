@@ -8,7 +8,7 @@ namespace Pioneer.Objects
         private ObjectSound _objectSound;
 
         protected abstract int ConnectionIndex { get; }
-        protected virtual bool AllowsEntry(Vector2Int incoming) => true;
+        internal virtual bool AllowsEntry(Vector2Int incoming) => true;
         protected virtual Vector2Int ExitDirection(Vector2Int incoming) => incoming;
 
         private void Awake()
