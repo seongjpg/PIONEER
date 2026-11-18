@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Pioneer.Ball;
 using Pioneer.Sound;
 using UnityEngine;
@@ -15,6 +15,7 @@ namespace Pioneer.Objects
         public bool isOn;
 
         private readonly List<GameObject> _beams = new List<GameObject>();
+        private bool _savedIsOn;
 
         public bool IsOn => isOn;
         public override bool IsSolid => true;
@@ -49,6 +50,18 @@ namespace Pioneer.Objects
         public override BallMovement CreateMovement(BallMovement current)
         {
             return BallMovement.Straight(current.Direction * -1);
+        }
+
+        // 런 시작 전 켜짐 여부를 저장한다
+        public override void SaveRunState()
+        {
+            _savedIsOn = isOn;
+        }
+
+        // 런 종료 후 저장한 켜짐 여부로 되돌린다
+        public override void RestoreRunState()
+        {
+            SetOn(_savedIsOn);
         }
 
         public void RefreshBeam()
