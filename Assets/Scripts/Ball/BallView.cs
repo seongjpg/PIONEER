@@ -39,7 +39,7 @@ namespace Pioneer.Ball
         }
 
         // 별 획득 연출을 재생한다
-        public void PlayStarCollected(int tier) { }
+        public void PlayStarCollected() { }
 
         // 사망 연출을 재생한다
         public void PlayDeath() { }

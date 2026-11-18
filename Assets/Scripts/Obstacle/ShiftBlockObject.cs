@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Pioneer.Ball;
 using Pioneer.Sound;
 using UnityEngine;
@@ -19,6 +19,8 @@ namespace Pioneer.Objects
         private bool _hasHomeCell;
         private bool _isOn;
         private bool? _preparedMove;
+        private bool _savedIsOn;
+        private Vector3Int _savedCell;
 
         public bool IsOn => _isOn;
         public override bool IsSolid => true;
@@ -212,6 +214,22 @@ namespace Pioneer.Objects
                 _preparedMove = null;
                 ApplySwitchState(switchObject.IsOn, preparedMove);
             }
+        }
+
+        // 런 시작 전 켜짐 여부와 칸 위치를 저장한다
+        public override void SaveRunState()
+        {
+            _savedIsOn = _isOn;
+            _savedCell = Cell;
+        }
+
+        // 런 종료 후 이동 판정 없이 저장한 켜짐 여부와 칸 위치로 되돌린다
+        public override void RestoreRunState()
+        {
+            _isOn = _savedIsOn;
+            _preparedMove = null;
+            if (Cell != _savedCell) MoveToCell(_savedCell);
+            RefreshArrow();
         }
 
         private void RefreshArrow()
