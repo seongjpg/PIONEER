@@ -27,6 +27,8 @@ namespace Pioneer.Ball
         private IBallStateChanger _pendingStateChanger;
         private bool _pendingTransport;
         private TransportObject _transportExit;
+        // 벽 반사 직후 상호 작용한 반사판. 이탈 전 추가 Enter에 의한 중복 반사를 막는다.
+        private GridObject _wallReturnReflector;
         private Vector3 _pendingSnapPosition;
         private Vector3 _temporaryEndPosition;
         private int _alignStepsRemaining;
@@ -143,6 +145,8 @@ namespace Pioneer.Ball
             TransportObject transport = other.GetComponent<TransportObject>();
             if (transport != null && transport == _transportExit) return;
             if (!other.TryGetComponent(out IBallMovementChanger movementChanger)) return;
+            // 복귀 칸에서 이미 반사했으므로 스냅 이후 발생한 진입 이벤트는 다시 적용하지 않는다.
+            if (_wallReturnReflector != null && ReferenceEquals(movementChanger, _wallReturnReflector)) return;
             other.TryGetComponent(out IBallStateChanger stateChanger);
 
             if (HasPendingChange)
@@ -161,6 +165,9 @@ namespace Pioneer.Ball
 
         private void OnTriggerExit2D(Collider2D other)
         {
+            // 반사판을 벗어난 뒤 다시 접근할 때는 정상적으로 상호작용할 수 있게 한다.
+            if (_wallReturnReflector != null && other.gameObject == _wallReturnReflector.gameObject)
+                _wallReturnReflector = null;
             if (_transportExit != null && other.gameObject == _transportExit.gameObject)
                 _transportExit = null;
         }
@@ -168,6 +175,8 @@ namespace Pioneer.Ball
         // 맵 좌표계와 스폰 칸을 정하고 공을 그 자리에 둔다
         public void SetSpawn(MapGrid mapGrid, Vector3Int spawnCell)
         {
+            // 새 스폰에 이전 맵의 반사판 중복 방지 기록을 넘기지 않는다.
+            _wallReturnReflector = null;
             _transportExit = null;
             _mapGrid = mapGrid;
             _spawnPosition = mapGrid.CellToWorldCenter(spawnCell);
@@ -294,12 +303,35 @@ namespace Pioneer.Ball
             }
             Teleport(_pendingSnapPosition);
 
+            // 파괴 가능한 벽은 ApplyState에서 부서져 IsSolid가 바뀔 수 있으므로, 변경 전 값과 진입 방향을 보관한다.
+            bool wasSolid = movementChanger != null && movementChanger.IsSolid;
+            Vector2Int incoming = _currentMovement.Direction;
             if (stateChanger != null) stateChanger.ApplyState(Model);
 
             // 상태 변경으로 사망·클리어가 났으면 이동은 바꾸지 않는다
             if (!_isRunning || _isDying) return;
 
             if (movementChanger != null) ApplyMovement(movementChanger.CreateMovement(_currentMovement));
+            // 실제로 반대 방향으로 튕긴 경우만 재처리한다. 쇠 공이 파괴 가능한 벽을 부수고 직진하는 경우는 제외한다.
+            if (wasSolid && _currentMovement.Direction == -incoming && movementChanger is GridObject obstacle)
+                ApplyWallReturnReflection(obstacle);
+        }
+
+        // 벽 앞 칸으로 돌아오면 Enter가 다시 발생하지 않아도 그 칸의 반사판만 한 번 적용한다.
+        private void ApplyWallReturnReflection(GridObject obstacle)
+        {
+            MapRoot map = obstacle.GetComponentInParent<MapRoot>();
+            if (map == null) return;
+
+            // 공은 이미 벽 앞 칸 중앙으로 스냅된 상태다. 해당 칸의 오브젝트를 조회한다.
+            GridObject reflector = map.GetObjectAt(_mapGrid.WorldToCell(Rigid.position));
+            // 일반·회전 반사판만 대상으로 하며 다른 오브젝트의 효과는 재실행하지 않는다.
+            if (!(reflector is Rotate90Object) && !(reflector is RotateReflector)) return;
+
+            // 스냅으로 새 Enter가 발생하는 경우에도 같은 복귀를 중복 처리하지 않는다.
+            _wallReturnReflector = reflector;
+            // 벽에서 튕긴 방향을 입력으로 사용하며, 회전·효과음도 기존 반사판 로직을 따른다.
+            ApplyMovement(reflector.CreateMovement(_currentMovement));
         }
 
         private void ApplyTransport(TransportObject entrance, bool shouldTransport)
@@ -378,6 +410,8 @@ namespace Pioneer.Ball
         private void ClearMotionState()
         {
             ClearPending();
+            // 실행 시작·정지 후에도 이전 반사판이 무시되지 않도록 함께 초기화한다.
+            _wallReturnReflector = null;
             _transportExit = null;
             _suspendedMovements.Clear();
             _currentMovement = null;

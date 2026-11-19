@@ -77,5 +77,15 @@ MonoBehaviour:
   - _mapId: W_001_M13
     _mapScene: {fileID: 102900000, guid: f1a9725e37a9d3545bf77b6ca8e1e22b, type: 3}
     _mapSceneName: W_001_M13
-    _spawnCell: {x: -3, y: 1, z: 0}
+    _spawnCell: {x: 3, y: 3, z: 0}
+    _bgmClip: {fileID: 0}
+  - _mapId: W_001_M14
+    _mapScene: {fileID: 102900000, guid: c205b865d78457741adc581592300e70, type: 3}
+    _mapSceneName: W_001_M14
+    _spawnCell: {x: -1, y: 5, z: 0}
+    _bgmClip: {fileID: 0}
+  - _mapId: W_001_M15
+    _mapScene: {fileID: 102900000, guid: fa18a1834cc6c1442a0d860a692c434b, type: 3}
+    _mapSceneName: W_001_M15
+    _spawnCell: {x: -3, y: 3, z: 0}
     _bgmClip: {fileID: 0}

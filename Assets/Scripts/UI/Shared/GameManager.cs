@@ -113,22 +113,25 @@ namespace Pioneer.UI
         public void SetMasterVolume(float volume)
         {
             _settings.MasterVolume = Mathf.Clamp01(volume);
-            _settingsDirty = true;
-            Audio?.ApplyVolumes(_settings);
+            ApplyVolumeChange();
         }
 
         // 효과음 볼륨 설정값을 바꾼다
         public void SetSfxVolume(float volume)
         {
             _settings.SfxVolume = Mathf.Clamp01(volume);
-            _settingsDirty = true;
-            Audio?.ApplyVolumes(_settings);
+            ApplyVolumeChange();
         }
 
         // 배경음 볼륨 설정값을 바꾼다
         public void SetBgmVolume(float volume)
         {
             _settings.BgmVolume = Mathf.Clamp01(volume);
+            ApplyVolumeChange();
+        }
+
+        private void ApplyVolumeChange()
+        {
             _settingsDirty = true;
             Audio?.ApplyVolumes(_settings);
         }

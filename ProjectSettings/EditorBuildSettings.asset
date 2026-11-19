@@ -59,4 +59,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Build/World/W_001_TEST/W_001_M12.unity
     guid: 7a57299202a44fb468727ded5b321ded
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_001_TEST/W_001_M13.unity
+    guid: f1a9725e37a9d3545bf77b6ca8e1e22b
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_001_TEST/W_001_M14.unity
+    guid: c205b865d78457741adc581592300e70
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_001_TEST/W_001_M15.unity
+    guid: fa18a1834cc6c1442a0d860a692c434b
   m_configObjects: {}
