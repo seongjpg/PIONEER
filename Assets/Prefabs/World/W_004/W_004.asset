@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 203f5749975f083419c87c0ac7275399, type: 3}
+  m_Name: W_004
+  m_EditorClassIdentifier: 
+  _worldName: W_004
+  _maps:
+  - _mapId: 00401
+    _mapScene: {fileID: 102900000, guid: 0c992189cd51e7c4c86ae92c2086c24f, type: 3}
+    _mapSceneName: 00401
+    _spawnCell: {x: -4, y: -2, z: 0}
+  - _mapId: 00402
+    _mapScene: {fileID: 102900000, guid: 2291e338fdb20a947bbe7c5979bb1d98, type: 3}
+    _mapSceneName: 00402
+    _spawnCell: {x: -6, y: 1, z: 0}
+  - _mapId: 00403
+    _mapScene: {fileID: 102900000, guid: f63e062da2b1d754abe7ec25fe1a4f61, type: 3}
+    _mapSceneName: 00403
+    _spawnCell: {x: -1, y: 2, z: 0}
+  - _mapId: 00404
+    _mapScene: {fileID: 102900000, guid: bf91a6fac47b5d84c9c17ba7121a29a1, type: 3}
+    _mapSceneName: 00404
+    _spawnCell: {x: -6, y: 2, z: 0}
