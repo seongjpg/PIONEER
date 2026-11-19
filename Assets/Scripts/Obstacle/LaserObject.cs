@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Pioneer.Ball;
 using Pioneer.Sound;
 using UnityEngine;
@@ -11,9 +11,11 @@ namespace Pioneer.Objects
         public int switchIndex = 0;
         public Vector2Int direction = Vector2Int.right;
         public GameObject beamPrefab;
-        public bool isOn = true;
+        [Tooltip("OFF이면 발사하고, 스위치 신호가 ON이면 소등합니다.")]
+        public bool isOn;
 
         private readonly List<GameObject> _beams = new List<GameObject>();
+        private bool _savedIsOn;
 
         public bool IsOn => isOn;
         public override bool IsSolid => true;
@@ -40,7 +42,7 @@ namespace Pioneer.Objects
         {
             if (!(sender is SwitchObject sw) || sw.index != switchIndex) return;
 
-            bool activated = !isOn && sw.IsOn;
+            bool activated = isOn && !sw.IsOn;
             SetOn(sw.IsOn);
             if (activated) _objectSound?.PlayInteractionSound();
         }
@@ -48,6 +50,18 @@ namespace Pioneer.Objects
         public override BallMovement CreateMovement(BallMovement current)
         {
             return BallMovement.Straight(current.Direction * -1);
+        }
+
+        // 런 시작 전 켜짐 여부를 저장한다
+        public override void SaveRunState()
+        {
+            _savedIsOn = isOn;
+        }
+
+        // 런 종료 후 저장한 켜짐 여부로 되돌린다
+        public override void RestoreRunState()
+        {
+            SetOn(_savedIsOn);
         }
 
         public void RefreshBeam()
@@ -60,7 +74,7 @@ namespace Pioneer.Objects
             transform.eulerAngles = new Vector3(0f, 0f, angle);
             int freeCells = 0;
 
-            if (isOn)
+            if (!isOn)
             {
                 BoundsInt bounds = GetComponentInParent<Tilemap>().cellBounds;
                 if (step.x > 0) freeCells = bounds.xMax - Cell.x - 1;

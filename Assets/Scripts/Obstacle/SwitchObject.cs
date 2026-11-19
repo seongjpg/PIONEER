@@ -1,4 +1,4 @@
-using Pioneer.Ball;
+﻿using Pioneer.Ball;
 using Pioneer.Sound;
 using UnityEngine;
 
@@ -12,6 +12,7 @@ namespace Pioneer.Objects
         public Sprite offSprite;
 
         private bool _isOn;
+        private bool _savedIsOn;
 
         public bool IsOn => _isOn;
 
@@ -30,6 +31,19 @@ namespace Pioneer.Objects
             _objectSound?.PlayInteractionSound();
             if (Map != null) ShiftBlockObject.ResolveSwitchMoves(Map, this);
             SendSignal();
+        }
+
+        // 런 시작 전 켜짐 여부를 저장한다
+        public override void SaveRunState()
+        {
+            _savedIsOn = _isOn;
+        }
+
+        // 런 종료 후 저장한 켜짐 여부로 되돌린다 (연결된 블록은 각자 되돌리므로 신호는 보내지 않는다)
+        public override void RestoreRunState()
+        {
+            _isOn = _savedIsOn;
+            RefreshVisual();
         }
 
         private void RefreshVisual()

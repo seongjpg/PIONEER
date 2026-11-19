@@ -1,3 +1,4 @@
+﻿
 using Pioneer.Ball;
 using Pioneer.Sound;
 using UnityEngine;
@@ -11,10 +12,12 @@ namespace Pioneer.Objects
         public Collider2D _collider;
         public Sprite _onSprite;
         public Sprite _offSprite;
-        public bool _isOn = true;
+        public bool _isOn;
+
+        private bool _savedIsOn;
 
         public bool IsOn => _isOn;
-        public override bool IsSolid => _isOn;
+        public override bool IsSolid => !_isOn;
 
         private ObjectSound _objectSound;
 
@@ -35,8 +38,7 @@ namespace Pioneer.Objects
 
         public override BallMovement CreateMovement(BallMovement current)
         {
-            return _isOn ? BallMovement.Straight(current.Direction * -1) : current;
-            // isOn 켜져있으면 튕기고 아니면 통과
+            return IsSolid ? BallMovement.Straight(current.Direction * -1) : current;
         }
 
         public override void ReceiveSignal(GridObject sender)
@@ -45,12 +47,24 @@ namespace Pioneer.Objects
             // sender가 SwitchObject면 상태 변경
         }
 
+        // 런 시작 전 켜짐 여부를 저장한다
+        public override void SaveRunState()
+        {
+            _savedIsOn = _isOn;
+        }
+
+        // 런 종료 후 저장한 켜짐 여부로 되돌린다
+        public override void RestoreRunState()
+        {
+            TrySetOn(_savedIsOn);
+        }
+
         private void RefreshVisual()
         {
             if (_collider == null) _collider = GetComponent<Collider2D>();
             if (_renderer == null) _renderer = GetComponentInChildren<SpriteRenderer>();
 
-            if (_collider != null) _collider.enabled = _isOn;
+            if (_collider != null) _collider.enabled = IsSolid;
             if (_renderer != null) _renderer.sprite = _isOn ? _onSprite : _offSprite;
         }
     }

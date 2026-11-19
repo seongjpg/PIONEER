@@ -179,9 +179,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _renderer: {fileID: 661055791585340644}
   _collider: {fileID: 6518528098229651919}
-  _onSprite: {fileID: 21300000, guid: be4a46c163846984889389ccfd259e3d, type: 3}
-  _offSprite: {fileID: 21300000, guid: d519da2d72ede5e49a94c1bfe7bc316c, type: 3}
-  _isOn: 1
+  _onSprite: {fileID: 21300000, guid: d519da2d72ede5e49a94c1bfe7bc316c, type: 3}
+  _offSprite: {fileID: 21300000, guid: be4a46c163846984889389ccfd259e3d, type: 3}
+  _isOn: 0
   switchIndex: 1
 --- !u!82 &1118964731590981093
 AudioSource:

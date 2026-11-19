@@ -1,15 +1,11 @@
-
 using System.Collections.Generic;
 using Pioneer.Ball;
-using Pioneer.Objects;
-using UnityEngine;
 using Pioneer.Templet;
+using UnityEngine;
 
 namespace Pioneer.Objects
 {
-    // 역할: 일회용 탄환의 직진 이동, 충돌 처리 및 소멸을 담당한다.
-    // 의존: Rigidbody2D, CircleCollider2D, BallController, MapRoot
-    // 기존 StarObject와 BreakableWallObject의 효과를 재사용한다.
+    // 발사체의 경로를 검사하고 접촉한 오브젝트의 효과를 적용한다.
     [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
     public class ProjectileController : MonoBehaviour
     {
@@ -17,8 +13,9 @@ namespace Pioneer.Objects
 
         private Rigidbody2D _rigidbody;
         private CircleCollider2D _collider;
-
-        private Vector2Int _direction;
+        private BallMovement _movement;
+        private BallMovement _movementBeforeWind;
+        private Vector2 _windEnd;
         private BallController _ball;
         private MapRoot _map;
         private GridObject _owner;
@@ -26,6 +23,7 @@ namespace Pioneer.Objects
 
         private ContactFilter2D _filter;
         private readonly List<RaycastHit2D> _hits = new List<RaycastHit2D>();
+        private readonly HashSet<Collider2D> _handledContacts = new HashSet<Collider2D>();
 
         private void Awake()
         {
@@ -41,14 +39,13 @@ namespace Pioneer.Objects
             _filter.useTriggers = true;
         }
 
-        // 발사 방향과 필요한 참조를 받아 이동을 준비한다.
         public void Initialize(
             Vector2Int direction,
             BallController ball,
             MapRoot map,
             GridObject owner)
         {
-            _direction = direction;
+            _movement = BallMovement.Straight(direction);
             _ball = ball;
             _map = map;
             _owner = owner;
@@ -60,68 +57,161 @@ namespace Pioneer.Objects
                 _collider, ball.GetComponent<Collider2D>());
         }
 
-        // 매 물리 스텝마다 충돌 경로를 검사하고 직진한다.
         private void FixedUpdate()
         {
             if (_isConsumed) return;
 
             if (_ball == null || !_ball.IsRunning)
-            {   
+            {
                 Despawn();
                 return;
             }
 
+            Vector2 position = _rigidbody.position;
+            if (_movementBeforeWind != null && (position - _windEnd).sqrMagnitude < 0.000001f)
+            {
+                _movement = _movementBeforeWind;
+                _movementBeforeWind = null;
+            }
+
+            Vector2 direction = _movement.Direction;
             float distance = _cellsPerSecond * Time.fixedDeltaTime;
+            if (_movementBeforeWind != null)
+                distance = Mathf.Min(distance, Vector2.Distance(position, _windEnd));
 
+            _handledContacts.RemoveWhere(other =>
+                other == null || !other.isActiveAndEnabled || _collider.Distance(other).distance > 0f);
             _hits.Clear();
-            _collider.Cast(_direction, _filter, _hits, distance);
+            _collider.Cast(direction, _filter, _hits, distance);
 
-            // 가까운 충돌 대상부터 확인한다.
             foreach (RaycastHit2D hit in _hits)
             {
-                Collider2D other = hit.collider;
-
-                // 다른 탄환, 메인 공, 발사 블록은 무시한다.
-                if (other.GetComponentInParent<ProjectileController>() != null)
-                    continue;
-
-                if (other.GetComponentInParent<BallController>() == _ball)
-                    continue;
-
-                GridObject target = other.GetComponentInParent<GridObject>();
-
-                if (target == _owner)
-                    continue;
-
-                if (target is StarObject star)
-                {
-                    star.ApplyState(_ball.Model);
-                }
-                else if (target is BreakableWallObject wall)
-                {
-                    wall.CreateMovement(
-                        BallMovement.Straight(_direction));
-                }
-
-                Despawn();
-                return;
+                if (HandleContact(hit)) return;
             }
 
-            Vector2 current = _rigidbody.position;
-            Vector2 next = current + (Vector2)_direction * distance;
-
-            _rigidbody.MovePosition(next);
+            _rigidbody.MovePosition(position + direction * distance);
         }
 
-        // 효과 중복 적용을 방지하고 탄환을 제거한다.
+        private bool HandleContact(RaycastHit2D hit)
+        {
+            Collider2D other = hit.collider;
+            if (other == null || !other.isActiveAndEnabled || _handledContacts.Contains(other) ||
+                other.GetComponentInParent<ProjectileController>() != null ||
+                other.GetComponentInParent<BallController>() != null)
+                return false;
+
+            if (other.GetComponentInParent<LaserBeam>() != null)
+            {
+                Despawn();
+                return true;
+            }
+
+            if (other.TryGetComponent(out WindLaneCell lane))
+            {
+                // 바람에 밀려 들어간 칸은 같은 접촉에서 다시 바람을 적용하지 않는다.
+                _handledContacts.Add(other);
+                return ApplyMovement(lane.CreateMovement(_movement), lane.Cell, other);
+            }
+
+            GridObject target = other.GetComponentInParent<GridObject>();
+            if (target == null || target == _owner) return false;
+
+            switch (target)
+            {
+                case Trigger trigger:
+                    if (trigger.IsOpen) return false;
+                    _handledContacts.Add(other);
+                    trigger.RegisterEntry(_movement.Direction);
+                    if (!trigger.IsOpen) return false;
+                    // 다음 스텝에 방금 활성화된 내부 오브젝트까지 다시 검사한다.
+                    _rigidbody.MovePosition(_rigidbody.position + (Vector2)_movement.Direction * hit.distance);
+                    return true;
+                case StarObject star:
+                    if (!star.TryCollect(_ball.Model)) return false;
+                    break;
+                case BreakableWallObject wall:
+                    wall.CreateMovement(_movement);
+                    break;
+                case SwitchObject switchObject:
+                    switchObject.ApplyState(_ball.Model);
+                    break;
+                case WallObject _:
+                case DeathObject _:
+                case ShiftBlockObject _:
+                case ToggleBlockObject toggle when toggle.IsSolid:
+                    break;
+                case TransportObject transport:
+                    return ApplyTransport(transport, other);
+                case WindCellObject _:
+                    _handledContacts.Add(other);
+                    return ApplyMovement(target.CreateMovement(_movement), target.Cell, other);
+                case Rotate90Object _:
+                case RotateReflector _:
+                    return ApplyMovement(target.CreateMovement(_movement), target.Cell, other);
+                default:
+                    if (!target.IsSolid) return false;
+                    return Reflect(target.Cell, other);
+            }
+
+            Despawn();
+            return true;
+        }
+
+        private bool ApplyMovement(BallMovement next, Vector3Int cell, Collider2D contact)
+        {
+            if (next == _movement) return false;
+
+            _handledContacts.Add(contact);
+            _rigidbody.position = _map.MapGrid.CellToWorldCenter(cell);
+            _movementBeforeWind = next.IsTemporary ? _movement : null;
+            if (next.IsTemporary)
+                _windEnd = _map.MapGrid.CellToWorldCenter(cell + (Vector3Int)next.Direction * next.Cells);
+
+            _movement = next;
+            return true;
+        }
+
+        private bool Reflect(Vector3Int cell, Collider2D contact)
+        {
+            Vector2Int incoming = _movement.Direction;
+            return ApplyMovement(BallMovement.Straight(-incoming), cell - (Vector3Int)incoming, contact);
+        }
+
+        private bool ApplyTransport(TransportObject entrance, Collider2D contact)
+        {
+            if (!entrance.TryGetExit(_movement.Direction, out TransportObject exit, out Vector2Int direction))
+            {
+                if (!(entrance is PipeObject)) return Reflect(entrance.Cell, contact);
+
+                Despawn();
+                return true;
+            }
+
+            Vector2 destination = _map.MapGrid.CellToWorldCenter(exit.Cell);
+            _rigidbody.position = destination;
+            if (exit.TryGetComponent(out Collider2D exitCollider))
+                _handledContacts.Add(exitCollider);
+            entrance.PlayTransportSound();
+
+            if (entrance is PipeObject)
+            {
+                _movement = BallMovement.Straight(direction);
+                _movementBeforeWind = null;
+            }
+            else if (_movementBeforeWind != null)
+            {
+                _windEnd += destination - (Vector2)_map.MapGrid.CellToWorldCenter(entrance.Cell);
+            }
+
+            return true;
+        }
+
         public void Despawn()
         {
             if (_isConsumed) return;
-
             _isConsumed = true;
             _collider.enabled = false;
             enabled = false;
-
             Destroy(gameObject);
         }
     }

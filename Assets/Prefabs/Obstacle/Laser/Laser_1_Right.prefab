@@ -180,7 +180,7 @@ MonoBehaviour:
   switchIndex: 1
   direction: {x: 1, y: 0}
   beamPrefab: {fileID: 2316938835420150419, guid: 5faa414f344b9064f9f4bc87932a44b9, type: 3}
-  isOn: 1
+  isOn: 0
 --- !u!82 &5926353576227975062
 AudioSource:
   m_ObjectHideFlags: 0

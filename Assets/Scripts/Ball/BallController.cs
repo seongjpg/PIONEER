@@ -205,7 +205,7 @@ namespace Pioneer.Ball
 
         // 공을 멈추고 이동 기록을 비운 뒤 스폰 위치로 되돌리고 화살표를 다시 보인다
         public void Stop()
-        {   
+        {
             _isRunning = false;
             _isDying = false;
             ClearMotionState();
@@ -220,7 +220,7 @@ namespace Pioneer.Ball
 
         // 접촉이 겹쳐도 사망 연출은 한 번만 시작한다.
         public void Kill()
-        {   
+        {
             TryKill();
         }
 
@@ -337,6 +337,12 @@ namespace Pioneer.Ball
         private void ApplyTransport(TransportObject entrance, bool shouldTransport)
         {
             Vector2Int incoming = _currentMovement.Direction;
+            if (entrance is PipeObject pipe && !pipe.AllowsEntry(incoming))
+            {
+                TryKill();
+                return;
+            }
+
             if (!shouldTransport || !entrance.TryGetExit(incoming, out TransportObject exit, out Vector2Int direction))
             {
                 Teleport(GetSnapPosition(entrance.transform.position, true));
@@ -362,9 +368,9 @@ namespace Pioneer.Ball
         }
 
         // Model의 별 획득을 View 연출로 전달한다
-        private void HandleStarCollected(int tier)
+        private void HandleStarCollected()
         {
-            if (_view != null) _view.PlayStarCollected(tier);
+            if (_view != null) _view.PlayStarCollected();
         }
 
         // Model의 재질 변경을 View 외관으로 전달한다
@@ -375,7 +381,7 @@ namespace Pioneer.Ball
 
         // Model의 사망을 받아 이동을 멈추고 사망 연출을 시작한다
         private void HandleDied()
-        {   
+        {
             _isDying = true;
             _deathStepsRemaining = _deathEffectSteps;
             ClearPending();
