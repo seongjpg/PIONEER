@@ -21,7 +21,10 @@ namespace Pioneer.Templet
 
         public BallMovement CreateMovement(BallMovement current)
         {
-            return CanPush(current) ? BallMovement.TemporaryMove(_body.Direction, 1) : current;
+            if (!CanPush(current)) return current;
+
+            _body.PlayPushSound();
+            return BallMovement.TemporaryMove(_body.Direction, 1);
         }
 
         private bool CanPush(BallMovement current)

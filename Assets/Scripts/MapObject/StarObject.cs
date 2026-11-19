@@ -36,13 +36,19 @@ namespace Pioneer.Templet
         // 순서가 맞으면 별을 획득하고 다른 별에 신호를 보낸다
         public override void ApplyState(BallModel model)
         {
-            if (_isCollected || !model.TryCollectStar(_tier)) return;
+            TryCollect(model);
+        }
+
+        internal bool TryCollect(BallModel model)
+        {
+            if (_isCollected || !model.TryCollectStar(_tier)) return false;
 
             _isCollected = true;
 
             objectSound.PlayInteractionSound();
             RefreshVisual();
             SendSignal();
+            return true;
         }
 
         // 바로 앞 등급 별이 획득되면 활성으로 바뀐다

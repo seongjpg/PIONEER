@@ -1,4 +1,5 @@
-﻿using Pioneer.Ball;
+using Pioneer.Ball;
+using Pioneer.Sound;
 using UnityEngine;
 
 namespace Pioneer.Objects
@@ -10,12 +11,15 @@ namespace Pioneer.Objects
         public Sprite onSprite;
         public Sprite offSprite;
 
-        public bool _isOn;
+        private bool _isOn;
 
         public bool IsOn => _isOn;
 
+        private ObjectSound _objectSound;
+
         private void Awake()
         {
+            _objectSound = GetComponent<ObjectSound>();
             RefreshVisual();
         }
 
@@ -23,9 +27,17 @@ namespace Pioneer.Objects
         {
             _isOn = !_isOn;
             RefreshVisual();
+            _objectSound?.PlayInteractionSound();
             if (Map != null) ShiftBlockObject.ResolveSwitchMoves(Map, this);
             SendSignal();
-            Debug.Log("스위치 on");
+        }
+
+        public override void ReceiveSignal(GridObject sender)
+        {
+            if (!(sender is SwitchObject other) || other.index != index) return;
+
+            _isOn = other.IsOn;
+            RefreshVisual();
         }
 
         private void RefreshVisual()

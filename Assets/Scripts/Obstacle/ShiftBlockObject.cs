@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Pioneer.Ball;
+using Pioneer.Sound;
 using UnityEngine;
 
 namespace Pioneer.Objects
@@ -22,8 +23,11 @@ namespace Pioneer.Objects
         public bool IsOn => _isOn;
         public override bool IsSolid => true;
 
+        private ObjectSound _objectSound;
+
         private void Awake()
         {
+            _objectSound = GetComponent<ObjectSound>();
             RefreshArrow();
         }
 
@@ -66,7 +70,7 @@ namespace Pioneer.Objects
 
                 // 같은 신호를 받는 Toggle은 전환 후의 점유 상태로 판정한다.
                 bool isSolid = gridObject is ToggleBlockObject toggle && toggle.switchIndex == source.index
-                    ? isOn
+                    ? !isOn
                     : gridObject.IsSolid;
                 if (isSolid) occupants.Add((gridObject.Cell, request));
             }
@@ -125,7 +129,7 @@ namespace Pioneer.Objects
             // 점유자가 먼저 칸을 비우면 신호 전달 순서와 관계없이 겹치지 않는다.
             foreach (MoveRequest request in moveOrder)
             {
-                request.Shift.MoveToCell(request.Target);
+                request.Shift.MoveAndPlaySound(request.Target);
                 request.Shift._preparedMove = true;
             }
         }
@@ -174,8 +178,14 @@ namespace Pioneer.Objects
                 }
             }
 
-            MoveToCell(target);
+            MoveAndPlaySound(target);
             return true;
+        }
+
+        private void MoveAndPlaySound(Vector3Int target)
+        {
+            MoveToCell(target);
+            _objectSound?.PlayInteractionSound();
         }
 
         private Vector3Int GetTargetCell(bool isOn)

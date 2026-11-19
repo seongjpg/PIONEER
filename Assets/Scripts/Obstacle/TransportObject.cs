@@ -1,12 +1,25 @@
+using Pioneer.Sound;
 using UnityEngine;
 
 namespace Pioneer.Objects
 {
     public abstract class TransportObject : GridObject
     {
+        private ObjectSound _objectSound;
+
         protected abstract int ConnectionIndex { get; }
-        protected virtual bool AllowsEntry(Vector2Int incoming) => true;
+        internal virtual bool AllowsEntry(Vector2Int incoming) => true;
         protected virtual Vector2Int ExitDirection(Vector2Int incoming) => incoming;
+
+        private void Awake()
+        {
+            _objectSound = GetComponent<ObjectSound>();
+        }
+
+        internal void PlayTransportSound()
+        {
+            _objectSound?.PlayInteractionSound();
+        }
 
         public bool TryGetExit(Vector2Int incoming, out TransportObject exit, out Vector2Int direction)
         {
