@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Pioneer.Ball;
 using Pioneer.Templet;
 using UnityEngine;
@@ -136,7 +136,7 @@ namespace Pioneer.Objects
                     switchObject.ApplyState(_ball.Model);
                     break;
                 case WallObject _:
-                case DeathObject _:
+                case BorderObject _:
                 case ShiftBlockObject _:
                 case ToggleBlockObject toggle when toggle.IsSolid:
                     break;

@@ -52,6 +52,9 @@ namespace Pioneer.Ball
         }
 
         public bool IsRunning => _isRunning;
+        public bool IsDying => _isDying;
+        // 사망 연출 진행도(0~1)이며, 사망 연출 중이 아니면 0이다
+        public float DeathProgress => _isDying && _deathEffectSteps > 0 ? 1f - (float)_deathStepsRemaining / _deathEffectSteps : 0f;
         // 방향 블록에 현재 이동 방향만 제공한다.
         public Vector2Int InteractionDirection => _currentMovement?.Direction ?? Vector2Int.zero;
 
