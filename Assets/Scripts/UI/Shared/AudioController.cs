@@ -94,6 +94,14 @@ namespace Pioneer.UI
             if (_sfxSource != null && clip != null) _sfxSource.PlayOneShot(clip);
         }
 
+        public void PlaySfx(AudioClip clip, AudioSource source)
+        {
+            if (clip == null || source == null) return;
+            if (_sfxSource != null)
+                source.outputAudioMixerGroup = _sfxSource.outputAudioMixerGroup;
+            source.PlayOneShot(clip);
+        }
+
         internal void ChangeStandaloneSettings(Action<SettingsData> change)
         {
             if (GameManager.Instance != null) return;

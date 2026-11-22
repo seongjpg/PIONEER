@@ -1,3 +1,4 @@
+using Pioneer.UI;
 using UnityEngine;
 
 namespace Pioneer.Sound
@@ -16,10 +17,10 @@ namespace Pioneer.Sound
 
         public void PlayInteractionSound()
         {
-            if (interactionClip != null)
-            {
-                audioSource.PlayOneShot(interactionClip);
-            }
+            if (interactionClip == null) return;
+            var audio = GameManager.Instance?.Audio;
+            if (audio != null) audio.PlaySfx(interactionClip, audioSource);
+            else audioSource.PlayOneShot(interactionClip); // 맵 씬 단독 실행
         }
     }
 }

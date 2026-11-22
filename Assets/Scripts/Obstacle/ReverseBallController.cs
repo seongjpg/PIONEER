@@ -1,4 +1,4 @@
-// 역할: 원본 공의 이동량을 반대로 따라가고, 접촉한 오브젝트의 상태 변경과 사망·클리어를 처리한다.
+﻿// 역할: 원본 공의 이동량을 반대로 따라가고, 접촉한 오브젝트의 상태 변경과 사망·클리어를 처리한다.
 // 의존: BallController, BallModel, BallView, MapGrid, IBallStateChanger, IDirectionalInteractor
 // 원본의 직전 물리 스텝 위치를 읽으므로 한 스텝 늦게 추종하며, 별 획득 상태는 원본과 별도로 관리한다.
 using System;
@@ -185,9 +185,9 @@ namespace Pioneer.ReverseBall
         }
 
         // Model의 별 획득을 View 연출로 전달한다
-        private void HandleStarCollected(int tier)
+        private void HandleStarCollected()
         {
-            if (_view != null) _view.PlayStarCollected(tier);
+            if (_view != null) _view.PlayStarCollected();
         }
 
         // Model의 클리어를 받아 양쪽 이동을 멈추고 알린다
