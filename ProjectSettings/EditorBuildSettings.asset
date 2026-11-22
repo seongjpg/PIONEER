@@ -18,6 +18,51 @@ EditorBuildSettings:
     path: Assets/Scenes/Build/World/W_001_TEST/M_02.unity
     guid: 5b6d09e1bf6d08249a75496e5250f2cb
   - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00201.unity
+    guid: 7c129ae1274657ca9f74c5b1dde15c4f
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00202.unity
+    guid: fdbb93e596a55f7cb778fb9234c87200
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00203.unity
+    guid: 39ada771c31655b3b342b6b01f14320e
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00204.unity
+    guid: 88eb487bdfa35acbb687df26ae43874b
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00205.unity
+    guid: 196eff1e2b97533499cefe3c6ce3afb9
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00206.unity
+    guid: 2b3421d8d7a55eb88d692cad76475875
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00207.unity
+    guid: 337052dd08075e4fa2a899805d4c5cf1
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00208.unity
+    guid: 81b1382cd4705e5888e69ae2c63f3c0c
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00209.unity
+    guid: 68dc5476c5755d1e9474db6ba2b35865
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00210.unity
+    guid: ea2676ea20db508c832a617e58c9b04c
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00211.unity
+    guid: 287713a0a7585f22bde7e7ab2a7a78e9
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00212.unity
+    guid: b409580192bd545b83eb2b0c80d6c46a
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00213.unity
+    guid: 482303e30b1a5ab2afbf808a859fbb5a
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00214.unity
+    guid: 8e021df6439f5defbe3331a18a5ea6fd
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_002/00215.unity
+    guid: 6fcad64b7b4a599fa5c769b4909134c6
+  - enabled: 1
     path: Assets/Scenes/Build/World/W_999/2026_11_11_AssetTestScene.unity
     guid: ec4b19eede201e1439da0e64cba26f9d
   - enabled: 1

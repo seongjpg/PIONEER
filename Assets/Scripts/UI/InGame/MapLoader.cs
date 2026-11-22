@@ -47,11 +47,15 @@ namespace Pioneer.UI
         // 이미 열린 맵 씬이 있으면 그 맵을, 없으면 (월드, 맵)을 불러온다
         public void LoadInitialMap(int worldIndex, int mapIndex)
         {
-            if (TryFindOpenMapScene(out int openWorld, out int openMap))
+            if (IsLoading) return;
+
+            if (TryFindOpenMapScene(out Scene openScene, out int openWorld, out int openMap) &&
+                _mapContainer.TryGetEntry(openWorld, openMap, out MapEntry entry))
             {
-                worldIndex = openWorld;
-                mapIndex = openMap;
+                BindMap(openScene, openWorld, openMap, entry);
+                return;
             }
+
             LoadMap(worldIndex, mapIndex);
         }
 
@@ -135,9 +139,10 @@ namespace Pioneer.UI
             MapLoaded?.Invoke(_currentMap);
         }
 
-        // 열려 있는 씬 중 MapContainer에 등록된 맵 씬을 찾는다
-        private bool TryFindOpenMapScene(out int worldIndex, out int mapIndex)
+        // 열린 맵 씬을 찾는다. 에디터의 S_ 정답 씬은 원본 맵 정보에 연결한다.
+        private bool TryFindOpenMapScene(out Scene openScene, out int worldIndex, out int mapIndex)
         {
+            openScene = default;
             worldIndex = -1;
             mapIndex = -1;
             if (_mapContainer == null) return false;
@@ -147,7 +152,18 @@ namespace Pioneer.UI
             {
                 Scene scene = SceneManager.GetSceneAt(i);
                 if (scene == ownScene || !scene.isLoaded) continue;
-                if (_mapContainer.TryFindByScene(scene.name, out worldIndex, out mapIndex)) return true;
+                bool registered = _mapContainer.TryFindByScene(scene.name, out worldIndex, out mapIndex);
+#if UNITY_EDITOR
+                if (!registered && scene.name.StartsWith("S_", StringComparison.Ordinal))
+                {
+                    registered = _mapContainer.TryFindByScene(scene.name.Substring(2), out worldIndex, out mapIndex);
+                }
+#endif
+                if (registered)
+                {
+                    openScene = scene;
+                    return true;
+                }
                 if (FindMapRoot(scene) != null) Debug.LogError($"[MapLoader] 열린 맵 씬 '{scene.name}'이 MapContainer에 등록되어 있지 않습니다.");
             }
             return false;
