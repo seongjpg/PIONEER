@@ -1,3 +1,4 @@
+﻿
 using Pioneer.Ball;
 using Pioneer.Sound;
 using UnityEngine;
@@ -12,6 +13,8 @@ namespace Pioneer.Objects
         public Sprite _onSprite;
         public Sprite _offSprite;
         public bool _isOn;
+
+        private bool _savedIsOn;
 
         public bool IsOn => _isOn;
         public override bool IsSolid => !_isOn;
@@ -42,6 +45,18 @@ namespace Pioneer.Objects
         {
             if (sender is SwitchObject switchObject && switchObject.index == switchIndex) TrySetOn(switchObject.IsOn);
             // sender가 SwitchObject면 상태 변경
+        }
+
+        // 런 시작 전 켜짐 여부를 저장한다
+        public override void SaveRunState()
+        {
+            _savedIsOn = _isOn;
+        }
+
+        // 런 종료 후 저장한 켜짐 여부로 되돌린다
+        public override void RestoreRunState()
+        {
+            TrySetOn(_savedIsOn);
         }
 
         private void RefreshVisual()

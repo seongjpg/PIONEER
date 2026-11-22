@@ -22,3 +22,7 @@ MonoBehaviour:
     _mapScene: {fileID: 102900000, guid: 5b6d09e1bf6d08249a75496e5250f2cb, type: 3}
     _mapSceneName: M_02
     _spawnCell: {x: -5, y: 0, z: 0}
+  - _mapId: test
+    _mapScene: {fileID: 102900000, guid: d49a670e7acf53340b1ef617270d212b, type: 3}
+    _mapSceneName: test
+    _spawnCell: {x: -5, y: 0, z: 0}

@@ -1,8 +1,8 @@
 // 역할: 배치 모드 표시(명세 3.6, 변경됨). 바닥 칸에만 그리드 선을 그리고, 손가락·커서 주변을 원형으로 강조하며,
 //       놓을 칸에 고른 오브젝트의 2D 이미지를 반투명하게 보여 준다.
-// 의존: MapRoot·MapGrid·ObjectTile·DeathObject(Objects), 셰이더 Pioneer/PlacementGrid
+// 의존: MapRoot·MapGrid·ObjectTile·BorderObject(Objects), 셰이더 Pioneer/PlacementGrid
 // 비고: 표시만 한다. 언제 보일지, 어느 칸에 무엇을 놓을 수 있는지는 InGameUIController가 PlacementController에 물어 정한다.
-//       바닥 칸 = 칸 범위 안에서 테두리(DeathObject 프리팹을 만드는 ObjectTile, 즉 Border 타일)가 아닌 칸. MapFloorBaker와 같은 규칙이다.
+//       바닥 칸 = 칸 범위 안에서 테두리(BorderObject 프리팹을 만드는 ObjectTile, 즉 Border 타일)가 아닌 칸. MapFloorBaker와 같은 규칙이다.
 //       모든 그림은 바닥 평면(Grid의 z = 0)에서 카메라 쪽으로 조금 띄워 그리므로, 카메라를 기울여도 바닥에 붙어 보이고 이동·확대를 따라간다.
 //       크기 비율은 명세 3.6의 칸 40 기준 값이다: 선 두께 1/40칸.
 //       강조는 명세의 "놓을 칸 강조(둥근 사각형)" 대신 사용자 결정(2026-11-14)에 따라 손가락·커서 중심의 원형이다.
@@ -291,12 +291,10 @@ namespace Pioneer.UI
             return meshRenderer;
         }
 
-        // 테두리 칸: Border 타일처럼 DeathObject 프리팹을 만들고 이름이 Border인 타일
+        // 테두리 칸: BorderObject 프리팹을 만드는 타일 (main 병합 후 DeathObject → BorderObject)
         private static bool IsBorder(TileBase tile)
         {
-            return tile is ObjectTile objectTile
-                && objectTile.ObjectPrefab is DeathObject
-                && objectTile.name.StartsWith("Border", System.StringComparison.OrdinalIgnoreCase);
+            return tile is ObjectTile objectTile && objectTile.ObjectPrefab is BorderObject;
         }
 
         private static Color WithAlpha(Color color, float alpha)

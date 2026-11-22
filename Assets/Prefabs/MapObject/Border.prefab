@@ -47,6 +47,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f458a080eeb42344a9a15e20dd9db4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _playFall: 1
+  _fallDistance: 5
+  _fallDirection: {x: 0, y: 0, z: 1}
 --- !u!61 &3140497922466753397
 BoxCollider2D:
   m_ObjectHideFlags: 0
