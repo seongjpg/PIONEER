@@ -24,6 +24,36 @@ namespace Pioneer.UI
 
         public PlaceableTile SelectedTile => _selectedTile;
 
+        // 배치 모드: 편집 중이고 오브젝트를 골랐거나 끌고 있거나 옮기는 중 (명세 3.6, 그리드 표시 조건)
+        public bool IsPlacing => _isEditable && _map != null
+            && (_selectedTile != null || _draggingTile != null || _movingFromCell.HasValue);
+
+        // 미리보기로 보여 줄 오브젝트: 끄는 것 > 옮기는 것 > 고른 것
+        public PlaceableTile PreviewTile
+        {
+            get
+            {
+                if (_draggingTile != null) return _draggingTile;
+                if (_movingFromCell.HasValue && _map != null) return _map.MapGrid.GetTile(_movingFromCell.Value) as PlaceableTile;
+                return _selectedTile;
+            }
+        }
+
+        // 화면 좌표 아래의 맵 위치와 칸, 그 칸에 미리보기 오브젝트를 놓을 수 있는지 구한다
+        public bool TryGetPreviewTarget(Vector2 screenPosition, out Vector3 world, out Vector3Int cell, out bool canPlace)
+        {
+            world = default;
+            cell = default;
+            canPlace = false;
+            if (_map == null) return false;
+
+            world = _cameraController.ScreenToWorld(screenPosition);
+            cell = _map.MapGrid.WorldToCell(world);
+            // 옮기는 중이면 원래 칸에 다시 놓는 것도 허용한다
+            canPlace = _map.MapGrid.CanPlace(cell) || (_movingFromCell.HasValue && cell == _movingFromCell.Value);
+            return true;
+        }
+
         // 입력 이벤트 구독
         private void OnEnable()
         {
@@ -31,6 +61,8 @@ namespace Pioneer.UI
             _inputRouter.MapLongPressed += HandleMapLongPressed;
             _inputRouter.MapLongPressDragEnded += HandleMapLongPressDragEnded;
             _inputRouter.ListDragEnded += HandleListDragEnded;
+            _inputRouter.ListDragCanceled += HandleListDragCanceled;
+            _inputRouter.MapLongPressDragCanceled += HandleMapLongPressDragCanceled;
         }
 
         // 입력 이벤트 구독 해제
@@ -40,6 +72,8 @@ namespace Pioneer.UI
             _inputRouter.MapLongPressed -= HandleMapLongPressed;
             _inputRouter.MapLongPressDragEnded -= HandleMapLongPressDragEnded;
             _inputRouter.ListDragEnded -= HandleListDragEnded;
+            _inputRouter.ListDragCanceled -= HandleListDragCanceled;
+            _inputRouter.MapLongPressDragCanceled -= HandleMapLongPressDragCanceled;
         }
 
         // 배치 대상 맵을 바꾸고 진행 중인 선택·드래그를 비운다
@@ -139,6 +173,18 @@ namespace Pioneer.UI
 
             Execute(new PlaceCommand(_draggingTile, ScreenToCell(screenPosition)));
             _draggingTile = null;
+        }
+
+        // 리스트 드래그를 UI 위에서 놓았거나 입력이 꺼짐: 놓지 않고 드래그만 끝낸다
+        private void HandleListDragCanceled()
+        {
+            _draggingTile = null;
+        }
+
+        // 위치 변경 드래그를 UI 위에서 놓았거나 입력이 꺼짐: 옮기지 않고 끝낸다
+        private void HandleMapLongPressDragCanceled()
+        {
+            _movingFromCell = null;
         }
 
         // 화면 좌표를 맵 칸 좌표로 바꾼다

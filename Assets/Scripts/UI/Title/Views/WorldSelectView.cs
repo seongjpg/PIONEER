@@ -1,6 +1,11 @@
-﻿// 역할: 월드 카드 목록과 타이틀로 돌아가기 버튼을 표시한다.
-// 의존: WorldCardView, CanvasGroup (입력을 이벤트로 TitleUIController에 알린다)
-// 비고: 카드 수는 MapContainer의 월드 수에 맞춰 Controller가 정하며, 이미 만든 카드는 다시 쓴다.
+﻿// 역할: 월드 선택 화면 v3 (명세 4장). 카드 한 장을 화살표로 넘기고(끝에서 반대쪽으로), 열린 카드를 탭하면 공을 내보낸 뒤 알린다.
+// 의존: WorldCardView, UITween, CanvasGroup (입력을 이벤트로 TitleUIController에 알린다)
+// 비고: 카드 수와 내용(번호, 열림)은 Controller가 BuildCards·SetCard로 준다. 카드 오브젝트는 두 장만 만들어 번갈아 쓴다.
+//       넘김: 0.3초 ease-out, 나가는 카드는 화면 폭만큼 밀려 나가고 들어오는 카드는 반대쪽 화면 밖에서 들어온다(명세 4.4).
+//       넘기는 도중 다시 누르면 진행 중인 넘김을 끝 상태로 보낸 뒤 다음 넘김을 시작한다.
+//       열린 카드 탭: 입력을 막고 공이 x = (Canvas 폭 / 2) + 48까지 0.4초 ease-in으로 나간 뒤 WorldSelected를 보낸다(명세 4.5).
+//       잠긴 카드는 버튼이 꺼져 있어 반응이 없다. 화면을 숨기면 공을 가운데로 되돌린다.
+//       테마(명세 7장): 배경은 bg, 카드 뒤 빛은 main 22%이고, 넘길 때 같은 0.3초 동안 다음 월드 색으로 바뀐다. 테마는 월드 번호로 찾는다.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,49 +17,263 @@ namespace Pioneer.UI
     [RequireComponent(typeof(CanvasGroup))]
     public class WorldSelectView : MonoBehaviour
     {
+        // 카드 한 장의 표시 내용
+        private struct CardData
+        {
+            public int Number;
+            public bool Unlocked;
+        }
+
+        [SerializeField] private Button _backButton;
+        [SerializeField] private Button _prevButton;
+        [SerializeField] private Button _nextButton;
         [SerializeField] private RectTransform _cardRoot;
         [SerializeField] private WorldCardView _cardPrefab;
-        [SerializeField] private Button _backButton;
+        [SerializeField] private RectTransform _ball;
 
-        private readonly List<WorldCardView> _cards = new List<WorldCardView>();
+        [Header("테마 (명세 7장)")]
+        [SerializeField] private WorldThemeSet _themeSet;
+        [SerializeField] private Graphic _background;
+        [SerializeField] private Graphic _glow;
+        [SerializeField, Range(0f, 1f)] private float _glowAlpha = 0.22f;
+
+        [Header("시간 (명세 4.4, 4.5)")]
+        [SerializeField] private float _slideDuration = 0.3f;
+        [SerializeField] private float _ballExitDuration = 0.4f;
+        [SerializeField] private float _ballExitMargin = 48f;
+
+        private readonly List<CardData> _data = new List<CardData>();
         private CanvasGroup _canvasGroup;
+        private RectTransform _canvasRect;
+        private WorldCardView _currentCard;
+        private WorldCardView _spareCard;
+        private Vector2 _ballHome;
+        private int _currentWorld;
+        private bool _isLeaving;
+        private Coroutine _slideRoutine;
+        private Coroutine _ballRoutine;
 
         public event Action<int> WorldSelected;
         public event Action BackClicked;
 
-        // CanvasGroup 캐싱과 버튼 리스너 연결
+        public int CurrentWorld => _currentWorld;
+
+        // 참조 캐싱, 카드 두 장 준비, 버튼 리스너 연결
         private void Awake()
         {
             _canvasGroup = GetComponent<CanvasGroup>();
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas != null) _canvasRect = (RectTransform)canvas.rootCanvas.transform;
+            if (_ball != null) _ballHome = _ball.anchoredPosition;
+
+            _currentCard = CreateCard();
+            _spareCard = CreateCard();
+            if (_spareCard != null) _spareCard.gameObject.SetActive(false);
+
             _backButton.onClick.AddListener(() => BackClicked?.Invoke());
+            _prevButton.onClick.AddListener(() => Slide(-1));
+            _nextButton.onClick.AddListener(() => Slide(1));
         }
 
-        // 월드 수만큼 카드를 준비한다 (모자라면 만들고, 남으면 숨긴다)
+        // 월드 수만큼 카드 내용 칸을 준비한다
         public void BuildCards(int worldCount)
         {
-            while (_cards.Count < worldCount)
-            {
-                WorldCardView card = Instantiate(_cardPrefab, _cardRoot);
-                card.Clicked += index => WorldSelected?.Invoke(index);
-                _cards.Add(card);
-            }
-
-            for (int i = 0; i < _cards.Count; i++) _cards[i].gameObject.SetActive(i < worldCount);
+            while (_data.Count < worldCount) _data.Add(new CardData());
+            if (_data.Count > worldCount) _data.RemoveRange(worldCount, _data.Count - worldCount);
+            if (_currentWorld >= worldCount) _currentWorld = 0;
         }
 
-        // 카드 하나의 이름·진척도·잠금 상태를 표시한다
-        public void SetCard(int worldIndex, string worldName, int clearedCount, int mapCount, bool unlocked)
+        // 카드 하나의 월드 번호(카드 글자, 테마)와 열림 여부를 정한다. 지금 보이는 카드면 바로 다시 그린다
+        public void SetCard(int worldIndex, int worldNumber, bool unlocked)
         {
-            if (worldIndex < 0 || worldIndex >= _cards.Count) return;
-            _cards[worldIndex].SetCard(worldIndex, worldName, clearedCount, mapCount, unlocked);
+            if (worldIndex < 0 || worldIndex >= _data.Count) return;
+            _data[worldIndex] = new CardData { Number = worldNumber, Unlocked = unlocked };
+            if (worldIndex == _currentWorld && _currentCard != null)
+            {
+                Fill(_currentCard, worldIndex);
+                ApplyTheme(worldIndex);
+            }
         }
 
-        // 화면 표시 여부를 바꾼다 (닫으면 보이지 않고 클릭도 받지 않는다)
+        // 애니메이션 없이 해당 월드 카드를 가운데에 보여 준다
+        public void ShowWorld(int worldIndex)
+        {
+            if (_data.Count == 0 || _currentCard == null) return;
+            FinishSlide();
+            _currentWorld = Wrap(worldIndex);
+            Fill(_currentCard, _currentWorld);
+            _currentCard.gameObject.SetActive(true);
+            _currentCard.RectTransform.anchoredPosition = Vector2.zero;
+            _spareCard.gameObject.SetActive(false);
+            ApplyTheme(_currentWorld);
+        }
+
+        // 화면 표시 여부를 바꾼다 (닫으면 보이지 않고 클릭도 받지 않으며, 공을 가운데로 되돌린다)
         public void SetVisible(bool visible)
         {
+            if (!visible)
+            {
+                FinishSlide();
+                UITween.Stop(this, ref _ballRoutine);
+                _isLeaving = false;
+                if (_ball != null) _ball.anchoredPosition = _ballHome;
+            }
+
             _canvasGroup.alpha = visible ? 1f : 0f;
             _canvasGroup.interactable = visible;
             _canvasGroup.blocksRaycasts = visible;
+        }
+
+        // 꺼질 때 진행 중인 애니메이션을 끝 상태로 보낸다
+        private void OnDisable()
+        {
+            FinishSlide();
+            UITween.Stop(this, ref _ballRoutine);
+            _isLeaving = false;
+            if (_ball != null) _ball.anchoredPosition = _ballHome;
+        }
+
+        // direction(+1 다음, −1 이전)으로 카드를 넘긴다. 끝에서는 반대쪽으로 돌아간다
+        private void Slide(int direction)
+        {
+            if (_isLeaving || _data.Count <= 1 || _currentCard == null) return;
+            FinishSlide();
+
+            int nextWorld = Wrap(_currentWorld + direction);
+            WorldCardView outgoing = _currentCard;
+            WorldCardView incoming = _spareCard;
+            Fill(incoming, nextWorld);
+            incoming.gameObject.SetActive(true);
+
+            // 다음(▶)이면 현재 카드가 왼쪽으로 나가고 새 카드가 오른쪽에서 들어온다
+            float width = CanvasWidth();
+            float outEnd = -direction * width;
+            float inStart = direction * width;
+            outgoing.RectTransform.anchoredPosition = Vector2.zero;
+            incoming.RectTransform.anchoredPosition = new Vector2(inStart, 0f);
+
+            _currentCard = incoming;
+            _spareCard = outgoing;
+            _currentWorld = nextWorld;
+
+            // 배경색과 빛 색도 같은 시간 동안 다음 월드 색으로 (명세 7장)
+            Color backgroundFrom = _background != null ? _background.color : Color.white;
+            Color glowFrom = _glow != null ? _glow.color : Color.clear;
+            bool themed = TryGetThemeColors(nextWorld, out Color backgroundTo, out Color glowTo);
+
+            _slideRoutine = UITween.Play(this, _slideDuration, UIEase.EaseOut, t =>
+            {
+                outgoing.RectTransform.anchoredPosition = new Vector2(Mathf.Round(Mathf.LerpUnclamped(0f, outEnd, t)), 0f);
+                incoming.RectTransform.anchoredPosition = new Vector2(Mathf.Round(Mathf.LerpUnclamped(inStart, 0f, t)), 0f);
+                if (!themed) return;
+                if (_background != null) _background.color = Color.Lerp(backgroundFrom, backgroundTo, t);
+                if (_glow != null) _glow.color = Color.Lerp(glowFrom, glowTo, t);
+            }, () =>
+            {
+                _slideRoutine = null;
+                outgoing.gameObject.SetActive(false);
+            });
+        }
+
+        // 진행 중인 넘김을 끝 상태(새 카드 가운데, 나간 카드 숨김, 새 월드 색)로 보낸다
+        private void FinishSlide()
+        {
+            if (_slideRoutine == null) return;
+            UITween.Stop(this, ref _slideRoutine);
+            if (_currentCard != null) _currentCard.RectTransform.anchoredPosition = Vector2.zero;
+            if (_spareCard != null) _spareCard.gameObject.SetActive(false);
+            ApplyTheme(_currentWorld);
+        }
+
+        // 해당 월드의 배경색과 빛 색을 바로 적용한다 (테마 세트가 없으면 그대로 둔다)
+        private void ApplyTheme(int worldIndex)
+        {
+            if (!TryGetThemeColors(worldIndex, out Color background, out Color glow)) return;
+            if (_background != null) _background.color = background;
+            if (_glow != null) _glow.color = glow;
+        }
+
+        // 해당 월드의 배경색(bg)과 빛 색(main, 22%)
+        private bool TryGetThemeColors(int worldIndex, out Color background, out Color glow)
+        {
+            background = default;
+            glow = default;
+            if (!TryGetTheme(worldIndex, out WorldTheme theme)) return false;
+            background = theme.Background;
+            glow = theme.Main;
+            glow.a = _glowAlpha;
+            return true;
+        }
+
+        private bool TryGetTheme(int worldIndex, out WorldTheme theme)
+        {
+            theme = default;
+            return _themeSet != null && worldIndex >= 0 && worldIndex < _data.Count && _themeSet.TryGet(_data[worldIndex].Number, out theme);
+        }
+
+        // 카드 탭: 지금 가운데 카드가 열려 있으면 입력을 막고 공을 내보낸 뒤 알린다
+        private void HandleCardClicked(int worldIndex)
+        {
+            if (_isLeaving || worldIndex != _currentWorld || !_data[worldIndex].Unlocked) return;
+            FinishSlide();
+            _isLeaving = true;
+            _canvasGroup.interactable = false;
+            _canvasGroup.blocksRaycasts = false;
+
+            if (_ball == null)
+            {
+                WorldSelected?.Invoke(worldIndex);
+                return;
+            }
+
+            Vector2 start = _ballHome;
+            float endX = CanvasWidth() * 0.5f + _ballExitMargin;
+            _ballRoutine = UITween.Play(this, _ballExitDuration, UIEase.EaseIn, t =>
+            {
+                _ball.anchoredPosition = new Vector2(Mathf.LerpUnclamped(start.x, endX, t), start.y);
+            }, () =>
+            {
+                _ballRoutine = null;
+                WorldSelected?.Invoke(worldIndex);
+            });
+        }
+
+        // 카드 오브젝트 하나를 만든다
+        private WorldCardView CreateCard()
+        {
+            if (_cardPrefab == null || _cardRoot == null)
+            {
+                Debug.LogError("[WorldSelectView] Card Prefab(WorldCardView)과 Card Root를 연결해야 합니다.");
+                return null;
+            }
+
+            WorldCardView card = Instantiate(_cardPrefab, _cardRoot);
+            RectTransform rect = card.RectTransform;
+            rect.anchorMin = new Vector2(0.5f, 0.5f);
+            rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = Vector2.zero;
+            card.Clicked += HandleCardClicked;
+            return card;
+        }
+
+        private void Fill(WorldCardView card, int worldIndex)
+        {
+            CardData data = _data[worldIndex];
+            WorldTheme? theme = TryGetTheme(worldIndex, out WorldTheme found) ? found : (WorldTheme?)null;
+            card.SetCard(worldIndex, data.Number.ToString(), data.Unlocked, theme);
+        }
+
+        private int Wrap(int worldIndex)
+        {
+            int count = _data.Count;
+            return count == 0 ? 0 : ((worldIndex % count) + count) % count;
+        }
+
+        // Canvas 폭 (Canvas 단위). 기기 비율에 따라 844보다 넓어질 수 있다 (명세 1.4)
+        private float CanvasWidth()
+        {
+            return _canvasRect != null ? _canvasRect.rect.width : 844f;
         }
     }
 }

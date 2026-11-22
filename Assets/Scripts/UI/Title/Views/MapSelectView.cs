@@ -1,6 +1,8 @@
-﻿// 역할: 선택한 월드의 맵 타일 목록(클리어·현재·잠금)과 월드로 돌아가기 버튼을 표시한다.
-// 의존: MapTileView, TMP_Text, CanvasGroup (입력을 이벤트로 TitleUIController에 알린다)
-// 비고: 타일 수는 선택 월드의 맵 개수에 맞춰 Controller가 정하며, 월드를 바꿔도 이미 만든 타일을 다시 쓴다.
+﻿// 역할: 맵 선택 화면 (명세 5장). 가운데 레벨 타일 그리드와 뒤로가기를 표시하고, 나타나고 사라질 때 페이드한다 (명세 4.5, 5.4, 6장).
+// 의존: MapTileView, UITween, CanvasGroup (입력을 이벤트로 TitleUIController에 알린다)
+// 비고: 타일 수는 그 월드의 맵 수다(5열 그리드, 위에서부터). 왼쪽 월드 카드는 뺐다 (사용자 결정 2026-11-14, 명세 5.2 삭제).
+//       FadeIn: 기다린 뒤(0.05초) 0.3초 ease-out으로 나타난다. FadeOut: 0.25초 ease-out으로 사라진다. 도중에는 입력을 받지 않는다.
+//       SetVisible은 진행 중인 페이드를 멈추고 바로 보이거나 숨긴다.
 using System;
 using System.Collections.Generic;
 using TMPro;
@@ -13,15 +15,23 @@ namespace Pioneer.UI
     [RequireComponent(typeof(CanvasGroup))]
     public class MapSelectView : MonoBehaviour
     {
-        [SerializeField] private TMP_Text _headingLabel;
-        [SerializeField] private TMP_Text _clearedLabel;
+        [SerializeField] private Button _backButton;
         [SerializeField] private RectTransform _tileRoot;
         [SerializeField] private MapTileView _tilePrefab;
-        [SerializeField] private Button _backButton;
+
+        [Header("테마 (명세 7장: 배경은 bg)")]
+        [SerializeField] private WorldThemeSet _themeSet;
+        [SerializeField] private Graphic _background;
+
+        [Header("전환 (명세 6장)")]
+        [SerializeField] private float _fadeInDelay = 0.05f;
+        [SerializeField] private float _fadeInDuration = 0.3f;
+        [SerializeField] private float _fadeOutDuration = 0.25f;
 
         private readonly List<MapTileView> _tiles = new List<MapTileView>();
         private CanvasGroup _canvasGroup;
-        private int _worldIndex;
+        private Coroutine _fadeRoutine;
+        private string _worldLabel = string.Empty;
 
         public event Action<int> MapSelected;
         public event Action BackClicked;
@@ -33,17 +43,24 @@ namespace Pioneer.UI
             _backButton.onClick.AddListener(() => BackClicked?.Invoke());
         }
 
-        // 월드 이름과 진척도를 머리말에 표시한다
-        public void SetHeader(string worldName, int clearedCount, int mapCount)
+        // 보여 줄 월드를 정한다 (타일 글자의 월드 번호, 테마가 있으면 배경을 그 월드의 bg 색으로)
+        public void SetWorld(int worldNumber)
         {
-            if (_headingLabel != null) _headingLabel.text = worldName;
-            if (_clearedLabel != null) _clearedLabel.text = $"{clearedCount} / {mapCount} 클리어";
+            _worldLabel = worldNumber.ToString();
+            if (_background != null && _themeSet != null && _themeSet.TryGet(worldNumber, out WorldTheme theme))
+            {
+                _background.color = theme.Background;
+            }
         }
 
-        // 해당 월드의 맵 수만큼 타일을 준비한다 (모자라면 만들고, 남으면 숨긴다)
-        public void BuildTiles(int worldIndex, int mapCount)
+        // 맵 수만큼 타일을 준비한다 (모자라면 만들고, 남으면 숨긴다)
+        public void BuildTiles(int mapCount)
         {
-            _worldIndex = worldIndex;
+            if (_tilePrefab == null || _tileRoot == null)
+            {
+                Debug.LogError("[MapSelectView] Tile Prefab(MapTileView)과 Tile Root를 연결해야 합니다.");
+                return;
+            }
 
             while (_tiles.Count < mapCount)
             {
@@ -55,19 +72,71 @@ namespace Pioneer.UI
             for (int i = 0; i < _tiles.Count; i++) _tiles[i].gameObject.SetActive(i < mapCount);
         }
 
-        // 타일 하나의 클리어·잠금 상태를 "월드-맵" 라벨과 함께 표시한다 (번호는 1부터)
+        // 타일 하나를 "{월드}-{맵}" 글자와 상태로 채운다 (맵 번호는 1부터)
         public void SetTile(int mapIndex, bool cleared, bool unlocked)
         {
             if (mapIndex < 0 || mapIndex >= _tiles.Count) return;
-            _tiles[mapIndex].SetTile(mapIndex, $"{_worldIndex + 1}-{mapIndex + 1}", cleared, unlocked);
+            _tiles[mapIndex].SetTile(mapIndex, $"{_worldLabel}-{mapIndex + 1}", cleared, unlocked);
         }
 
-        // 화면 표시 여부를 바꾼다 (닫으면 보이지 않고 클릭도 받지 않는다)
+        // 바로 보이거나 숨긴다 (닫으면 클릭도 받지 않는다)
         public void SetVisible(bool visible)
         {
-            _canvasGroup.alpha = visible ? 1f : 0f;
-            _canvasGroup.interactable = visible;
-            _canvasGroup.blocksRaycasts = visible;
+            UITween.Stop(this, ref _fadeRoutine);
+            ApplyAlpha(visible ? 1f : 0f, visible);
+        }
+
+        // 기다린 뒤 투명도 0 → 1로 나타난다. 다 나타난 뒤 입력을 받고 onComplete를 부른다
+        public void FadeIn(Action onComplete = null)
+        {
+            UITween.Stop(this, ref _fadeRoutine);
+            ApplyAlpha(0f, false);
+            if (!isActiveAndEnabled)
+            {
+                ApplyAlpha(1f, true);
+                onComplete?.Invoke();
+                return;
+            }
+
+            _fadeRoutine = UITween.Play(this, _fadeInDelay, _fadeInDuration, UIEase.EaseOut,
+                t => _canvasGroup.alpha = t,
+                () =>
+                {
+                    _fadeRoutine = null;
+                    ApplyAlpha(1f, true);
+                    onComplete?.Invoke();
+                });
+        }
+
+        // 현재 투명도에서 0으로 사라진다. 시작하자마자 입력을 막고, 끝나면 onComplete를 부른다
+        public void FadeOut(Action onComplete = null)
+        {
+            UITween.Stop(this, ref _fadeRoutine);
+            float from = _canvasGroup.alpha;
+            ApplyAlpha(from, false);
+            if (!isActiveAndEnabled || from <= 0f)
+            {
+                ApplyAlpha(0f, false);
+                onComplete?.Invoke();
+                return;
+            }
+
+            _fadeRoutine = UITween.Play(this, _fadeOutDuration * from, UIEase.EaseOut,
+                t => _canvasGroup.alpha = Mathf.LerpUnclamped(from, 0f, t),
+                () =>
+                {
+                    _fadeRoutine = null;
+                    ApplyAlpha(0f, false);
+                    onComplete?.Invoke();
+                });
+        }
+
+        // 투명도와 입력 여부를 정한다
+        private void ApplyAlpha(float alpha, bool interactive)
+        {
+            _canvasGroup.alpha = alpha;
+            _canvasGroup.interactable = interactive;
+            _canvasGroup.blocksRaycasts = interactive;
         }
     }
 }
