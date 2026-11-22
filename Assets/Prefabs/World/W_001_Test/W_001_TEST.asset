@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 203f5749975f083419c87c0ac7275399, type: 3}
+  m_Name: W_001_TEST
+  m_EditorClassIdentifier: 
+  _worldName: W_001
+  _maps:
+  - _mapId: 00101
+    _mapScene: {fileID: 102900000, guid: 007bcd44b1aabce48959b160bee8bfea, type: 3}
+    _mapSceneName: M_01
+    _spawnCell: {x: 0, y: 0, z: 0}
+  - _mapId: 00102
+    _mapScene: {fileID: 102900000, guid: 5b6d09e1bf6d08249a75496e5250f2cb, type: 3}
+    _mapSceneName: M_02
+    _spawnCell: {x: -5, y: 0, z: 0}
+  - _mapId: test
+    _mapScene: {fileID: 102900000, guid: d49a670e7acf53340b1ef617270d212b, type: 3}
+    _mapSceneName: test
+    _spawnCell: {x: -5, y: 0, z: 0}
