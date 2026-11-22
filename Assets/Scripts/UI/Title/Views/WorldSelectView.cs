@@ -104,7 +104,7 @@ namespace Pioneer.UI
             Fill(_currentCard, _currentWorld);
             _currentCard.gameObject.SetActive(true);
             _currentCard.RectTransform.anchoredPosition = Vector2.zero;
-            _spareCard.gameObject.SetActive(false);
+            if (_spareCard != null) _spareCard.gameObject.SetActive(false);
             ApplyTheme(_currentWorld);
         }
 
@@ -136,7 +136,7 @@ namespace Pioneer.UI
         // direction(+1 다음, −1 이전)으로 카드를 넘긴다. 끝에서는 반대쪽으로 돌아간다
         private void Slide(int direction)
         {
-            if (_isLeaving || _data.Count <= 1 || _currentCard == null) return;
+            if (_isLeaving || _data.Count <= 1 || _currentCard == null || _spareCard == null) return;
             FinishSlide();
 
             int nextWorld = Wrap(_currentWorld + direction);
@@ -214,7 +214,7 @@ namespace Pioneer.UI
         // 카드 탭: 지금 가운데 카드가 열려 있으면 입력을 막고 공을 내보낸 뒤 알린다
         private void HandleCardClicked(int worldIndex)
         {
-            if (_isLeaving || worldIndex != _currentWorld || !_data[worldIndex].Unlocked) return;
+            if (_isLeaving || worldIndex != _currentWorld || worldIndex < 0 || worldIndex >= _data.Count || !_data[worldIndex].Unlocked) return;
             FinishSlide();
             _isLeaving = true;
             _canvasGroup.interactable = false;

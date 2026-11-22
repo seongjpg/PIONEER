@@ -141,7 +141,8 @@ namespace Pioneer.UI
             if (_selectedTile == null) return;
 
             // 마지막 하나를 놓았으면 선택을 풀어 빈 수량으로 다시 배치하려는 탭을 막는다
-            if (Execute(new PlaceCommand(_selectedTile, cell)) && _map.Inventory.GetRemaining(_selectedTile) <= 0)
+            // (InGameUIController가 수량 0 알림에서 먼저 풀었으면 _selectedTile이 이미 null이다)
+            if (Execute(new PlaceCommand(_selectedTile, cell)) && _selectedTile != null && _map.Inventory.GetRemaining(_selectedTile) <= 0)
             {
                 Select(_selectedTile);
             }

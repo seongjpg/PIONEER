@@ -160,12 +160,12 @@ namespace Pioneer.UI
         public void SetPointer(Vector3 worldPosition)
         {
             if (!enabled) return;
+            // 매 프레임 불리므로 배열을 만들지 않는다
             Vector4 pointer = ToSurface(worldPosition, 0f);
-            foreach (Material material in new[] { _lineMaterial, _fillMaterial })
-            {
-                material.SetVector(PointerId, pointer);
-                material.SetFloat(PointerOnId, 1f);
-            }
+            _lineMaterial.SetVector(PointerId, pointer);
+            _lineMaterial.SetFloat(PointerOnId, 1f);
+            _fillMaterial.SetVector(PointerId, pointer);
+            _fillMaterial.SetFloat(PointerOnId, 1f);
         }
 
         // 원형 강조와 미리보기를 끈다
