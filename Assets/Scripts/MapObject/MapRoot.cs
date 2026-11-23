@@ -1,6 +1,6 @@
 ﻿// 역할: 맵 프리팹의 루트로서 GridObject를 등록하고, 배치 반영과 런 상태 저장·복원을 맡는다.
 // 의존: MapGrid, PlacementInventory, GridObject, PlaceableTile, Grid·Tilemap
-// MapLoader가 Instantiate하며, 배치 명령은 이 클래스를 통해서만 맵을 바꾼다.
+// MapLoader가 Instantiate하며, 배치 명령은 이 클래스를 통해서만 맵을 바꾼다. 플레이어가 회전시킨 배치 칸의 회전 상태도 칸별로 둔다.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -18,6 +18,8 @@ namespace Pioneer.Objects
         private MapGrid _mapGrid;
         private readonly List<GridObject> _objects = new List<GridObject>();
         private readonly HashSet<Vector3Int> _playerPlacedCells = new HashSet<Vector3Int>();
+        // 플레이어가 회전시킨 배치 칸의 회전 상태 (이동하면 오브젝트가 다시 만들어지므로 칸별로 따로 둔다)
+        private readonly Dictionary<Vector3Int, int> _placedRotation = new Dictionary<Vector3Int, int>();
 
         // 타일 오브젝트가 MapRoot.Awake보다 먼저 초기화될 수 있어 처음 접근할 때 만든다
         public MapGrid MapGrid
@@ -81,10 +83,62 @@ namespace Pioneer.Objects
             PlaceableTile tile = _objectTilemap.GetTile<PlaceableTile>(fromCell);
             if (tile == null) return false;
 
+            // 회전 상태는 새 칸으로 옮긴다 (SetTile 안의 StartUp이 ApplyStoredRotation으로 적용한다)
+            bool rotated = _placedRotation.TryGetValue(fromCell, out int rotation);
             ClearPlayerCell(fromCell);
             _playerPlacedCells.Add(toCell);
+            if (rotated) _placedRotation[toCell] = rotation;
             _objectTilemap.SetTile(toCell, tile);
             return true;
+        }
+
+        // 플레이어가 놓은 칸의 오브젝트를 한 단계 회전하고 상태를 저장한다
+        public bool TryRotate(Vector3Int cell)
+        {
+            if (!TryGetPlacedRotatable(cell, out IRotatable rotatable) || !rotatable.CanRotate) return false;
+
+            rotatable.Rotate();
+            _placedRotation[cell] = rotatable.RotationState;
+            return true;
+        }
+
+        // 플레이어가 놓은 칸의 회전 상태를 정한다 (회전 되돌리기용)
+        public bool TrySetRotation(Vector3Int cell, int state)
+        {
+            if (!TryGetPlacedRotatable(cell, out IRotatable rotatable)) return false;
+
+            rotatable.ApplyRotationState(state);
+            _placedRotation[cell] = rotatable.RotationState;
+            return true;
+        }
+
+        // 플레이어가 놓은 칸의 회전 상태를 읽는다 (회전할 수 없는 오브젝트면 false)
+        public bool TryGetRotation(Vector3Int cell, out int state)
+        {
+            state = 0;
+            if (!TryGetPlacedRotatable(cell, out IRotatable rotatable)) return false;
+
+            state = rotatable.RotationState;
+            return true;
+        }
+
+        // 새로 만들어진 오브젝트에 그 칸에 저장된 회전 상태를 적용한다 (ObjectTile.StartUp에서 부른다)
+        public void ApplyStoredRotation(GridObject gridObject)
+        {
+            if (gridObject is IRotatable rotatable && _placedRotation.TryGetValue(gridObject.Cell, out int state))
+            {
+                rotatable.ApplyRotationState(state);
+            }
+        }
+
+        // 플레이어가 놓은 칸의 회전 가능한 오브젝트를 찾는다
+        private bool TryGetPlacedRotatable(Vector3Int cell, out IRotatable rotatable)
+        {
+            rotatable = null;
+            if (!_playerPlacedCells.Contains(cell)) return false;
+
+            rotatable = GetObjectAt(cell) as IRotatable;
+            return rotatable != null;
         }
 
         // 해당 칸에 놓인 오브젝트가 플레이어 배치인지 반환한다
@@ -138,6 +192,7 @@ namespace Pioneer.Objects
         private void ClearPlayerCell(Vector3Int cell)
         {
             _playerPlacedCells.Remove(cell);
+            _placedRotation.Remove(cell);
             _objectTilemap.SetTile(cell, null);
         }
 

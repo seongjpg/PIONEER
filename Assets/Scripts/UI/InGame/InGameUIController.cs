@@ -43,7 +43,11 @@ namespace Pioneer.UI
             _runPanelView.RunClicked += HandleRunClicked;
             _runPanelView.StopClicked += HandleStopClicked;
             _runPanelView.ResetClicked += HandleResetClicked;
-            if (_selectionActionView != null) _selectionActionView.DeleteClicked += HandleDeleteClicked;
+            if (_selectionActionView != null)
+            {
+                _selectionActionView.DeleteClicked += HandleDeleteClicked;
+                _selectionActionView.RotateClicked += HandleRotateClicked;
+            }
 
             if (_pauseView != null)
             {
@@ -77,7 +81,11 @@ namespace Pioneer.UI
             _runPanelView.RunClicked -= HandleRunClicked;
             _runPanelView.StopClicked -= HandleStopClicked;
             _runPanelView.ResetClicked -= HandleResetClicked;
-            if (_selectionActionView != null) _selectionActionView.DeleteClicked -= HandleDeleteClicked;
+            if (_selectionActionView != null)
+            {
+                _selectionActionView.DeleteClicked -= HandleDeleteClicked;
+                _selectionActionView.RotateClicked -= HandleRotateClicked;
+            }
 
             if (_pauseView != null)
             {
@@ -133,14 +141,16 @@ namespace Pioneer.UI
             UpdatePlacementPreview();
         }
 
-        // 맵에서 고른 오브젝트 옆에 삭제 아이콘을 띄운다 (끌어서 옮기는 동안은 숨긴다)
+        // 맵에서 고른 오브젝트 옆에 삭제 아이콘을, 회전할 수 있으면 위에 회전 아이콘을 띄운다 (끌어서 옮기는 동안은 둘 다 숨긴다)
         private void UpdateSelectionActions()
         {
             if (_selectionActionView == null) return;
 
-            if (!_placementController.IsMovingSelection && _placementController.TryGetSelectionAnchor(out Vector2 leftScreen))
+            if (!_placementController.IsMovingSelection
+                && _placementController.TryGetSelectionAnchor(out Vector2 leftScreen)
+                && _placementController.TryGetSelectionTopAnchor(out Vector2 topScreen))
             {
-                _selectionActionView.Show(leftScreen);
+                _selectionActionView.Show(leftScreen, topScreen, _placementController.CanRotateSelected);
             }
             else
             {
@@ -240,6 +250,12 @@ namespace Pioneer.UI
         private void HandleDeleteClicked()
         {
             _placementController.DeleteSelected();
+        }
+
+        // 회전 아이콘: 맵에서 고른 오브젝트를 한 단계 회전한다
+        private void HandleRotateClicked()
+        {
+            _placementController.RotateSelected();
         }
 
         // 입력 라우터의 목록 판정: 펼친 서랍의 슬롯 위일 때만 목록 드래그로 본다 (접힌 서랍의 빈자리는 맵 입력)

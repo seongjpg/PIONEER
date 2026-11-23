@@ -1,10 +1,10 @@
-﻿// 역할: 탭·드래그 입력을 배치·선택·이동·제거 명령으로 바꿔 실행한다.
-// 의존: InGameInputRouter(구독), CameraController(좌표 변환), InGameManager, IPlacementCommand·Place·Remove·Move·SetDirectionCommand, MapRoot·MapGrid·PlaceableTile(Objects)
+﻿// 역할: 탭·드래그 입력을 배치·선택·이동·회전·제거 명령으로 바꿔 실행한다.
+// 의존: InGameInputRouter(구독), CameraController(좌표 변환), InGameManager, IPlacementCommand·Place·Remove·Move·Rotate·SetDirectionCommand, MapRoot·MapGrid·PlaceableTile·IRotatable(Objects)
 // 비고: 편집 상태에서만 동작한다. 스폰 칸 탭은 출발 방향 회전으로 고정되며, 스폰 칸 배치 금지는 MapGrid.CanPlace가 판정한다.
 //       목록에서 고른 오브젝트(SelectedTile)와 맵에서 고른 배치 오브젝트(SelectedCell)는 동시에 선택되지 않는다.
 //       맵 선택 중 탭: 선택된 칸 = 해제, 다른 배치 오브젝트 = 선택 변경, 놓을 수 있는 칸 = 이동(선택 유지), 놓을 수 없는 칸 = 해제.
 //       선택된 칸에서 시작한 드래그는 이동이고, 그 밖의 맵 드래그는 카메라 이동이라 선택을 유지한다.
-//       삭제는 탭이 아니라 DeleteSelected(삭제 아이콘)로만 한다.
+//       삭제는 탭이 아니라 DeleteSelected(삭제 아이콘)로만 한다. 회전은 RotateSelected(회전 아이콘)로 하고 선택을 유지한다.
 using System;
 using Pioneer.Objects;
 using UnityEngine;
@@ -78,6 +78,31 @@ namespace Pioneer.UI
             Vector3 topLeft = grid.CellToWorld(cell + Vector3Int.up);
             leftScreen = _cameraController.WorldToScreen((bottomLeft + topLeft) * 0.5f);
             return true;
+        }
+
+        // 편집 중이고 맵에서 고른 오브젝트를 회전할 수 있는지 (회전 아이콘 표시 조건)
+        public bool CanRotateSelected => _isEditable && _map != null && _selectedCell.HasValue
+            && _map.GetObjectAt(_selectedCell.Value) is IRotatable rotatable && rotatable.CanRotate;
+
+        // 선택된 칸의 위쪽 변 가운데를 화면 좌표로 구한다 (회전 아이콘 위치)
+        public bool TryGetSelectionTopAnchor(out Vector2 topScreen)
+        {
+            topScreen = default;
+            if (!_isEditable || _map == null || !_selectedCell.HasValue) return false;
+
+            MapGrid grid = _map.MapGrid;
+            Vector3Int cell = _selectedCell.Value;
+            Vector3 topLeft = grid.CellToWorld(cell + Vector3Int.up);
+            Vector3 topRight = grid.CellToWorld(cell + new Vector3Int(1, 1, 0));
+            topScreen = _cameraController.WorldToScreen((topLeft + topRight) * 0.5f);
+            return true;
+        }
+
+        // 맵에서 고른 오브젝트를 한 단계 회전한다 (선택은 그대로 둔다)
+        public bool RotateSelected()
+        {
+            if (!_selectedCell.HasValue) return false;
+            return Execute(new RotateCommand(_selectedCell.Value));
         }
 
         // 입력 이벤트 구독
