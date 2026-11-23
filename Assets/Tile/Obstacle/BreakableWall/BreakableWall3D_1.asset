@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6d60e98972819184795cab1d4edea264, type: 3}
-  m_Name: BreakableWall3D
+  m_Name: BreakableWall3D_1
   m_EditorClassIdentifier: 
-  _sprite: {fileID: 21300000, guid: c8021b9b30910944eb53c48116d0725b, type: 3}
-  _objectPrefab: {fileID: 3708738862737609859, guid: 8da8da06e65ac5c40abdbfcaa426e13d, type: 3}
-  _listIcon: {fileID: 21300000, guid: c8021b9b30910944eb53c48116d0725b, type: 3}
+  _sprite: {fileID: 21300000, guid: 9cc80d38607b42c4951887988a945673, type: 3}
+  _objectPrefab: {fileID: 3708738862737609859, guid: f1785f40f38540fcb85b4f306c3513b5, type: 3}
+  _listIcon: {fileID: 21300000, guid: 9cc80d38607b42c4951887988a945673, type: 3}
