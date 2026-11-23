@@ -2,9 +2,11 @@
 // 의존: InGameInputRouter(구독), CameraController(좌표 변환), InGameManager, IPlacementCommand·Place·Remove·Move·Rotate·SetDirectionCommand, MapRoot·MapGrid·PlaceableTile·IRotatable(Objects)
 // 비고: 편집 상태에서만 동작한다. 스폰 칸 탭은 출발 방향 회전으로 고정되며, 스폰 칸 배치 금지는 MapGrid.CanPlace가 판정한다.
 //       목록에서 고른 오브젝트(SelectedTile)와 맵에서 고른 배치 오브젝트(SelectedCell)는 동시에 선택되지 않는다.
-//       맵 선택 중 탭: 선택된 칸 = 해제, 다른 배치 오브젝트 = 선택 변경, 놓을 수 있는 칸 = 이동(선택 유지), 놓을 수 없는 칸 = 해제.
-//       선택된 칸에서 시작한 드래그는 이동이고, 그 밖의 맵 드래그는 카메라 이동이라 선택을 유지한다.
-//       삭제는 탭이 아니라 DeleteSelected(삭제 아이콘)로만 한다. 회전은 RotateSelected(회전 아이콘)로 하고 선택을 유지한다.
+//       맵 선택 중 탭: 선택된 칸 = 해제, 다른 배치 오브젝트 = 선택 변경, 놓을 수 있는 칸 = 이동 후 해제, 놓을 수 없는 칸 = 해제.
+//       놓은 오브젝트 위에서 시작한 드래그는 (선택하지 않았어도 고른 뒤) 이동이고, 놓으면 선택을 푼다.
+//       그 밖의 맵 드래그는 카메라 이동이라 선택을 유지한다.
+//       삭제는 DeleteSelected(삭제 아이콘) 또는 놓은 오브젝트 더블탭(_doubleTapSeconds 안에 같은 칸 두 번)으로 한다.
+//       회전은 RotateSelected(회전 아이콘)로 하고 선택을 유지한다.
 using System;
 using Pioneer.Objects;
 using UnityEngine;
@@ -17,6 +19,8 @@ namespace Pioneer.UI
         [SerializeField] private InGameInputRouter _inputRouter;
         [SerializeField] private CameraController _cameraController;
         [SerializeField] private InGameManager _inGameManager;
+        // 놓은 오브젝트를 이 시간 안에 두 번 탭하면 걷는다 (초)
+        [SerializeField] private float _doubleTapSeconds = 0.3f;
 
         private MapRoot _map;
         private PlaceableTile _selectedTile;
@@ -24,6 +28,9 @@ namespace Pioneer.UI
         private Vector3Int? _selectedCell;
         private bool _isMovingSelection;
         private bool _isEditable;
+        // 더블탭 판정: 마지막으로 탭한 놓은 오브젝트의 칸과 시각
+        private Vector3Int? _lastPlacedTapCell;
+        private float _lastPlacedTapTime;
 
         // 목록에서 고른 오브젝트가 바뀜 (null = 해제)
         public event Action<PlaceableTile> SelectionChanged;
@@ -35,10 +42,10 @@ namespace Pioneer.UI
         // 선택된 오브젝트를 끌어서 옮기는 중인지
         public bool IsMovingSelection => _isMovingSelection;
 
-        // 배치 모드: 편집 중이고 목록 오브젝트를 골랐거나 끌고 있거나, 놓은 오브젝트를 끌어서 옮기는 중 (명세 3.6, 그리드 표시 조건)
-        // 맵의 놓은 오브젝트를 고르기만 한 상태는 배치 모드가 아니므로 그리드를 보이지 않는다
+        // 배치 모드: 편집 중이고 목록 오브젝트를 골랐거나 끌고 있거나, 맵의 놓은 오브젝트를 골랐거나 옮기는 중 (명세 3.6, 그리드 표시 조건)
+        // 놓은 오브젝트를 고른 상태도 처음 배치할 때처럼 그리드와 미리보기가 커서를 따라온다 (사용자 결정)
         public bool IsPlacing => _isEditable && _map != null
-            && (_selectedTile != null || _draggingTile != null || _isMovingSelection);
+            && (_selectedTile != null || _draggingTile != null || _selectedCell.HasValue || _isMovingSelection);
 
         // 미리보기로 보여 줄 오브젝트: 목록에서 끄는 것 > 맵에서 고른 것 > 목록에서 고른 것
         public PlaceableTile PreviewTile
@@ -114,7 +121,7 @@ namespace Pioneer.UI
             _inputRouter.ObjectDragCanceled += HandleObjectDragCanceled;
             _inputRouter.ListDragEnded += HandleListDragEnded;
             _inputRouter.ListDragCanceled += HandleListDragCanceled;
-            _inputRouter.SetObjectDragHitTest(IsOverSelectedObject);
+            _inputRouter.SetObjectDragHitTest(IsOverPlacedObject);
         }
 
         // 입력 이벤트 구독 해제
@@ -203,6 +210,15 @@ namespace Pioneer.UI
             if (!_isEditable || _map == null) return;
 
             Vector3Int cell = ScreenToCell(screenPosition);
+
+            // 놓은 오브젝트를 빠르게 두 번 탭하면 걷어서 목록으로 돌려보낸다
+            if (IsDoubleTap(cell))
+            {
+                Execute(new RemoveCommand(cell));
+                ClearPlacedSelection();
+                return;
+            }
+
             if (_map.MapGrid.IsSpawnCell(cell))
             {
                 ClearPlacedSelection();
@@ -248,12 +264,21 @@ namespace Pioneer.UI
             SetPlacedSelection(cell);
         }
 
-        // 선택된 오브젝트를 옮기고, 옮겨졌으면 선택도 새 칸으로 따라간다 (실패하면 선택 유지)
+        // 선택된 오브젝트를 옮기고, 옮겨졌으면 선택을 푼다 (탭 이동, 드래그 이동 모두. 옮기지 못하면 선택 유지)
         private void MoveSelection(Vector3Int toCell)
         {
             Vector3Int fromCell = _selectedCell.Value;
             if (toCell == fromCell) return;
-            if (Execute(new MoveCommand(fromCell, toCell))) SetPlacedSelection(toCell);
+            if (Execute(new MoveCommand(fromCell, toCell))) ClearPlacedSelection();
+        }
+
+        // 같은 놓은 오브젝트를 짧은 간격으로 두 번 탭했는지 확인한다 (첫 탭이 이미 놓인 오브젝트였을 때만)
+        private bool IsDoubleTap(Vector3Int cell)
+        {
+            bool isDouble = _lastPlacedTapCell == cell && Time.unscaledTime - _lastPlacedTapTime <= _doubleTapSeconds;
+            _lastPlacedTapCell = isDouble ? null : (_map.IsPlacedByPlayer(cell) ? cell : (Vector3Int?)null);
+            _lastPlacedTapTime = Time.unscaledTime;
+            return isDouble && _map.IsPlacedByPlayer(cell);
         }
 
         // 맵 선택 칸을 바꾸고 알린다
@@ -265,16 +290,21 @@ namespace Pioneer.UI
             PlacedSelectionChanged?.Invoke(cell);
         }
 
-        // 입력 라우터의 오브젝트 드래그 판정: 편집 중 선택된 칸 위에서 누른 경우만
-        private bool IsOverSelectedObject(Vector2 screenPosition)
+        // 입력 라우터의 오브젝트 드래그 판정: 편집 중 플레이어가 놓은 칸 위에서 누른 경우 (선택하지 않았어도)
+        private bool IsOverPlacedObject(Vector2 screenPosition)
         {
-            return _isEditable && _map != null && _selectedCell.HasValue && ScreenToCell(screenPosition) == _selectedCell.Value;
+            return _isEditable && _map != null && _map.IsPlacedByPlayer(ScreenToCell(screenPosition));
         }
 
-        // 선택된 오브젝트 드래그 시작
+        // 놓은 오브젝트 드래그 시작: 선택되지 않은 오브젝트면 먼저 고른 뒤 옮긴다
         private void HandleObjectDragStarted(Vector2 screenPosition)
         {
-            _isMovingSelection = IsOverSelectedObject(screenPosition);
+            _isMovingSelection = false;
+            if (!IsOverPlacedObject(screenPosition)) return;
+
+            Vector3Int cell = ScreenToCell(screenPosition);
+            if (_selectedCell != cell) SelectPlaced(cell);
+            _isMovingSelection = true;
         }
 
         // 선택된 오브젝트 드래그 종료: 놓은 칸으로 이동 (놓을 수 없는 칸이면 그대로)
