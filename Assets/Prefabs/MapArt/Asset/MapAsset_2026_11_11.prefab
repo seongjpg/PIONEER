@@ -851,7 +851,7 @@ MonoBehaviour:
     ModelParentPath: visual
     OmittedModelPrefix: 
     ModelOffset: {x: 0, y: 0, z: 0}
-    ModelEulerOffset: {x: -90, y: 0, z: 90}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
     ModelMaterial:
       RendererPath: NF_F07_Housing
       Slot: 1
@@ -868,7 +868,7 @@ MonoBehaviour:
     ModelParentPath: visual
     OmittedModelPrefix: 
     ModelOffset: {x: 0, y: 0, z: 0}
-    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 90}
     ModelMaterial:
       RendererPath: NF_F07_Housing
       Slot: 1
