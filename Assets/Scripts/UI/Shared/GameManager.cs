@@ -155,6 +155,7 @@ namespace Pioneer.UI
         {
             SelectedWorld = worldIndex;
             SelectedMap = mapIndex;
+            RecordLastPlayed(worldIndex, mapIndex);
             SceneManager.LoadScene(_inGameSceneName);
         }
 
@@ -163,6 +164,32 @@ namespace Pioneer.UI
         {
             SelectedWorld = worldIndex;
             SelectedMap = mapIndex;
+            RecordLastPlayed(worldIndex, mapIndex);
+        }
+
+        // 마지막으로 플레이한 맵의 월드 번호를 반환한다 (기록이 없거나 그 맵이 없어졌으면 -1)
+        public int GetLastPlayedWorld()
+        {
+            string mapId = _progress.LastPlayedMapId;
+            if (_mapContainer == null || string.IsNullOrEmpty(mapId)) return -1;
+
+            for (int world = 0; world < _mapContainer.WorldCount; world++)
+            {
+                int mapCount = _mapContainer.GetMapCount(world);
+                for (int map = 0; map < mapCount; map++)
+                {
+                    if (GetMapId(world, map) == mapId) return world;
+                }
+            }
+            return -1;
+        }
+
+        // 마지막으로 플레이한 맵을 저장한다 (맵 순서가 바뀌어도 유지되도록 맵 ID로)
+        private void RecordLastPlayed(int worldIndex, int mapIndex)
+        {
+            if (!_progress.SetLastPlayed(GetMapId(worldIndex, mapIndex))) return;
+            _progressDirty = true;
+            SavePendingProgress();
         }
 
         // 클리어를 기록한다
