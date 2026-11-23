@@ -46,6 +46,18 @@ namespace Pioneer.Objects
             return _grid.GetCellCenterWorld(cell);
         }
 
+        // 칸 좌표를 칸 모서리(왼쪽 아래)의 월드 좌표로 바꾼다
+        public Vector3 CellToWorld(Vector3Int cell)
+        {
+            return _grid.CellToWorld(cell);
+        }
+
+        // 칸에 놓인 오브젝트 타일을 반환한다 (없으면 null)
+        public TileBase GetTile(Vector3Int cell)
+        {
+            return _objectTilemap.GetTile(cell);
+        }
+
         // 월드 좌표를 칸 좌표로 바꾼다
         public Vector3Int WorldToCell(Vector3 worldPosition)
         {

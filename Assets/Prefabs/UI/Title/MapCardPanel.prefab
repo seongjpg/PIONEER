@@ -134,17 +134,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f05095f3c45a7fe43a20585c88634e7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _button: {fileID: 0}
   _background: {fileID: 0}
-  _clearedSprite: {fileID: 21300000, guid: 223726d23e558dc42873b42b68913681, type: 3}
-  _currentSprite: {fileID: 21300000, guid: 9a0a642093ec24c46953b88376e67a0a, type: 3}
-  _lockedSprite: {fileID: 21300000, guid: b9797ea00adf98548b23cf95ff4eab3a, type: 3}
+  _border: {fileID: 0}
   _label: {fileID: 0}
-  _checkIcon: {fileID: 0}
-  _playIcon: {fileID: 0}
-  _lockIcon: {fileID: 0}
-  _clearedTextColor: {r: 0.18431373, g: 0.24313726, b: 0.2901961, a: 1}
-  _currentTextColor: {r: 1, g: 1, b: 1, a: 1}
-  _lockedTextColor: {r: 0.3372549, g: 0.4117647, b: 0.47843137, a: 1}
+  _shadow: {fileID: 0}
+  _activeBackground: {r: 1, g: 1, b: 1, a: 1}
+  _activeBorder: {r: 0.8156863, g: 0.87058824, b: 0.90588236, a: 1}
+  _activeText: {r: 0.18431373, g: 0.24313726, b: 0.2901961, a: 1}
+  _inactiveBackground: {r: 0.6627451, g: 0.7372549, b: 0.79607844, a: 1}
+  _inactiveBorder: {r: 0.59607846, g: 0.6784314, b: 0.7411765, a: 1}
+  _inactiveText: {r: 0.3372549, g: 0.4117647, b: 0.47843137, a: 0.7490196}
 --- !u!1 &8111003919336056903
 GameObject:
   m_ObjectHideFlags: 0
@@ -204,7 +204,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:

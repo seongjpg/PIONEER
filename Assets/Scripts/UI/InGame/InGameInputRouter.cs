@@ -1,6 +1,9 @@
 // 역할: 터치를 탭·길게 누름·드래그·핀치 이벤트로 바꾸고, 시작 위치(리스트/맵)로 구분해 알린다.
 // 의존: Input Manager(Input.touchCount·GetTouch·마우스), RectTransformUtility, EventSystem
 // 비고: 에디터에서는 마우스(왼쪽 버튼 = 한 손가락, 휠 = 핀치)로 같은 이벤트를 낸다. UI 위 입력은 맵 이벤트로 보내지 않는다.
+//       목록 드래그는 SetListHitTest로 받은 판정(InGameUIController가 ObjectListView 슬롯으로 정함)이 참인 곳에서만 시작한다.
+//       서랍이 접히면 슬롯이 없으므로, 서랍 빈자리의 탭·드래그는 맵 입력이 된다.
+//       UI 위에서 놓거나 입력이 꺼지면 드래그 취소 이벤트를 낸다. TryGetPointer는 배치 미리보기가 매 프레임 읽는다.
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -16,8 +19,6 @@ namespace Pioneer.UI
         // 마우스 입력에 쓰는 가상 손가락 번호 (EventSystem 규약)
         private const int MousePointerId = -1;
 
-        [SerializeField] private RectTransform _objectListArea;
-        [SerializeField] private Camera _uiCamera;
         [SerializeField] private float _longPressSeconds = 0.4f;
         [SerializeField] private float _dragThresholdPixels = 15f;
         [SerializeField] private float _wheelZoomStep = 0.1f;
@@ -28,6 +29,7 @@ namespace Pioneer.UI
         private Vector2 _lastPosition;
         private float _startTime;
         private float _lastPinchDistance;
+        private Func<Vector2, bool> _listHitTest;
 
         public event Action<Vector2> MapTapped;
         public event Action<Vector2> MapLongPressed;
@@ -38,6 +40,9 @@ namespace Pioneer.UI
         public event Action<Vector2> ListDragStarted;
         public event Action<Vector2> ListDragMoved;
         public event Action<Vector2> ListDragEnded;
+        // UI 위에서 놓았거나 입력이 꺼져 드래그가 놓이지 않고 끝났을 때
+        public event Action ListDragCanceled;
+        public event Action MapLongPressDragCanceled;
 
         // 터치가 마우스 입력으로도 들어와 두 번 처리되는 것을 막는다
         private void Awake()
@@ -74,8 +79,39 @@ namespace Pioneer.UI
         // 입력 처리 여부를 바꾼다 (일시정지·클리어 창이 열린 동안 입력 전체를 끈다)
         public void SetEnabled(bool isEnabled)
         {
+            if (!isEnabled) CancelDrag();
             _isEnabled = isEnabled;
             _gesture = Gesture.None;
+        }
+
+        // 지금 누르거나 끌고 있는 맵 위 위치, 또는 아무것도 누르지 않을 때의 마우스 위치를 반환한다 (배치 미리보기용)
+        // 목록 슬롯을 누르기만 한 상태, 핀치, UI 위 입력에서는 위치가 없다
+        public bool TryGetPointer(out Vector2 screenPosition)
+        {
+            screenPosition = _lastPosition;
+            if (!_isEnabled) return false;
+
+            switch (_gesture)
+            {
+                case Gesture.ListDrag:
+                case Gesture.MapPending:
+                case Gesture.MapPan:
+                case Gesture.MapLongPress:
+                    return true;
+                case Gesture.None:
+                    if (Input.touchCount > 0 || !Input.mousePresent || IsOverUI(MousePointerId)) return false;
+                    screenPosition = Input.mousePosition;
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
+        // 진행 중인 드래그를 놓지 않고 끝냈음을 알린다
+        private void CancelDrag()
+        {
+            if (_gesture == Gesture.ListDrag) ListDragCanceled?.Invoke();
+            else if (_gesture == Gesture.MapLongPress) MapLongPressDragCanceled?.Invoke();
         }
 
         // 터치가 버튼 등 UI 위에 있는지 반환한다
@@ -88,11 +124,16 @@ namespace Pioneer.UI
                 : eventSystem.IsPointerOverGameObject(fingerId);
         }
 
-        // 화면 좌표가 오브젝트 리스트 영역 안인지 반환한다
+        // 목록 드래그를 시작할 수 있는 위치인지 판정할 함수를 정한다 (null이면 목록 드래그 없음)
+        public void SetListHitTest(Func<Vector2, bool> hitTest)
+        {
+            _listHitTest = hitTest;
+        }
+
+        // 화면 좌표가 오브젝트 목록의 슬롯 위인지 반환한다
         private bool IsOverObjectList(Vector2 screenPosition)
         {
-            return _objectListArea != null
-                && RectTransformUtility.RectangleContainsScreenPoint(_objectListArea, screenPosition, _uiCamera);
+            return _listHitTest != null && _listHitTest(screenPosition);
         }
 
         // 한 손가락 입력을 탭·길게 누름·드래그로 판정한다
@@ -209,9 +250,11 @@ namespace Pioneer.UI
                     break;
                 case Gesture.ListDrag:
                     if (!IsOverUI(fingerId)) ListDragEnded?.Invoke(position);
+                    else ListDragCanceled?.Invoke();
                     break;
                 case Gesture.MapLongPress:
                     if (!IsOverUI(fingerId)) MapLongPressDragEnded?.Invoke(position);
+                    else MapLongPressDragCanceled?.Invoke();
                     break;
             }
 

@@ -1,6 +1,7 @@
 ﻿// 역할: InGame 씬의 모든 View 입력을 InGameManager·PlacementController에 전달하고 상태를 화면에 반영한다.
 // 의존: InGameManager, MapLoader, PlacementController, InGameInputRouter, 각 View, MapRoot·PlacementInventory·PlaceableTile(Objects), GameManager
 // 비고: InGame 씬의 유일한 UI Controller다. 볼륨 값은 PauseView 안의 VolumeSettingsView에서 받아 GameManager에 넘긴다.
+using System.Collections.Generic;
 using Pioneer.Objects;
 using UnityEngine;
 
@@ -18,6 +19,7 @@ namespace Pioneer.UI
         [SerializeField] private RunPanelView _runPanelView;
         [SerializeField] private PauseView _pauseView;
         [SerializeField] private ClearView _clearView;
+        [SerializeField] private PlacementPreviewView _placementPreview;
 
         private PlacementInventory _inventory;
 
@@ -29,6 +31,7 @@ namespace Pioneer.UI
             _mapLoader.MapLoaded += HandleMapLoaded;
             _placementController.SelectionChanged += HandleSelectionChanged;
             _inputRouter.ListDragStarted += HandleListDragStarted;
+            _inputRouter.SetListHitTest(IsOverObjectSlot);
 
             _hudView.PauseClicked += HandlePauseClicked;
             _objectListView.ObjectSelected += HandleObjectSelected;
@@ -60,6 +63,7 @@ namespace Pioneer.UI
             _mapLoader.MapLoaded -= HandleMapLoaded;
             _placementController.SelectionChanged -= HandleSelectionChanged;
             _inputRouter.ListDragStarted -= HandleListDragStarted;
+            _inputRouter.SetListHitTest(null);
 
             _hudView.PauseClicked -= HandlePauseClicked;
             _objectListView.ObjectSelected -= HandleObjectSelected;
@@ -109,7 +113,33 @@ namespace Pioneer.UI
                 }
             }
 
+            RefreshRemainingTotal();
             _hudView.SetMapLabel(_mapLoader.CurrentWorld, _mapLoader.CurrentMapIndex);
+            if (_placementPreview != null) _placementPreview.Build(map);
+        }
+
+        // 배치 모드 표시 (명세 3.6): 배치 중에만 그리드, 손가락·커서 주변 원형 강조, 놓을 수 있는 칸에 미리보기
+        // 카메라 이동이 끝난 뒤 그리도록 LateUpdate에서 한다
+        private void LateUpdate()
+        {
+            if (_placementPreview == null) return;
+
+            bool placing = _placementController.IsPlacing;
+            _placementPreview.SetGridVisible(placing);
+            if (!placing) return;
+
+            if (_inputRouter.TryGetPointer(out Vector2 screenPosition)
+                && _placementController.TryGetPreviewTarget(screenPosition, out Vector3 world, out Vector3Int cell, out bool canPlace))
+            {
+                _placementPreview.SetPointer(world);
+                PlaceableTile tile = _placementController.PreviewTile;
+                Sprite sprite = tile == null ? null : tile.Sprite != null ? tile.Sprite : tile.ListIcon;
+                _placementPreview.SetGhost(canPlace ? sprite : null, cell);
+            }
+            else
+            {
+                _placementPreview.ClearPointer();
+            }
         }
 
         // 상태에 맞춰 실행 버튼·목록 활성 여부를 바꾸고, 편집 상태로 돌아오면 클리어 창을 닫는다
@@ -128,10 +158,33 @@ namespace Pioneer.UI
             if (_clearView != null) _clearView.Show(_mapLoader.HasNextMap());
         }
 
-        // 남은 수량을 목록에 반영한다
+        // 남은 수량을 목록에 반영한다. 선택 중인 오브젝트가 0개가 되면 선택을 푼다 (명세 3.5)
         private void HandleInventoryChanged(PlaceableTile tile, int remaining)
         {
+            // 탭-탭 배치는 PlacementController가 직접 풀지만, 목록 드래그로 마지막 하나를 놓은 경우는 여기서 푼다
+            if (remaining <= 0 && _placementController.SelectedTile == tile) _placementController.Select(tile);
+
             _objectListView.SetCount(tile, remaining);
+            RefreshRemainingTotal();
+        }
+
+        // 남은 개수 합계를 토글 배지에 표시하고, 합계가 0(모두 배치)이면 런 버튼을 준비 상태로 바꾼다
+        private void RefreshRemainingTotal()
+        {
+            int total = 0;
+            if (_inventory != null)
+            {
+                // 같은 타일이 슬롯 두 칸에 들어 있어도 남은 수량은 타일 하나로 관리되므로 한 번만 센다
+                HashSet<PlaceableTile> counted = new HashSet<PlaceableTile>();
+                for (int i = 0; i < _inventory.Slots.Count; i++)
+                {
+                    PlaceableTile tile = _inventory.Slots[i].Tile;
+                    if (tile != null && counted.Add(tile)) total += _inventory.GetRemaining(tile);
+                }
+            }
+
+            _objectListView.SetTotal(total);
+            _runPanelView.SetReady(total == 0);
         }
 
         // 선택 표시를 목록에 반영한다
@@ -144,6 +197,12 @@ namespace Pioneer.UI
         private void HandleObjectSelected(PlaceableTile tile)
         {
             _placementController.Select(tile);
+        }
+
+        // 입력 라우터의 목록 판정: 펼친 서랍의 슬롯 위일 때만 목록 드래그로 본다 (접힌 서랍의 빈자리는 맵 입력)
+        private bool IsOverObjectSlot(Vector2 screenPosition)
+        {
+            return _objectListView.TryGetTileAt(screenPosition, out _);
         }
 
         // 리스트 드래그 시작: 해당 슬롯의 오브젝트로 드래그 시작

@@ -260,7 +260,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -470,16 +470,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be28255b0eb6bcc4eba89219e64d094b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _button: {fileID: 0}
   _background: {fileID: 7666134908042599506}
-  _unlockedSprite: {fileID: 21300000, guid: 03f2e6501e59a494e808209d3a7a0a0a, type: 3}
-  _lockedSprite: {fileID: 21300000, guid: 7693a3a393cf2cf4f9219762f3f5e021, type: 3}
+  _border: {fileID: 0}
   _numberLabel: {fileID: 0}
-  _nameLabel: {fileID: 5182825951746488180}
-  _progressLabel: {fileID: 0}
-  _progressFill: {fileID: 88210439632103885}
-  _lockIcon: {fileID: 0}
-  _textColor: {r: 0.18431373, g: 0.24313726, b: 0.2901961, a: 1}
-  _lockedTextColor: {r: 0.3372549, g: 0.4117647, b: 0.47843137, a: 1}
+  _shadow: {fileID: 0}
+  _themeBar: {fileID: 0}
+  _lockedThemeBarAlpha: 0.5
+  _openBackground: {r: 1, g: 1, b: 1, a: 1}
+  _openBorder: {r: 0.8156863, g: 0.87058824, b: 0.90588236, a: 1}
+  _openNumber: {r: 0.18431373, g: 0.24313726, b: 0.2901961, a: 1}
+  _lockedBackground: {r: 0.6627451, g: 0.7372549, b: 0.79607844, a: 1}
+  _lockedBorder: {r: 0.59607846, g: 0.6784314, b: 0.7411765, a: 1}
+  _lockedNumber: {r: 0.3372549, g: 0.4117647, b: 0.47843137, a: 0.7490196}
 --- !u!1 &6002908277076891161
 GameObject:
   m_ObjectHideFlags: 0

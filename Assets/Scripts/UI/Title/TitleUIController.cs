@@ -1,6 +1,9 @@
 ﻿// 역할: Title 씬의 모든 View 입력을 받아 TitleModel을 갱신하고 화면을 전환한다.
 // 의존: TitleModel, TitleView, SettingsView(VolumeSettingsView), WorldSelectView, MapSelectView, GameManager
 // 비고: Title 씬의 유일한 Controller다. GameManager의 Awake가 먼저 끝나도록 모델은 Start에서 만든다.
+//       월드 선택은 시작하기로 들어오면 마지막으로 플레이한 월드, 맵 선택에서 돌아오면 들어갔던 월드를 보여 준다.
+//       전환(명세 6장): 월드 → 맵은 공 퇴장 후 맵 선택 페이드 인, 맵 → 월드는 맵 선택 페이드 아웃, 인게임 → 맵 선택은 바로 표시.
+//       맵 선택 화면은 월드 선택 화면보다 위(뒤 형제)에 있어야 페이드가 보인다.
 using Pioneer.Data;
 using UnityEngine;
 
@@ -82,43 +85,54 @@ namespace Pioneer.UI
             _mapSelectView.SetVisible(false);
         }
 
-        // 월드 선택 화면을 갱신해 표시한다
-        private void ShowWorldSelect()
+        // 월드 선택 화면을 갱신해 해당 월드 카드로 표시한다
+        private void ShowWorldSelect(int worldIndex)
         {
-            int worldCount = _model.GetWorldCount();
-            _worldSelectView.BuildCards(worldCount);
-            for (int i = 0; i < worldCount; i++)
-            {
-                _worldSelectView.SetCard(i, _model.GetWorldName(i), _model.GetClearedCount(i), _model.GetMapCount(i), _model.IsWorldUnlocked(i));
-            }
-
+            RefreshWorldSelect(worldIndex);
             _titleView.SetVisible(false);
             _worldSelectView.SetVisible(true);
             _mapSelectView.SetVisible(false);
         }
 
-        // 해당 월드의 맵 선택 화면을 갱신해 표시한다
+        // 월드 카드 내용을 채우고 해당 월드 카드를 가운데에 둔다
+        private void RefreshWorldSelect(int worldIndex)
+        {
+            int worldCount = _model.GetWorldCount();
+            _worldSelectView.BuildCards(worldCount);
+            for (int i = 0; i < worldCount; i++)
+            {
+                _worldSelectView.SetCard(i, _model.GetWorldNumber(i), _model.IsWorldUnlocked(i));
+            }
+            _worldSelectView.ShowWorld(worldIndex);
+        }
+
+        // 해당 월드의 맵 선택 화면을 바로 표시한다 (인게임에서 돌아올 때)
         private void ShowMapSelect(int worldIndex)
         {
-            _model.SelectWorld(worldIndex);
-
-            int mapCount = _model.GetMapCount(worldIndex);
-            _mapSelectView.SetHeader(_model.GetWorldName(worldIndex), _model.GetClearedCount(worldIndex), mapCount);
-            _mapSelectView.BuildTiles(worldIndex, mapCount);
-            for (int i = 0; i < mapCount; i++)
-            {
-                _mapSelectView.SetTile(i, _model.IsMapCleared(worldIndex, i), _model.IsMapUnlocked(worldIndex, i));
-            }
-
+            RefreshMapSelect(worldIndex);
             _titleView.SetVisible(false);
             _worldSelectView.SetVisible(false);
             _mapSelectView.SetVisible(true);
         }
 
-        // 시작하기 버튼 처리
+        // 맵 선택 화면의 월드 카드와 타일을 해당 월드로 채운다
+        private void RefreshMapSelect(int worldIndex)
+        {
+            _model.SelectWorld(worldIndex);
+
+            int mapCount = _model.GetMapCount(worldIndex);
+            _mapSelectView.SetWorld(_model.GetWorldNumber(worldIndex));
+            _mapSelectView.BuildTiles(mapCount);
+            for (int i = 0; i < mapCount; i++)
+            {
+                _mapSelectView.SetTile(i, _model.IsMapCleared(worldIndex, i), _model.IsMapUnlocked(worldIndex, i));
+            }
+        }
+
+        // 시작하기 버튼 처리: 마지막으로 플레이한 월드를 보여 준다
         private void HandleStartClicked()
         {
-            ShowWorldSelect();
+            ShowWorldSelect(_model.GetInitialWorld());
         }
 
         // 설정 열기 처리: 현재 볼륨을 표시하고 창을 연다
@@ -160,10 +174,12 @@ namespace Pioneer.UI
             _gameManager.SetBgmVolume(volume);
         }
 
-        // 월드 카드 선택 처리 (잠긴 월드는 무시)
+        // 월드 카드 선택 처리 (잠긴 월드는 무시). 공이 나간 뒤 불리며, 맵 선택이 위에서 나타난 다음 월드 선택을 숨긴다 (명세 4.5)
         private void HandleWorldSelected(int worldIndex)
         {
-            if (_model.IsWorldUnlocked(worldIndex)) ShowMapSelect(worldIndex);
+            if (!_model.IsWorldUnlocked(worldIndex)) return;
+            RefreshMapSelect(worldIndex);
+            _mapSelectView.FadeIn(() => _worldSelectView.SetVisible(false));
         }
 
         // 타이틀로 돌아가기 처리
@@ -180,10 +196,14 @@ namespace Pioneer.UI
             if (_model.IsMapUnlocked(world, mapIndex)) _gameManager.StartMap(world, mapIndex);
         }
 
-        // 월드 선택으로 돌아가기 처리
+        // 월드 선택으로 돌아가기 처리: 들어갔던 월드를 아래에 깔고 맵 선택을 페이드로 걷어 낸다 (명세 4.6, 5.4)
         private void HandleBackToWorld()
         {
-            ShowWorldSelect();
+            int world = _model.SelectedWorld >= 0 ? _model.SelectedWorld : _model.GetInitialWorld();
+            RefreshWorldSelect(world);
+            _titleView.SetVisible(false);
+            _worldSelectView.SetVisible(true);
+            _mapSelectView.FadeOut();
         }
     }
 }
