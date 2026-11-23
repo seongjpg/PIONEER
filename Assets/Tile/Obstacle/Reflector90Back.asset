@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d60e98972819184795cab1d4edea264, type: 3}
   m_Name: Reflector90Back
   m_EditorClassIdentifier: 
-  _sprite: {fileID: 21300000, guid: ea6ab017d0d789b41806e69f34cb5a36, type: 3}
+  _sprite: {fileID: 21300000, guid: f3b440c554b2497a84f72777106e96cd, type: 3}
   _objectPrefab: {fileID: 2971835863702395779, guid: a8755e1088900734c80c50aed2020db5, type: 3}
-  _listIcon: {fileID: 21300000, guid: ea6ab017d0d789b41806e69f34cb5a36, type: 3}
+  _listIcon: {fileID: 21300000, guid: f3b440c554b2497a84f72777106e96cd, type: 3}

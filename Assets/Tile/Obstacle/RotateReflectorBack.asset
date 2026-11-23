@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d60e98972819184795cab1d4edea264, type: 3}
   m_Name: RotateReflectorBack
   m_EditorClassIdentifier: 
-  _sprite: {fileID: 21300000, guid: 0827007f873a0fc45bce7820fdaf3146, type: 3}
+  _sprite: {fileID: 21300000, guid: 47c1945669214497896c8824ad163703, type: 3}
   _objectPrefab: {fileID: 7597475717184125278, guid: 815af149d3096ec488c0279bce04ad0a, type: 3}
-  _listIcon: {fileID: 21300000, guid: 0827007f873a0fc45bce7820fdaf3146, type: 3}
+  _listIcon: {fileID: 21300000, guid: 47c1945669214497896c8824ad163703, type: 3}
