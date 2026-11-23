@@ -73,6 +73,12 @@ namespace Pioneer.UI
             return world;
         }
 
+        // 월드 좌표를 화면 좌표로 바꾼다 (맵 위에 띄우는 UI 위치용)
+        public Vector2 WorldToScreen(Vector3 worldPosition)
+        {
+            return _camera.WorldToScreenPoint(worldPosition);
+        }
+
         // 드래그 이동량만큼 카메라를 옮긴다 (손가락을 따라 맵이 움직이도록 반대로 이동)
         private void HandlePanned(Vector2 screenDelta)
         {

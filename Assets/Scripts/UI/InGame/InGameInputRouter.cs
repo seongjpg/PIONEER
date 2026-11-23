@@ -1,7 +1,9 @@
-// 역할: 터치를 탭·길게 누름·드래그·핀치 이벤트로 바꾸고, 시작 위치(리스트/맵)로 구분해 알린다.
+// 역할: 터치를 탭·드래그·핀치 이벤트로 바꾸고, 시작 위치(리스트/맵/선택된 오브젝트)로 구분해 알린다.
 // 의존: Input Manager(Input.touchCount·GetTouch·마우스), RectTransformUtility, EventSystem
 // 비고: 에디터에서는 마우스(왼쪽 버튼 = 한 손가락, 휠 = 핀치)로 같은 이벤트를 낸다. UI 위 입력은 맵 이벤트로 보내지 않는다.
 //       목록 드래그는 SetListHitTest로 받은 판정(InGameUIController가 ObjectListView 슬롯으로 정함)이 참인 곳에서만 시작한다.
+//       오브젝트 드래그는 SetObjectDragHitTest로 받은 판정(PlacementController가 선택된 칸으로 정함)이 참인 곳에서만 시작하고,
+//       그 밖의 맵 드래그는 카메라 이동(MapPanned)이다.
 //       서랍이 접히면 슬롯이 없으므로, 서랍 빈자리의 탭·드래그는 맵 입력이 된다.
 //       UI 위에서 놓거나 입력이 꺼지면 드래그 취소 이벤트를 낸다. TryGetPointer는 배치 미리보기가 매 프레임 읽는다.
 using System;
@@ -14,12 +16,11 @@ namespace Pioneer.UI
     public class InGameInputRouter : MonoBehaviour
     {
         // 한 번의 누름이 어떤 제스처로 판정되었는지 나타낸다
-        private enum Gesture { None, ListPending, ListDrag, MapPending, MapPan, MapLongPress, Ignored, Pinch }
+        private enum Gesture { None, ListPending, ListDrag, MapPending, MapPan, ObjectDrag, Ignored, Pinch }
 
         // 마우스 입력에 쓰는 가상 손가락 번호 (EventSystem 규약)
         private const int MousePointerId = -1;
 
-        [SerializeField] private float _longPressSeconds = 0.4f;
         [SerializeField] private float _dragThresholdPixels = 15f;
         [SerializeField] private float _wheelZoomStep = 0.1f;
 
@@ -27,22 +28,24 @@ namespace Pioneer.UI
         private Gesture _gesture;
         private Vector2 _startPosition;
         private Vector2 _lastPosition;
-        private float _startTime;
         private float _lastPinchDistance;
+        // 맵을 누른 위치가 선택된 오브젝트 위였는지 (움직이면 카메라 이동 대신 오브젝트 드래그)
+        private bool _pressedOnObject;
         private Func<Vector2, bool> _listHitTest;
+        private Func<Vector2, bool> _objectDragHitTest;
 
         public event Action<Vector2> MapTapped;
-        public event Action<Vector2> MapLongPressed;
-        public event Action<Vector2> MapLongPressDragMoved;
-        public event Action<Vector2> MapLongPressDragEnded;
         public event Action<Vector2> MapPanned;
         public event Action<float, Vector2> Pinched;
         public event Action<Vector2> ListDragStarted;
         public event Action<Vector2> ListDragMoved;
         public event Action<Vector2> ListDragEnded;
+        public event Action<Vector2> ObjectDragStarted;
+        public event Action<Vector2> ObjectDragMoved;
+        public event Action<Vector2> ObjectDragEnded;
         // UI 위에서 놓았거나 입력이 꺼져 드래그가 놓이지 않고 끝났을 때
         public event Action ListDragCanceled;
-        public event Action MapLongPressDragCanceled;
+        public event Action ObjectDragCanceled;
 
         // 터치가 마우스 입력으로도 들어와 두 번 처리되는 것을 막는다
         private void Awake()
@@ -96,7 +99,7 @@ namespace Pioneer.UI
                 case Gesture.ListDrag:
                 case Gesture.MapPending:
                 case Gesture.MapPan:
-                case Gesture.MapLongPress:
+                case Gesture.ObjectDrag:
                     return true;
                 case Gesture.None:
                     if (Input.touchCount > 0 || !Input.mousePresent || IsOverUI(MousePointerId)) return false;
@@ -111,7 +114,7 @@ namespace Pioneer.UI
         private void CancelDrag()
         {
             if (_gesture == Gesture.ListDrag) ListDragCanceled?.Invoke();
-            else if (_gesture == Gesture.MapLongPress) MapLongPressDragCanceled?.Invoke();
+            else if (_gesture == Gesture.ObjectDrag) ObjectDragCanceled?.Invoke();
         }
 
         // 터치가 버튼 등 UI 위에 있는지 반환한다
@@ -130,13 +133,25 @@ namespace Pioneer.UI
             _listHitTest = hitTest;
         }
 
+        // 오브젝트 드래그를 시작할 수 있는 위치인지 판정할 함수를 정한다 (null이면 맵 드래그는 모두 카메라 이동)
+        public void SetObjectDragHitTest(Func<Vector2, bool> hitTest)
+        {
+            _objectDragHitTest = hitTest;
+        }
+
         // 화면 좌표가 오브젝트 목록의 슬롯 위인지 반환한다
         private bool IsOverObjectList(Vector2 screenPosition)
         {
             return _listHitTest != null && _listHitTest(screenPosition);
         }
 
-        // 한 손가락 입력을 탭·길게 누름·드래그로 판정한다
+        // 화면 좌표가 끌어서 옮길 수 있는 오브젝트 위인지 반환한다
+        private bool IsOverDraggableObject(Vector2 screenPosition)
+        {
+            return _objectDragHitTest != null && _objectDragHitTest(screenPosition);
+        }
+
+        // 한 손가락 입력을 탭·드래그로 판정한다
         private void ProcessSingleTouch(Touch touch)
         {
             switch (touch.phase)
@@ -155,12 +170,13 @@ namespace Pioneer.UI
             }
         }
 
-        // 두 손가락 입력을 핀치로 판정한다
+        // 두 손가락 입력을 핀치로 판정한다 (오브젝트를 끌던 중이면 놓지 않고 취소한다)
         private void ProcessPinch(Touch first, Touch second)
         {
             float distance = Vector2.Distance(first.position, second.position);
             if (_gesture != Gesture.Pinch)
             {
+                CancelDrag();
                 _gesture = Gesture.Pinch;
                 _lastPinchDistance = distance;
                 return;
@@ -191,14 +207,18 @@ namespace Pioneer.UI
         {
             _startPosition = position;
             _lastPosition = position;
-            _startTime = Time.unscaledTime;
+            _pressedOnObject = false;
 
             if (IsOverObjectList(position)) _gesture = Gesture.ListPending;
             else if (IsOverUI(fingerId)) _gesture = Gesture.Ignored;
-            else _gesture = Gesture.MapPending;
+            else
+            {
+                _gesture = Gesture.MapPending;
+                _pressedOnObject = IsOverDraggableObject(position);
+            }
         }
 
-        // 누르고 있는 동안 드래그·길게 누름을 판정하고 이동을 알린다
+        // 누르고 있는 동안 드래그를 판정하고 이동을 알린다
         private void PointerHeld(Vector2 position)
         {
             Vector2 delta = position - _lastPosition;
@@ -218,22 +238,24 @@ namespace Pioneer.UI
                     if (delta != Vector2.zero) ListDragMoved?.Invoke(position);
                     break;
                 case Gesture.MapPending:
-                    if (movedEnough)
+                    if (!movedEnough) break;
+                    if (_pressedOnObject)
+                    {
+                        _gesture = Gesture.ObjectDrag;
+                        ObjectDragStarted?.Invoke(_startPosition);
+                        ObjectDragMoved?.Invoke(position);
+                    }
+                    else
                     {
                         _gesture = Gesture.MapPan;
                         MapPanned?.Invoke(delta);
-                    }
-                    else if (Time.unscaledTime - _startTime >= _longPressSeconds)
-                    {
-                        _gesture = Gesture.MapLongPress;
-                        MapLongPressed?.Invoke(position);
                     }
                     break;
                 case Gesture.MapPan:
                     if (delta != Vector2.zero) MapPanned?.Invoke(delta);
                     break;
-                case Gesture.MapLongPress:
-                    if (delta != Vector2.zero) MapLongPressDragMoved?.Invoke(position);
+                case Gesture.ObjectDrag:
+                    if (delta != Vector2.zero) ObjectDragMoved?.Invoke(position);
                     break;
             }
 
@@ -252,9 +274,9 @@ namespace Pioneer.UI
                     if (!IsOverUI(fingerId)) ListDragEnded?.Invoke(position);
                     else ListDragCanceled?.Invoke();
                     break;
-                case Gesture.MapLongPress:
-                    if (!IsOverUI(fingerId)) MapLongPressDragEnded?.Invoke(position);
-                    else MapLongPressDragCanceled?.Invoke();
+                case Gesture.ObjectDrag:
+                    if (!IsOverUI(fingerId)) ObjectDragEnded?.Invoke(position);
+                    else ObjectDragCanceled?.Invoke();
                     break;
             }
 
