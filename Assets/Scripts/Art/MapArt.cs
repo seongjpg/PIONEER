@@ -42,6 +42,7 @@ public sealed class MapArt : MonoBehaviour
         public Transform Model;
         public Transform OffPart;
         public Transform OnPart;
+        public Transform WallSparks;
         public Transform SpawnedModel;
         public SpriteRenderer SpriteRenderer;
         public Sprite OriginalSprite;
@@ -248,6 +249,8 @@ public sealed class MapArt : MonoBehaviour
             if (!string.IsNullOrEmpty(binding.ModelPart))
             {
                 change.OffPart = change.Model.Find(binding.ModelPart);
+                if (item is LaserObject)
+                    change.WallSparks = change.OffPart.Find("Wall Sparks");
                 if (!string.IsNullOrEmpty(binding.ModelOnPart))
                 {
                     change.OnPart = change.Model.Find(binding.ModelOnPart);
@@ -318,6 +321,19 @@ public sealed class MapArt : MonoBehaviour
                 change.OffPart.gameObject.SetActive(!isOn);
             if (change.OnPart.gameObject.activeSelf != isOn)
                 change.OnPart.gameObject.SetActive(isOn);
+        }
+
+        var sparks = change.WallSparks;
+        if (sparks && item is LaserObject laser)
+        {
+            var contact = laser.BeamContactPoint;
+            if (contact is Vector3 point)
+            {
+                point.z = sparks.position.z; // Keep the spark height above the board.
+                if (sparks.position != point) sparks.position = point;
+            }
+            if (sparks.gameObject.activeSelf != contact.HasValue)
+                sparks.gameObject.SetActive(contact.HasValue);
         }
 
         if (item is BreakableWallObject wall && change.Model.gameObject.activeSelf != wall.IsSolid)

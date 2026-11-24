@@ -19,6 +19,7 @@ namespace Pioneer.Objects
 
         public bool IsOn => isOn;
         public override bool IsSolid => true;
+        internal Vector3? BeamContactPoint { get; private set; }
 
         private ObjectSound _objectSound;
 
@@ -73,10 +74,11 @@ namespace Pioneer.Objects
             else if (direction == Vector2Int.down) angle = 270f;
             transform.eulerAngles = new Vector3(0f, 0f, angle);
             int freeCells = 0;
+            BeamContactPoint = null;
 
-            if (!isOn)
+            if (!isOn && Map && GetComponentInParent<Tilemap>() is Tilemap tilemap)
             {
-                BoundsInt bounds = GetComponentInParent<Tilemap>().cellBounds;
+                BoundsInt bounds = tilemap.cellBounds;
                 if (step.x > 0) freeCells = bounds.xMax - Cell.x - 1;
                 else if (step.x < 0) freeCells = Cell.x - bounds.xMin;
                 else if (step.y > 0) freeCells = bounds.yMax - Cell.y - 1;
@@ -91,14 +93,18 @@ namespace Pioneer.Objects
                     if (step.y != 0 && offset.x != 0) continue;
 
                     int distance = offset.x * step.x + offset.y * step.y;
-                    if (distance > 0) freeCells = Mathf.Min(freeCells, distance - 1);
+                    if (distance <= 0 || distance > freeCells) continue;
+                    freeCells = distance - 1;
+                    BeamContactPoint = transform.TransformPoint(Vector3.right * (freeCells + 0.5f));
                 }
             }
 
             while (_beams.Count < freeCells)
             {
-                GameObject beam = Instantiate(beamPrefab, transform);
-                beam.transform.localPosition = Vector3.right * (_beams.Count + 1);
+                // Floor Glow가 OnEnable에서 셀을 읽으므로 최종 위치에 생성한다.
+                Vector3 position = transform.TransformPoint(Vector3.right * (_beams.Count + 1));
+                Quaternion rotation = transform.rotation * beamPrefab.transform.localRotation;
+                GameObject beam = Instantiate(beamPrefab, position, rotation, transform);
                 _beams.Add(beam);
             }
 
