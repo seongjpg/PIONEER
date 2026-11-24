@@ -40,6 +40,7 @@ public sealed class MapArt : MonoBehaviour
     private sealed class VisualChange
     {
         public Transform Model;
+        public BreakableWallVisual Wall;
         public Transform OffPart;
         public Transform OnPart;
         public Transform WallSparks;
@@ -246,7 +247,9 @@ public sealed class MapArt : MonoBehaviour
             change.Model.localRotation = Quaternion.AngleAxis(angles.z, Vector3.forward) *
                 Quaternion.Euler(angles.x, angles.y, 0) * change.Model.localRotation;
             change.SpawnedModel = binding.SpawnedModel;
-            if (!string.IsNullOrEmpty(binding.ModelPart))
+            if (item is BreakableWallObject && binding.ModelPart == "Durability_3")
+                change.Wall = BreakableWallVisual.Bind(change.Model);
+            if (change.Wall == null && !string.IsNullOrEmpty(binding.ModelPart))
             {
                 change.OffPart = change.Model.Find(binding.ModelPart);
                 if (item is LaserObject)
@@ -336,8 +339,12 @@ public sealed class MapArt : MonoBehaviour
                 sparks.gameObject.SetActive(contact.HasValue);
         }
 
-        if (item is BreakableWallObject wall && change.Model.gameObject.activeSelf != wall.IsSolid)
-            change.Model.gameObject.SetActive(wall.IsSolid);
+        if (item is BreakableWallObject wall)
+        {
+            if (change.Wall != null) change.Wall.Show(wall.RemainingHits);
+            else if (change.Model.gameObject.activeSelf != wall.IsSolid)
+                change.Model.gameObject.SetActive(wall.IsSolid);
+        }
         if (!change.SpawnedModel) return;
 
         if (item is LaserObject)
