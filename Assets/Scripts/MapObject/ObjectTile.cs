@@ -43,6 +43,8 @@ namespace Pioneer.Objects
             }
 
             gridObject.Initialize(map, position, map.IsPlacedByPlayer(position));
+            // 옮겨서 다시 만들어진 오브젝트면 저장된 회전 상태를 되살린다
+            map.ApplyStoredRotation(gridObject);
             return true;
         }
     }

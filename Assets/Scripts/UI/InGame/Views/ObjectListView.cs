@@ -66,13 +66,15 @@ namespace Pioneer.UI
         private Coroutine _drawerRoutine;
 
         public event Action<PlaceableTile> ObjectSelected;
+        // 토글을 눌러 서랍을 펼치거나 접음 (true = 펼침)
+        public event Action<bool> ExpandedChanged;
 
         public bool IsExpanded => _isExpanded;
 
         // 토글 리스너 연결과 처음 모양(접힘) 적용
         private void Awake()
         {
-            if (_toggleButton != null) _toggleButton.onClick.AddListener(() => SetExpanded(!_isExpanded));
+            if (_toggleButton != null) _toggleButton.onClick.AddListener(HandleToggleClicked);
             ApplyRaycastBlocking();
             ApplyProgress(_progress);
         }
@@ -169,6 +171,13 @@ namespace Pioneer.UI
                 }
             }
             return false;
+        }
+
+        // 토글 버튼: 서랍을 반대 상태로 바꾸고 알린다
+        private void HandleToggleClicked()
+        {
+            SetExpanded(!_isExpanded);
+            ExpandedChanged?.Invoke(_isExpanded);
         }
 
         // 서랍을 펼치거나 접는다. 애니메이션 도중이면 현재 모양에서 반대 방향으로 돌아간다

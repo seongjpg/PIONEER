@@ -93,7 +93,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9010d0ff8f4667d4ab693a808bae94d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHits: 3
+  _maxHits: 1
   _visualRoot: {fileID: 0}
   _collider: {fileID: 600859140382754816}
 --- !u!82 &-6070001864456553492

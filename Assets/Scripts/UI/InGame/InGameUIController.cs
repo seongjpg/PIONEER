@@ -20,12 +20,16 @@ namespace Pioneer.UI
         [SerializeField] private PauseView _pauseView;
         [SerializeField] private ClearView _clearView;
         [SerializeField] private PlacementPreviewView _placementPreview;
+        [SerializeField] private SelectionActionView _selectionActionView;
 
         private PlacementInventory _inventory;
 
         // View·Manager·입력 이벤트 구독
         private void OnEnable()
         {
+            // 컨트롤러와 삭제 아이콘이 서로 다른 프리팹에 있으면 인스펙터로 이을 수 없으므로 씬에서 찾는다
+            if (_selectionActionView == null) _selectionActionView = FindObjectOfType<SelectionActionView>(true);
+
             _inGameManager.StateChanged += HandleStateChanged;
             _inGameManager.Cleared += HandleCleared;
             _mapLoader.MapLoaded += HandleMapLoaded;
@@ -35,9 +39,15 @@ namespace Pioneer.UI
 
             _hudView.PauseClicked += HandlePauseClicked;
             _objectListView.ObjectSelected += HandleObjectSelected;
+            _objectListView.ExpandedChanged += HandleListExpandedChanged;
             _runPanelView.RunClicked += HandleRunClicked;
             _runPanelView.StopClicked += HandleStopClicked;
             _runPanelView.ResetClicked += HandleResetClicked;
+            if (_selectionActionView != null)
+            {
+                _selectionActionView.DeleteClicked += HandleDeleteClicked;
+                _selectionActionView.RotateClicked += HandleRotateClicked;
+            }
 
             if (_pauseView != null)
             {
@@ -67,9 +77,15 @@ namespace Pioneer.UI
 
             _hudView.PauseClicked -= HandlePauseClicked;
             _objectListView.ObjectSelected -= HandleObjectSelected;
+            _objectListView.ExpandedChanged -= HandleListExpandedChanged;
             _runPanelView.RunClicked -= HandleRunClicked;
             _runPanelView.StopClicked -= HandleStopClicked;
             _runPanelView.ResetClicked -= HandleResetClicked;
+            if (_selectionActionView != null)
+            {
+                _selectionActionView.DeleteClicked -= HandleDeleteClicked;
+                _selectionActionView.RotateClicked -= HandleRotateClicked;
+            }
 
             if (_pauseView != null)
             {
@@ -118,12 +134,37 @@ namespace Pioneer.UI
             if (_placementPreview != null) _placementPreview.Build(map);
         }
 
-        // 배치 모드 표시 (명세 3.6): 배치 중에만 그리드, 손가락·커서 주변 원형 강조, 놓을 수 있는 칸에 미리보기
         // 카메라 이동이 끝난 뒤 그리도록 LateUpdate에서 한다
         private void LateUpdate()
         {
+            UpdateSelectionActions();
+            UpdatePlacementPreview();
+        }
+
+        // 맵에서 고른 오브젝트 옆에 삭제 아이콘을, 회전할 수 있으면 위에 회전 아이콘을 띄운다 (끌어서 옮기는 동안은 둘 다 숨긴다)
+        private void UpdateSelectionActions()
+        {
+            if (_selectionActionView == null) return;
+
+            if (!_placementController.IsMovingSelection
+                && _placementController.TryGetSelectionAnchor(out Vector2 leftScreen)
+                && _placementController.TryGetSelectionTopAnchor(out Vector2 topScreen))
+            {
+                _selectionActionView.Show(leftScreen, topScreen, _placementController.CanRotateSelected);
+            }
+            else
+            {
+                _selectionActionView.Hide();
+            }
+        }
+
+        // 배치 모드 표시 (명세 3.6): 배치 중에만 그리드, 손가락·커서 주변 원형 강조, 놓을 수 있는 칸에 미리보기
+        // 맵에서 고른 오브젝트의 칸에는 테두리를 그린다
+        private void UpdatePlacementPreview()
+        {
             if (_placementPreview == null) return;
 
+            _placementPreview.SetSelection(_placementController.SelectedCell);
             bool placing = _placementController.IsPlacing;
             _placementPreview.SetGridVisible(placing);
             if (!placing) return;
@@ -193,10 +234,28 @@ namespace Pioneer.UI
             _objectListView.SetSelected(tile);
         }
 
-        // 목록 슬롯 탭: 오브젝트 선택
+        // 목록 슬롯 탭: 오브젝트 선택 (맵 선택은 PlacementController가 푼다)
         private void HandleObjectSelected(PlaceableTile tile)
         {
             _placementController.Select(tile);
+        }
+
+        // 목록 토글을 누르면 다른 기능을 쓴 것이므로 맵 선택을 푼다
+        private void HandleListExpandedChanged(bool expanded)
+        {
+            _placementController.ClearPlacedSelection();
+        }
+
+        // 삭제 아이콘: 맵에서 고른 오브젝트를 걷는다
+        private void HandleDeleteClicked()
+        {
+            _placementController.DeleteSelected();
+        }
+
+        // 회전 아이콘: 맵에서 고른 오브젝트를 한 단계 회전한다
+        private void HandleRotateClicked()
+        {
+            _placementController.RotateSelected();
         }
 
         // 입력 라우터의 목록 판정: 펼친 서랍의 슬롯 위일 때만 목록 드래그로 본다 (접힌 서랍의 빈자리는 맵 입력)
@@ -232,6 +291,7 @@ namespace Pioneer.UI
         // 일시정지 버튼 처리: 공·입력을 멈추고, pauseview의 volume 창에 현재 volume을 반영한 뒤 창을 연다
         private void HandlePauseClicked()
         {
+            _placementController.ClearPlacedSelection();
             _inGameManager.SetPaused(true);
             _inputRouter.SetEnabled(false);
             if (_pauseView == null) return;
