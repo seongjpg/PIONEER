@@ -1,5 +1,5 @@
 // 역할: 배치 모드 표시(명세 3.6, 변경됨). 바닥 칸에만 그리드 선을 그리고, 손가락·커서 주변을 원형으로 강조하며,
-//       놓을 칸에 고른 오브젝트의 2D 이미지를 반투명하게 보여 준다.
+//       놓을 칸에 고른 오브젝트의 2D 이미지를 반투명하게 보여 주고, 맵에서 고른 배치 오브젝트의 칸에 테두리를 그린다.
 // 의존: MapRoot·MapGrid·ObjectTile·BorderObject(Objects), 셰이더 Pioneer/PlacementGrid
 // 비고: 표시만 한다. 언제 보일지, 어느 칸에 무엇을 놓을 수 있는지는 InGameUIController가 PlacementController에 물어 정한다.
 //       바닥 칸 = 칸 범위 안에서 테두리(BorderObject 프리팹을 만드는 ObjectTile, 즉 Border 타일)가 아닌 칸. MapFloorBaker와 같은 규칙이다.
@@ -41,6 +41,10 @@ namespace Pioneer.UI
         [Header("미리보기 (명세 3.6: 65%)")]
         [SerializeField, Range(0f, 1f)] private float _ghostAlpha = 0.65f;
 
+        [Header("맵에서 고른 오브젝트 테두리 (칸 단위 두께)")]
+        [SerializeField] private Color _selectionColor = new Color32(0xe8, 0x70, 0x40, 0xff);
+        [SerializeField] private float _selectionWidthRatio = 0.08f;
+
         [Header("그리기 순서")]
         [SerializeField] private float _surfaceOffset = 0.01f;
         [SerializeField] private int _sortingOrder = 2;
@@ -48,10 +52,14 @@ namespace Pioneer.UI
         private MeshRenderer _lineRenderer;
         private MeshRenderer _fillRenderer;
         private SpriteRenderer _ghost;
+        private MeshRenderer _selectionRenderer;
         private Material _lineMaterial;
         private Material _fillMaterial;
+        private Material _selectionMaterial;
         private Mesh _lineMesh;
         private Mesh _fillMesh;
+        private Mesh _selectionMesh;
+        private Vector3Int? _selectionCell;
 
         private MapGrid _mapGrid;
         private Vector3 _up = Vector3.back;
@@ -83,19 +91,30 @@ namespace Pioneer.UI
             _fillMaterial.SetFloat(StencilCompId, (float)CompareFunction.Always);
             _fillMaterial.SetFloat(StencilPassId, (float)StencilOp.Keep);
 
+            // 선택 테두리는 원형 강조와 상관없이 한 색이고 스텐실을 쓰지 않는다
+            _selectionMaterial = new Material(_gridShader) { name = "PlacementGrid Selection" };
+            _selectionMaterial.SetColor(BaseColorId, _selectionColor);
+            _selectionMaterial.SetColor(AccentColorId, _selectionColor);
+            _selectionMaterial.SetFloat(PointerOnId, 0f);
+            _selectionMaterial.SetFloat(StencilCompId, (float)CompareFunction.Always);
+            _selectionMaterial.SetFloat(StencilPassId, (float)StencilOp.Keep);
+
             _fillMesh = new Mesh { name = "Placement floor fill" };
             _lineMesh = new Mesh { name = "Placement grid lines" };
+            _selectionMesh = new Mesh { name = "Placement selection frame" };
             _fillRenderer = CreateMeshChild("Floor fill", _fillMesh, _fillMaterial, _sortingOrder);
             _lineRenderer = CreateMeshChild("Grid lines", _lineMesh, _lineMaterial, _sortingOrder + 1);
+            _selectionRenderer = CreateMeshChild("Selection frame", _selectionMesh, _selectionMaterial, _sortingOrder + 2);
 
             GameObject ghost = new GameObject("Ghost");
             ghost.transform.SetParent(transform, false);
             _ghost = ghost.AddComponent<SpriteRenderer>();
             _ghost.color = new Color(1f, 1f, 1f, _ghostAlpha);
-            _ghost.sortingOrder = _sortingOrder + 2;
+            _ghost.sortingOrder = _sortingOrder + 3;
 
             SetGridVisible(false);
             ClearPointer();
+            ClearSelection();
         }
 
         // 런타임에 만든 재질과 메시를 지운다
@@ -103,8 +122,10 @@ namespace Pioneer.UI
         {
             if (_lineMaterial != null) Destroy(_lineMaterial);
             if (_fillMaterial != null) Destroy(_fillMaterial);
+            if (_selectionMaterial != null) Destroy(_selectionMaterial);
             if (_lineMesh != null) Destroy(_lineMesh);
             if (_fillMesh != null) Destroy(_fillMesh);
+            if (_selectionMesh != null) Destroy(_selectionMesh);
         }
 
         // 맵의 바닥 칸으로 그리드 선과 채움 메시를 만든다
@@ -116,6 +137,7 @@ namespace Pioneer.UI
             _lineMesh.Clear();
             _fillMesh.Clear();
             ClearPointer();
+            ClearSelection();
             if (_mapGrid == null) return;
 
             // 그리드 축과 바닥 위쪽(카메라 쪽) 방향 (MapFloorBaker.TryReadShape와 같은 계산)
@@ -201,6 +223,42 @@ namespace Pioneer.UI
         private void HideGhost()
         {
             if (_ghost != null) _ghost.enabled = false;
+        }
+
+        // 맵에서 고른 오브젝트의 칸 안쪽에 테두리를 그린다. null이면 숨긴다 (칸이 바뀔 때만 메시를 다시 만든다)
+        public void SetSelection(Vector3Int? cell)
+        {
+            if (!enabled || _selectionCell == cell) return;
+            if (!cell.HasValue || _mapGrid == null)
+            {
+                ClearSelection();
+                return;
+            }
+
+            _selectionCell = cell;
+            float width = _selectionWidthRatio * _cellSize;
+            Vector3 dx = _xAxis.normalized * width;
+            Vector3 dy = _yAxis.normalized * width;
+            Vector3 sw = ToSurface(_mapGrid.CellToWorld(cell.Value), 1.5f);
+            Vector3 se = sw + _xAxis;
+            Vector3 nw = sw + _yAxis;
+            Vector3 ne = se + _yAxis;
+
+            List<Vector3> vertices = new List<Vector3>(16);
+            List<int> triangles = new List<int>(24);
+            AddQuad(vertices, triangles, sw, se, se + dy, sw + dy);                // 아래
+            AddQuad(vertices, triangles, nw - dy, ne - dy, ne, nw);                // 위
+            AddQuad(vertices, triangles, sw + dy, sw + dy + dx, nw - dy + dx, nw - dy); // 왼쪽
+            AddQuad(vertices, triangles, se + dy - dx, se + dy, ne - dy, ne - dy - dx); // 오른쪽
+            ApplyMesh(_selectionMesh, vertices, triangles);
+            _selectionRenderer.enabled = true;
+        }
+
+        private void ClearSelection()
+        {
+            _selectionCell = null;
+            if (_selectionMesh != null) _selectionMesh.Clear();
+            if (_selectionRenderer != null) _selectionRenderer.enabled = false;
         }
 
         // 바닥 칸마다 사각형 하나 (원형 강조의 채움)
