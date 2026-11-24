@@ -792,7 +792,41 @@ MonoBehaviour:
     SpriteRendererPath: 
     SpriteZ: 0
     SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: a429f0967fcf48c6a2ca429462661eab, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 9136b86994925194a2538a0319724180, type: 3}
+    ModelPart: Durability_3
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
   - Tile: {fileID: 11400000, guid: 8875bc9b2ca11f04aab3448151dd4313, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 9136b86994925194a2538a0319724180, type: 3}
+    ModelPart: Durability_3
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: fdfba4a4bf17482db510a55c157097bd, type: 2}
     Model: {fileID: -8679921383154817045, guid: 9136b86994925194a2538a0319724180, type: 3}
     ModelPart: Durability_3
     ModelOnPart: 

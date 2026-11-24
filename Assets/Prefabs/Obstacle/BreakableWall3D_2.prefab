@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6848774984777045529}
   - component: {fileID: -1005121572770974874}
   m_Layer: 0
-  m_Name: BreakableWall3D
+  m_Name: BreakableWall3D_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
