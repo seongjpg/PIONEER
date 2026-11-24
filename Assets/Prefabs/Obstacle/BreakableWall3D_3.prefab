@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6848774984777045529}
   - component: {fileID: -1005121572770974874}
   m_Layer: 0
-  m_Name: BreakableWall3D
+  m_Name: BreakableWall3D_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -93,7 +93,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9010d0ff8f4667d4ab693a808bae94d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHits: 1
+  _maxHits: 3
   _visualRoot: {fileID: 8152847744861085668}
   _collider: {fileID: 7348048470052953833}
 --- !u!82 &6848774984777045529
