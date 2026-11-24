@@ -64,3 +64,28 @@ MonoBehaviour:
     _mapSceneName: 00410
     _spawnCell: {x: -5, y: 0, z: 0}
     _bgmClip: {fileID: 0}
+  - _mapId: 00411
+    _mapScene: {fileID: 102900000, guid: 05a2c4f81e8bfa744b6467f9fba7648a, type: 3}
+    _mapSceneName: 00411
+    _spawnCell: {x: -5, y: -4, z: 0}
+    _bgmClip: {fileID: 0}
+  - _mapId: 00412
+    _mapScene: {fileID: 102900000, guid: a465c53ffab3ca94d8fedbb0d625c202, type: 3}
+    _mapSceneName: 00412
+    _spawnCell: {x: -10, y: 0, z: 0}
+    _bgmClip: {fileID: 0}
+  - _mapId: 00413
+    _mapScene: {fileID: 102900000, guid: 007aef2638764d14a99f667fc6f7fe64, type: 3}
+    _mapSceneName: 00413
+    _spawnCell: {x: -7, y: -3, z: 0}
+    _bgmClip: {fileID: 0}
+  - _mapId: 00414
+    _mapScene: {fileID: 102900000, guid: 80a7c61d57538584cabfb2b7a1136455, type: 3}
+    _mapSceneName: 00414
+    _spawnCell: {x: -6, y: 0, z: 0}
+    _bgmClip: {fileID: 0}
+  - _mapId: 00415
+    _mapScene: {fileID: 102900000, guid: f632a8ffb83f5e54c969099cd87c8677, type: 3}
+    _mapSceneName: 00415
+    _spawnCell: {x: -6, y: 1, z: 0}
+    _bgmClip: {fileID: 0}
