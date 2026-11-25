@@ -255,6 +255,7 @@ namespace Pioneer.Validation.Sim
             private readonly int _direction;
             private readonly SimEngine _engine;
             private readonly List<SimPlacementInput> _placements = new List<SimPlacementInput>();
+            private readonly List<SimPlacementInput> _runOrder = new List<SimPlacementInput>(); // 실제로 놓는 순서 (칸 순서)
             private readonly int[] _remaining;
             private readonly List<int[]> _snapshots = new List<int[]>();
             private readonly List<(int F, int Kind, int Cell)> _chosen = new List<(int, int, int)>();
@@ -322,7 +323,12 @@ namespace Pioneer.Validation.Sim
             {
                 if (_owner.ShouldStop() || !_owner.TakeRun()) return;
 
-                SimRunResult run = _engine.Run(_direction, _placements, _request.MaxCells);
+                // 놓는 순서(= MapRoot 등록 순서)는 동시 진입·신호 순서에 영향을 준다. 탐색 순서와 상관없이 같은 배치는
+                // 같은 런이 되도록 항상 칸 순서(y, x)로 놓고, 그 순서대로 기록한다 (물리 재검증도 기록 순서대로 놓는다).
+                _runOrder.Clear();
+                _runOrder.AddRange(_placements);
+                _runOrder.Sort((a, b) => a.Y != b.Y ? a.Y.CompareTo(b.Y) : a.X.CompareTo(b.X));
+                SimRunResult run = _engine.Run(_direction, _runOrder, _request.MaxCells);
                 Record(run);
                 if (_owner.ShouldStop()) return;
                 if (_placements.Count >= _owner._total) return;
@@ -455,13 +461,13 @@ namespace Pioneer.Validation.Sim
                     EndedByLoop = run.EndedByLoop,
                     SimultaneousEnters = run.SimultaneousEnters,
                 };
-                for (int i = 0; i < _placements.Count; i++)
+                for (int i = 0; i < _runOrder.Count; i++)
                 {
                     record.Placements.Add(new SimPlacement
                     {
-                        X = _placements[i].X,
-                        Y = _placements[i].Y,
-                        TileName = _map.Placeables[_placements[i].PlaceableIndex].TileName,
+                        X = _runOrder[i].X,
+                        Y = _runOrder[i].Y,
+                        TileName = _map.Placeables[_runOrder[i].PlaceableIndex].TileName,
                         Interacted = i < run.Interacted.Length && run.Interacted[i],
                     });
                 }

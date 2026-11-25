@@ -662,17 +662,26 @@ namespace Pioneer.Validation.Sim
         }
 
         // 월드 사각형 안에 배치 오브젝트 콜라이더가 닿을 수 있는 칸을 모두 읽은 것으로 기록한다
+        // 칸 중앙 ± (배치 원형 콜라이더 최대 범위)가 사각형과 접촉 여유 거리 안으로 겹치는 칸만 기록한다.
+        // (칸 경계로 내림해 범위를 잡으면 공이 절대 닿을 수 없는 옆줄·대각선 칸까지 기록돼 후보가 크게 늘어난다)
         private void MarkRegion(float minX, float minY, float maxX, float maxY)
         {
-            float padX = _placeReachX + _skin + 0.001f;
-            float padY = _placeReachY + _skin + 0.001f;
-            int x0 = WorldToCellX(minX - padX);
-            int x1 = WorldToCellX(maxX + padX);
-            int y0 = WorldToCellY(minY - padY);
-            int y1 = WorldToCellY(maxY + padY);
+            float padX = _placeReachX + _skin + 0.0005f;
+            float padY = _placeReachY + _skin + 0.0005f;
+            int x0 = WorldToCellX(minX - padX) - 1;
+            int x1 = WorldToCellX(maxX + padX) + 1;
+            int y0 = WorldToCellY(minY - padY) - 1;
+            int y1 = WorldToCellY(maxY + padY) + 1;
             for (int y = y0; y <= y1; y++)
             {
-                for (int x = x0; x <= x1; x++) MarkCell(x, y);
+                float cy = CenterY(y);
+                if (cy - padY >= maxY || cy + padY <= minY) continue;
+                for (int x = x0; x <= x1; x++)
+                {
+                    float cx = CenterX(x);
+                    if (cx - padX >= maxX || cx + padX <= minX) continue;
+                    MarkCell(x, y);
+                }
             }
         }
 

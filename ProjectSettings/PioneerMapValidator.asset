@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _targetSceneGuids:
-  - bd8b78dc8f349134882b9a3dc1fcb02a
+  - f400d7eb80625164bab6934803ee0c13
   _titleSceneGuid: 55ee8ab70fdc1554da842798edd81b53
   _runInGameUseCases: 0
   _runTitleUseCases: 0
@@ -21,7 +21,7 @@ MonoBehaviour:
   _maxCells: 2000
   _timeScale: 100
   _determinismRepeats: 10
-  _stopAtSecondSolution: 1
+  _stopAtSecondSolution: 0
   _logPath: testLog.txt
   _useSimulator: 1
   _simMaxRuns: 2000000
