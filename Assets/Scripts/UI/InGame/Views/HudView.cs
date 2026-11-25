@@ -25,7 +25,7 @@ namespace Pioneer.UI
         // 현재 맵 번호를 "월드-맵" 형식으로 표시한다 (내부 번호는 0부터, 표시는 1부터)
         public void SetMapLabel(int worldIndex, int mapIndex)
         {
-            _mapLabel.text = $"{worldIndex + 1}-{mapIndex + 1}";
+            _mapLabel.text = $"Stage{worldIndex + 1}-{mapIndex + 1}";
         }
     }
 }

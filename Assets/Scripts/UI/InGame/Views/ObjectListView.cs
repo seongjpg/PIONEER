@@ -60,19 +60,27 @@ namespace Pioneer.UI
         private readonly List<ObjectSlotView> _slotViews = new List<ObjectSlotView>();
         private readonly List<PlaceableTile> _tiles = new List<PlaceableTile>();
 
+        [Header("처음 상태")]
+        [SerializeField, Tooltip("체크하면 맵이 시작될 때 서랍이 펼쳐져 있습니다.")] private bool _startExpanded = true;
+
         private bool _isExpanded;
         // 0 = 접힘, 1 = 펼침. 곡선을 적용한 현재 모양 값이며, 애니메이션 도중 반대로 누르면 이 값에서 돌아간다
         private float _progress;
         private Coroutine _drawerRoutine;
 
         public event Action<PlaceableTile> ObjectSelected;
+        // 토글을 눌러 서랍을 펼치거나 접음 (true = 펼침)
+        public event Action<bool> ExpandedChanged;
 
         public bool IsExpanded => _isExpanded;
 
         // 토글 리스너 연결과 처음 모양(접힘) 적용
         private void Awake()
         {
-            if (_toggleButton != null) _toggleButton.onClick.AddListener(() => SetExpanded(!_isExpanded));
+            if (_toggleButton != null) _toggleButton.onClick.AddListener(HandleToggleClicked);
+            // 처음 상태를 애니메이션 없이 바로 적용한다 (기본: 펼침)
+            _isExpanded = _startExpanded;
+            _progress = _startExpanded ? 1f : 0f;
             ApplyRaycastBlocking();
             ApplyProgress(_progress);
         }
@@ -134,7 +142,7 @@ namespace Pioneer.UI
             if (index >= 0) _slotViews[index].SetCount(remaining);
         }
 
-        // 토글 배지에 모든 슬롯의 남은 개수 합을 표시한다 (0이면 muted 색)
+        // 토글 배지에 모든 슬롯의 남은 개수 합을 표시한다 (0이면 muted 색). 배지 오브젝트를 지우면 아무 일도 하지 않는다
         public void SetTotal(int total)
         {
             if (_totalLabel != null) _totalLabel.text = total.ToString();
@@ -169,6 +177,13 @@ namespace Pioneer.UI
                 }
             }
             return false;
+        }
+
+        // 토글 버튼: 서랍을 반대 상태로 바꾸고 알린다
+        private void HandleToggleClicked()
+        {
+            SetExpanded(!_isExpanded);
+            ExpandedChanged?.Invoke(_isExpanded);
         }
 
         // 서랍을 펼치거나 접는다. 애니메이션 도중이면 현재 모양에서 반대 방향으로 돌아간다
