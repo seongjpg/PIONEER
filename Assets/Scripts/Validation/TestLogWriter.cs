@@ -60,7 +60,17 @@ namespace Pioneer.Validation.EditorTools
             log.AppendLine($"==== 맵: {result.SceneName} ({result.ScenePath}) ====");
             log.AppendLine($"판정: {result.Verdict}{(string.IsNullOrEmpty(result.VerdictReason) ? string.Empty : " — " + result.VerdictReason)}");
             if (!string.IsNullOrEmpty(result.Error)) log.AppendLine($"오류: {result.Error}");
-            log.AppendLine($"탐색: {(result.SearchCompleted ? "모든 경우 완료" : "끝까지 하지 못함")}, 실행한 배치 경우 {result.AllCases.Count}개");
+            if (!string.IsNullOrEmpty(result.SearchEngine))
+            {
+                log.AppendLine($"탐색: {result.SearchEngine}, {(result.SearchCompleted ? "모든 경우 완료" : "끝까지 하지 못함")}, 실행한 배치 경우 {result.SimRunCount}개, {result.SimSeconds:0.0}초");
+                log.AppendLine($"물리 재검증: {result.CheckedCases.Count}개 (정답 {result.Solutions.Count}개 + 무작위 {result.RandomRequested}개 요청, 시드 {result.RandomSeed}), 불일치 {result.Mismatches.Count}개");
+                log.AppendLine($"시뮬레이터가 실행한 모든 경우: {result.SimCasesPath}");
+            }
+            else
+            {
+                log.AppendLine($"탐색: Unity 물리, {(result.SearchCompleted ? "모든 경우 완료" : "끝까지 하지 못함")}, 실행한 배치 경우 {result.AllCases.Count}개");
+                if (!string.IsNullOrEmpty(result.SimFallbackReason)) log.AppendLine($"시뮬레이터를 쓰지 않은 이유: {result.SimFallbackReason}");
+            }
             log.AppendLine($"스폰 칸: {result.SpawnCell}");
             var inventory = new List<string>();
             foreach (InventoryRecord item in result.Inventory) inventory.Add($"{item.TileName} ×{item.Count}");
@@ -72,6 +82,20 @@ namespace Pioneer.Validation.EditorTools
             foreach (CaseRecord record in result.Solutions) log.AppendLine("  " + CaseLine(record, false));
             log.AppendLine();
 
+            if (result.Mismatches.Count > 0)
+            {
+                log.AppendLine($"시뮬레이터 불일치 ({result.Mismatches.Count}개):");
+                foreach (CaseRecord record in result.Mismatches) log.AppendLine("  " + CaseLine(record, true) + " | " + record.MismatchReason);
+                log.AppendLine();
+            }
+
+            if (result.SimNotes.Count > 0)
+            {
+                log.AppendLine("시뮬레이터 참고:");
+                foreach (string note in result.SimNotes) log.AppendLine("  " + note);
+                log.AppendLine();
+            }
+
             if (result.NearMisses.Count > 0)
             {
                 log.AppendLine($"근접 실패 (별을 많이 모은 순, {result.NearMisses.Count}개):");
@@ -81,8 +105,17 @@ namespace Pioneer.Validation.EditorTools
 
             WriteUseCases(log, result.UseCases);
 
-            log.AppendLine($"실행한 모든 배치 경우 ({result.AllCases.Count}개)  * 표시는 쓰이지 않은(상호작용 없는) 배치 오브젝트");
-            foreach (CaseRecord record in result.AllCases) log.AppendLine("  " + CaseLine(record, true));
+            if (!string.IsNullOrEmpty(result.SearchEngine))
+            {
+                log.AppendLine($"물리 재검증한 경우 ({result.CheckedCases.Count}개)  * 표시는 쓰이지 않은(상호작용 없는) 배치 오브젝트");
+                foreach (CaseRecord record in result.CheckedCases) log.AppendLine("  " + CaseLine(record, true));
+                log.AppendLine($"시뮬레이터가 실행한 모든 경우 {result.SimRunCount}개는 {result.SimCasesPath} 에 있습니다.");
+            }
+            else
+            {
+                log.AppendLine($"실행한 모든 배치 경우 ({result.AllCases.Count}개)  * 표시는 쓰이지 않은(상호작용 없는) 배치 오브젝트");
+                foreach (CaseRecord record in result.AllCases) log.AppendLine("  " + CaseLine(record, true));
+            }
             log.AppendLine();
         }
 
@@ -112,10 +145,14 @@ namespace Pioneer.Validation.EditorTools
             foreach (PlacementRecord placement in record.Placements)
                 placements.Add(placement + (withResult && !placement.Interacted ? "*" : string.Empty));
             string placementText = placements.Count > 0 ? string.Join(", ", placements) : "(배치 없음)";
-            string line = $"#{record.Index} 출발 {record.Direction} | {placementText}";
+            string kind = string.IsNullOrEmpty(record.CheckKind) ? string.Empty : $"[{record.CheckKind}] ";
+            string line = $"{kind}#{record.Index} 출발 {record.Direction} | {placementText}";
+            if (record.PhysicsChecked && !withResult) line += record.Mismatch ? " | 물리 불일치" : " | 물리 확인";
             if (!withResult) return line;
             line += $" | {record.Outcome} | 별 {record.Stars} | 이동 {record.CellsTravelled:0.0}칸";
             if (record.IsSolution) line += " | 정답";
+            if (record.PhysicsChecked)
+                line += $" | 물리: {record.PhysicsOutcome}, 별 {record.PhysicsStars}{(record.PhysicsIsSolution ? ", 정답" : string.Empty)} → {(record.Mismatch ? "불일치" : "일치")}";
             if (!string.IsNullOrEmpty(record.Note)) line += $" | {record.Note}";
             return line;
         }

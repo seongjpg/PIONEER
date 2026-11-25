@@ -122,7 +122,10 @@ namespace Pioneer.Validation.EditorTools
             {
                 Active = true,
                 StartedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
-                SettingsSummary = $"런 한도 {settings.MaxRuns}회, 이동 상한 {settings.MaxCells}칸, 가속 ×{settings.TimeScale:0}, " +
+                SettingsSummary = (settings.UseSimulator
+                                      ? $"시뮬레이터 (런 한도 {settings.SimMaxRuns}회, 물리 재검증 무작위 {settings.RandomCheckCount}개, 시드 {settings.RandomSeed}), "
+                                      : "시뮬레이터 끔, ") +
+                                  $"물리 탐색 런 한도 {settings.MaxRuns}회, 이동 상한 {settings.MaxCells}칸, 가속 ×{settings.TimeScale:0}, " +
                                   $"결정성 {settings.DeterminismRepeats}회, 두 번째 정답에서 멈춤 {(settings.StopAtSecondSolution ? "예" : "아니오")}, " +
                                   $"인게임 use case {(settings.RunInGameUseCases ? "예" : "아니오")}, UI use case {(string.IsNullOrEmpty(titleScene) ? "아니오" : "예")}",
             };
@@ -147,6 +150,10 @@ namespace Pioneer.Validation.EditorTools
                     DeterminismRepeats = settings.DeterminismRepeats,
                     StopAtSecondSolution = settings.StopAtSecondSolution,
                     RunInGameUseCases = settings.RunInGameUseCases,
+                    UseSimulator = settings.UseSimulator,
+                    SimMaxRuns = settings.SimMaxRuns,
+                    RandomCheckCount = settings.RandomCheckCount,
+                    RandomSeed = settings.RandomSeed,
                 });
             }
             if (!string.IsNullOrEmpty(titleScene))

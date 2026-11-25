@@ -22,6 +22,10 @@ namespace Pioneer.Validation.EditorTools
         [SerializeField] private int _determinismRepeats = 10;
         [SerializeField] private bool _stopAtSecondSolution;
         [SerializeField] private string _logPath = "testLog.txt";
+        [SerializeField] private bool _useSimulator = true;
+        [SerializeField] private int _simMaxRuns = 2000000;
+        [SerializeField] private int _randomCheckCount = 100;
+        [SerializeField] private int _randomSeed = 12345;
 
         public List<string> TargetSceneGuids => _targetSceneGuids;
         public string TitleSceneGuid { get => _titleSceneGuid; set => _titleSceneGuid = value ?? string.Empty; }
@@ -33,6 +37,10 @@ namespace Pioneer.Validation.EditorTools
         public int DeterminismRepeats { get => _determinismRepeats; set => _determinismRepeats = Mathf.Max(2, value); }
         public bool StopAtSecondSolution { get => _stopAtSecondSolution; set => _stopAtSecondSolution = value; }
         public string LogPath { get => _logPath; set => _logPath = string.IsNullOrWhiteSpace(value) ? "testLog.txt" : value; }
+        public bool UseSimulator { get => _useSimulator; set => _useSimulator = value; }
+        public int SimMaxRuns { get => _simMaxRuns; set => _simMaxRuns = Mathf.Max(1, value); }
+        public int RandomCheckCount { get => _randomCheckCount; set => _randomCheckCount = Mathf.Max(0, value); }
+        public int RandomSeed { get => _randomSeed; set => _randomSeed = value; }
 
         // 지정한 씬의 경로 목록 (지워진 씬은 빠진다)
         public List<string> GetTargetScenePaths()

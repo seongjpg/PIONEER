@@ -1,7 +1,10 @@
-﻿// 역할: 지정된 맵 씬 하나를 검증한다. 인게임 use case 검사(탐색 전) → 정답 탐색(가속) → 결정성 검사 → use case 검사(탐색 후) 순으로
+﻿// 역할: 지정된 맵 씬 하나를 검증한다. 인게임 use case 검사(탐색 전) → 정답 탐색 → 결정성 검사 → use case 검사(탐색 후) 순으로
 //       진행하고, 정답이 정확히 하나면 통과, 없거나 2개 이상이면 불통과로 판정한다.
+//       정답 탐색: 시뮬레이터로 모든 경우를 탐색한 뒤, 시뮬레이터 정답 전부와 무작위로 고른 경우를 Unity 물리로 다시 실행해 결과를 대조한다.
+//       하나라도 다르면 '판정 불가 (시뮬레이터 불일치)'다. 시뮬레이터를 쓸 수 없는 맵은 예전처럼 Unity 물리로 탐색한다.
 // 의존: InGameManager·EditState(UI), MapRoot·PlacementInventory·PlaceableTile(Objects), BallController(Ball), ReverseBallController,
-//       RunTraceRecorder·ContactProbe·MapRunExecutor·SolutionSearch·InGameUseCaseChecks, ValidationSessionBase
+//       RunTraceRecorder·ContactProbe·MapRunExecutor·SolutionSearch·InGameUseCaseChecks, ValidationSessionBase,
+//       SimModelBuilder·SimSearchHost·Pioneer.Validation.Sim(SimSearchResult·SimCase)
 // 비고: 에디터 전용. 맵 씬을 단독으로 Play하면 MapSceneBootstrap이 InGame 씬을 붙이고, MapLoader가 열린 맵 씬을 찾아
 //       스폰 칸을 정한다. 이 경로가 실패하면(Build Settings 누락, MapContainer 미등록) 오류로 끝낸다.
 #if UNITY_EDITOR
@@ -11,6 +14,7 @@ using Pioneer.Ball;
 using Pioneer.Objects;
 using Pioneer.ReverseBall;
 using Pioneer.UI;
+using Pioneer.Validation.Sim;
 using UnityEngine;
 
 namespace Pioneer.Validation
@@ -26,6 +30,13 @@ namespace Pioneer.Validation
         private MapRoot _map;
         private RunTraceRecorder _recorder;
         private MapRunExecutor _executor;
+        private SimSearchHost _simHost;
+
+        // 플레이 모드가 끝나면 진행 중인 시뮬레이터를 멈춘다
+        private void OnDestroy()
+        {
+            _simHost?.Cancel();
+        }
 
         protected override IEnumerator Body()
         {
@@ -69,15 +80,22 @@ namespace Pioneer.Validation
             }
 
             ReportProgress($"{Job.SceneName}: 정답 탐색 시작");
+            bool simulated = false;
+            if (Job.UseSimulator) yield return SearchWithSimulator(done => simulated = done);
+            else Result.SimFallbackReason = "설정에서 시뮬레이터를 껐습니다.";
+
             TimeAcceleration.Begin(Job.TimeScale);
-            var search = new SolutionSearch(_executor, _map, Job, Result, ReportProgress);
-            yield return search.Execute();
+            if (!simulated)
+            {
+                var search = new SolutionSearch(_executor, _map, Job, Result, ReportProgress);
+                yield return search.Execute();
+                CollectNearMisses();
+            }
 
             ReportProgress($"{Job.SceneName}: 결정성 검사");
             yield return CheckDeterminism();
             TimeAcceleration.End();
 
-            CollectNearMisses();
             DecideVerdict();
 
             if (Job.RunInGameUseCases)
@@ -88,6 +106,153 @@ namespace Pioneer.Validation
 
             yield return _executor.EnsureEditState();
             _map.RemoveAllPlaced();
+        }
+
+        // ── 시뮬레이터 탐색 + 물리 재검증 ─────────────────────────────────
+
+        // 시뮬레이터로 탐색하고 정답·무작위 경우를 물리로 다시 확인한다. 시뮬레이터를 쓰지 못했으면 done(false)
+        private IEnumerator SearchWithSimulator(System.Action<bool> done)
+        {
+            ReportProgress($"{Job.SceneName}: 시뮬레이터 모델 만들기");
+            var builder = new SimModelBuilder();
+            yield return builder.Build(_map, _manager.Ball, ReportProgress);
+            Result.SimNotes.AddRange(builder.Notes);
+            if (builder.Map == null)
+            {
+                Result.SimFallbackReason = builder.Unsupported;
+                done(false);
+                yield break;
+            }
+
+            _simHost = new SimSearchHost();
+            yield return _simHost.Run(builder.Map, Job, ReportProgress);
+            SimSearchResult sim = _simHost.Result;
+            Result.SimNotes.AddRange(_simHost.Notes);
+            if (sim == null || !string.IsNullOrEmpty(sim.Error))
+            {
+                Result.SimFallbackReason = "시뮬레이터 오류: " + (sim == null ? "결과 없음" : sim.Error);
+                done(false);
+                yield break;
+            }
+
+            Result.SearchEngine = _simHost.EngineLabel;
+            Result.SimRunCount = sim.RunCount;
+            Result.SimSeconds = sim.ElapsedSeconds;
+            Result.SimCasesPath = _simHost.CasesPath;
+            Result.RandomSeed = Job.RandomSeed;
+            Result.RandomRequested = Job.RandomCheckCount;
+            Result.RunCount = sim.RunCount;
+            Result.SearchCompleted = sim.Completed;
+            Result.SimNotes.AddRange(sim.Notes);
+            if (sim.Cancelled) Result.SimNotes.Add("시뮬레이터 탐색이 중지됐습니다.");
+
+            foreach (SimCase item in sim.Solutions) Result.Solutions.Add(ToRecord(item, "정답"));
+            Result.SolutionCount = Result.Solutions.Count;
+            foreach (SimCase item in sim.NearMisses) Result.NearMisses.Add(ToRecord(item, "근접 실패"));
+
+            // 물리로 다시 확인할 경우: 정답 전부 + 무작위 + 이동이 가장 짧은 사망(실패 판정 use case용)
+            var checks = new List<(CaseRecord Record, SimCase Sim)>();
+            var keys = new HashSet<string>();
+            for (int i = 0; i < sim.Solutions.Count; i++) AddCheck(checks, keys, Result.Solutions[i], sim.Solutions[i]);
+            foreach (SimCase item in sim.RandomCases) AddCheck(checks, keys, ToRecord(item, "무작위"), item);
+            foreach (SimCase item in sim.DeathCases) AddCheck(checks, keys, ToRecord(item, "사망 최단"), item);
+
+            TimeAcceleration.Begin(Job.TimeScale);
+            yield return VerifyWithPhysics(checks);
+            TimeAcceleration.End();
+
+            Result.CheckedCases.Clear();
+            foreach (var check in checks) Result.CheckedCases.Add(check.Record);
+            Result.AllCases = new List<CaseRecord>(Result.CheckedCases);
+            done(true);
+        }
+
+        private static void AddCheck(List<(CaseRecord, SimCase)> checks, HashSet<string> keys, CaseRecord record, SimCase sim)
+        {
+            if (keys.Add(record.Direction + "|" + record.PlacementText())) checks.Add((record, sim));
+        }
+
+        private CaseRecord ToRecord(SimCase item, string kind)
+        {
+            var record = new CaseRecord
+            {
+                Index = item.Index,
+                SceneName = Result.SceneName,
+                Direction = SimDirections.Names[item.Direction & 3],
+                Outcome = item.Outcome,
+                Stars = item.Stars,
+                CellsTravelled = item.CellsTravelled,
+                AllInteracted = item.AllInteracted,
+                IsSolution = item.IsSolution,
+                Note = item.Note,
+                CheckKind = kind,
+            };
+            foreach (SimPlacement placement in item.Placements)
+                record.Placements.Add(PlacementRecord.Create(new Vector3Int(placement.X, placement.Y, 0), placement.TileName, placement.Interacted));
+            return record;
+        }
+
+        // 고른 경우를 Unity 물리로 실행해 시뮬레이터 결과와 대조한다
+        private IEnumerator VerifyWithPhysics(List<(CaseRecord Record, SimCase Sim)> checks)
+        {
+            for (int i = 0; i < checks.Count; i++)
+            {
+                CaseRecord record = checks[i].Record;
+                SimCase sim = checks[i].Sim;
+                ReportProgress($"{Job.SceneName}: 물리 재검증 {i + 1}/{checks.Count} ({record.CheckKind} #{record.Index}), 불일치 {Result.Mismatches.Count}개");
+
+                yield return ApplyCase(record);
+                var cells = new List<Vector3Int>();
+                foreach (PlacementRecord placement in record.Placements) cells.Add(placement.Cell);
+
+                // 시뮬레이터가 반복·맵 밖 이탈로 미종료를 일찍 판단했으면, 그 지점의 두 배 + 20칸까지만 돌려도 미종료인지 알 수 있다
+                int maxCells = Job.MaxCells;
+                if (sim.EndedByLoop) maxCells = Mathf.Min(Job.MaxCells, Mathf.CeilToInt(sim.CellsTravelled * 2f) + 20);
+
+                RunResult run = null;
+                yield return _executor.Run(DirectionNames.FromName(record.Direction), cells, maxCells, value => run = value);
+
+                bool allInteracted = true;
+                var physicsInteracted = new List<bool>();
+                foreach (Vector3Int cell in cells)
+                {
+                    GridObject placed = _map.GetObjectAt(cell);
+                    bool interacted = placed != null && run.Contacted.Contains(placed);
+                    physicsInteracted.Add(interacted);
+                    allInteracted &= interacted;
+                }
+
+                record.PhysicsChecked = true;
+                record.PhysicsOutcome = run.Outcome;
+                record.PhysicsStars = run.Stars;
+                record.PhysicsCells = run.CellsTravelled;
+                record.PhysicsAllInteracted = allInteracted;
+                record.PhysicsIsSolution = run.Outcome == RunOutcome.Clear && allInteracted;
+
+                var reasons = new List<string>();
+                if (run.Outcome != record.Outcome) reasons.Add($"결과 {record.Outcome} → 물리 {run.Outcome}");
+                if (run.Stars != record.Stars) reasons.Add($"별 {record.Stars} → 물리 {run.Stars}");
+                if (record.PhysicsIsSolution != record.IsSolution)
+                {
+                    var unused = new List<string>();
+                    for (int p = 0; p < record.Placements.Count; p++)
+                    {
+                        if (record.Placements[p].Interacted != physicsInteracted[p])
+                            unused.Add($"{record.Placements[p]} 상호작용 {(record.Placements[p].Interacted ? "있음" : "없음")} → 물리 {(physicsInteracted[p] ? "있음" : "없음")}");
+                    }
+                    reasons.Add($"정답 여부 {(record.IsSolution ? "정답" : "아님")} → 물리 {(record.PhysicsIsSolution ? "정답" : "아님")}" +
+                                (unused.Count > 0 ? " (" + string.Join(", ", unused) + ")" : string.Empty));
+                }
+                if (!string.IsNullOrEmpty(run.Error)) reasons.Add(run.Error);
+
+                record.Mismatch = reasons.Count > 0;
+                record.MismatchReason = string.Join(" / ", reasons);
+                if (record.Mismatch) Result.Mismatches.Add(record);
+            }
+
+            yield return _executor.EnsureEditState();
+            _map.RemoveAllPlaced();
+            yield return null;
         }
 
         // InGame이 붙고 맵이 연결돼 편집 상태가 됐는지
@@ -225,9 +390,16 @@ namespace Pioneer.Validation
             for (int i = 0; i < candidates.Count && i < NearMissCount; i++) Result.NearMisses.Add(candidates[i]);
         }
 
-        // 정답 수로 판정한다
+        // 정답 수로 판정한다 (시뮬레이터 결과가 물리와 하나라도 다르면 판정하지 않는다)
         private void DecideVerdict()
         {
+            if (Result.Mismatches.Count > 0)
+            {
+                Result.Verdict = MapVerdict.SimMismatch;
+                Result.VerdictReason = $"물리 재검증 {Result.CheckedCases.Count}개 중 {Result.Mismatches.Count}개가 시뮬레이터와 다릅니다 " +
+                                       $"(시뮬레이터 정답 {Result.SolutionCount}개). 불일치 목록을 확인하세요.";
+                return;
+            }
             if (Result.SolutionCount >= 2)
             {
                 Result.Verdict = MapVerdict.MultipleSolutions;
@@ -238,7 +410,8 @@ namespace Pioneer.Validation
             else if (!Result.SearchCompleted)
             {
                 Result.Verdict = MapVerdict.Undecided;
-                Result.VerdictReason = $"런 {Result.RunCount}회(한도 {Job.MaxRuns})에서 멈춤, 그때까지 정답 {Result.SolutionCount}개. 한도를 올려 다시 검증하세요.";
+                int limit = string.IsNullOrEmpty(Result.SearchEngine) ? Job.MaxRuns : Job.SimMaxRuns;
+                Result.VerdictReason = $"런 {Result.RunCount}회(한도 {limit})에서 멈춤, 그때까지 정답 {Result.SolutionCount}개. 한도를 올려 다시 검증하세요.";
             }
             else if (Result.SolutionCount == 0)
             {
@@ -249,6 +422,10 @@ namespace Pioneer.Validation
             {
                 Result.Verdict = MapVerdict.Pass;
                 Result.VerdictReason = $"런 {Result.RunCount}회 중 정답 1개";
+            }
+            if (!string.IsNullOrEmpty(Result.SearchEngine) && Result.Verdict != MapVerdict.Error)
+            {
+                Result.VerdictReason += $" (물리 재검증 {Result.CheckedCases.Count}개 모두 일치)";
             }
         }
     }

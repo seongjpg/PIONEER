@@ -1,22 +1,157 @@
 ﻿Pioneer 맵 검증 로그
-시작 2026-11-24 23:11:16 / 끝 2026-11-25 00:04:25 (중지됨)
-설정: 런 한도 20000회, 이동 상한 2000칸, 가속 ×100, 결정성 10회, 두 번째 정답에서 멈춤 아니오, 인게임 use case 아니오, UI use case 아니오
+시작 2026-11-25 23:53:41 / 끝 2026-11-25 23:55:08
+설정: 시뮬레이터 (런 한도 2000000회, 물리 재검증 무작위 100개, 시드 12345), 물리 탐색 런 한도 20000회, 이동 상한 2000칸, 가속 ×100, 결정성 10회, 두 번째 정답에서 멈춤 예, 인게임 use case 아니오, UI use case 아니오
 판정 기준: 정답(클리어 + 놓은 배치 오브젝트가 모두 실제로 상호작용)이 정확히 1개면 통과, 0개 또는 2개 이상이면 불통과.
           출발 방향이 다르면 다른 정답으로 센다. 일부 오브젝트만 써도 정답이다. 쓰이지 않은 오브젝트가 있는 배치는 정답에서 뺀다.
 
 ==== 요약 ====
-[오류] 00108 — 정답 0개, 런 0회, use case 통과 0 / 불통과 0 / 기타 0, 0초
-    오류: 결과 없이 플레이 모드가 끝났습니다 (직접 중지했거나 세션 중 오류).
+[불통과 (정답 2개 이상)] 00503 — 정답 2개, 런 556286회, use case 통과 3 / 불통과 0 / 기타 0, 82초
 
-==== 맵: 00108 (Assets/Scenes/Build/World/W_001/00108.unity) ====
-판정: 오류
-오류: 결과 없이 플레이 모드가 끝났습니다 (직접 중지했거나 세션 중 오류).
-탐색: 끝까지 하지 못함, 실행한 배치 경우 0개
-스폰 칸: 
-배치 오브젝트: 없음
+==== 맵: 00503 (Assets/Scenes/Build/World/W_005/00503.unity) ====
+판정: 불통과 (정답 2개 이상) — 탐색 중 정답 2개를 찾아 멈춤 (실제로는 더 있을 수 있음) (물리 재검증 103개 모두 일치)
+탐색: 시뮬레이터, 끝까지 하지 못함, 실행한 배치 경우 556286개, 69.4초
+물리 재검증: 103개 (정답 2개 + 무작위 100개 요청, 시드 12345), 불일치 0개
+시뮬레이터가 실행한 모든 경우: C:\Users\SeongJ\Documents\GitHub\PIONEER\Library\MapValidator\result_000_sim_cases.txt
+스폰 칸: (0,-2)
+배치 오브젝트: BreakableWall ×3, RotateReflector ×1, pWall ×1
 
-정답 (0개):
-  없음
+정답 (2개):
+  [정답] #271637 출발 아래 | BreakableWall@(0,-3), BreakableWall@(0,1), BreakableWall@(1,-4), RotateReflector@(0,-4), pWall@(0,-9) | 물리 확인
+  [정답] #271640 출발 아래 | BreakableWall@(0,-3), BreakableWall@(0,1), BreakableWall@(1,-4), RotateReflector@(0,-4), pWall@(0,-10) | 물리 확인
 
-실행한 모든 배치 경우 (0개)  * 표시는 쓰이지 않은(상호작용 없는) 배치 오브젝트
+시뮬레이터 참고:
+  접촉 여유 거리 0.01 (Physics2D.Distance로 7개 측정)
+
+근접 실패 (별을 많이 모은 순, 20개):
+  [근접 실패] #369332 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), BreakableWall@(1,-4), RotateReflector@(0,-4), pWall@(0,-9) | 클리어 | 별 3 | 이동 19.4칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #369335 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), BreakableWall@(1,-4), RotateReflector@(0,-4), pWall@(0,-10) | 클리어 | 별 3 | 이동 21.2칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #370021 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), RotateReflector@(0,-4), BreakableWall@(2,-4), pWall@(0,-9) | 클리어 | 별 3 | 이동 21.3칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #370024 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), RotateReflector@(0,-4), BreakableWall@(2,-4), pWall@(0,-10) | 클리어 | 별 3 | 이동 23.1칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #370106 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), RotateReflector@(0,-4), BreakableWall@(3,-4), pWall@(0,-9) | 클리어 | 별 3 | 이동 23.4칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #370109 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), RotateReflector@(0,-4), BreakableWall@(3,-4), pWall@(0,-10) | 클리어 | 별 3 | 이동 25.2칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #370179 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), RotateReflector@(0,-4), BreakableWall@(4,-4), pWall@(0,-9) | 클리어 | 별 3 | 이동 25.5칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #370182 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), RotateReflector@(0,-4), BreakableWall@(4,-4), pWall@(0,-10) | 클리어 | 별 3 | 이동 27.3칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #370240 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), RotateReflector@(0,-4), BreakableWall@(5,-4), pWall@(0,-9) | 클리어 | 별 3 | 이동 27.3칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #370243 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), RotateReflector@(0,-4), BreakableWall@(5,-4), pWall@(0,-10) | 클리어 | 별 3 | 이동 29.1칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #370289 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), RotateReflector@(0,-4), BreakableWall@(6,-4), pWall@(0,-9) | 클리어 | 별 3 | 이동 29.4칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #370292 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), RotateReflector@(0,-4), BreakableWall@(6,-4), pWall@(0,-10) | 클리어 | 별 3 | 이동 31.2칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #385028 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,2), BreakableWall@(1,-4), RotateReflector@(0,-4), pWall@(0,-9) | 클리어 | 별 3 | 이동 21.3칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #385031 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,2), BreakableWall@(1,-4), RotateReflector@(0,-4), pWall@(0,-10) | 클리어 | 별 3 | 이동 23.1칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #385687 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,2), RotateReflector@(0,-4), BreakableWall@(2,-4), pWall@(0,-9) | 클리어 | 별 3 | 이동 23.1칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #385690 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,2), RotateReflector@(0,-4), BreakableWall@(2,-4), pWall@(0,-10) | 클리어 | 별 3 | 이동 24.9칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #385772 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,2), RotateReflector@(0,-4), BreakableWall@(3,-4), pWall@(0,-9) | 클리어 | 별 3 | 이동 25.2칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #385775 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,2), RotateReflector@(0,-4), BreakableWall@(3,-4), pWall@(0,-10) | 클리어 | 별 3 | 이동 27.0칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #385845 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,2), RotateReflector@(0,-4), BreakableWall@(4,-4), pWall@(0,-9) | 클리어 | 별 3 | 이동 27.3칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+  [근접 실패] #385848 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,2), RotateReflector@(0,-4), BreakableWall@(4,-4), pWall@(0,-10) | 클리어 | 별 3 | 이동 29.1칸 | 클리어했지만 쓰이지 않은 배치 오브젝트가 있어 정답에서 제외
+
+Use case 검사 (통과 3 / 불통과 0 / 기타 0):
+  [통과] 인게임 / 런 실행 / NFR: 같은 배치 10회 런 결과 100% 일치 — 경우 #271637 (아래, BreakableWall@(0,-3), BreakableWall@(0,1), BreakableWall@(1,-4), RotateReflector@(0,-4), pWall@(0,-9)): 10/10회 일치, 결과 클리어
+  [통과] 검증기 / 가속 실행 / 가속 실행과 실제 속도 실행의 결과 일치 — 경우 #271637: 실제 속도 결과 클리어
+  [통과] 인게임 / 런 실행 / NFR: 같은 배치 10회 런 결과 100% 일치 — 경우 #271640 (아래, BreakableWall@(0,-3), BreakableWall@(0,1), BreakableWall@(1,-4), RotateReflector@(0,-4), pWall@(0,-10)): 10/10회 일치, 결과 클리어
+
+물리 재검증한 경우 (103개)  * 표시는 쓰이지 않은(상호작용 없는) 배치 오브젝트
+  [정답] #271637 출발 아래 | BreakableWall@(0,-3), BreakableWall@(0,1), BreakableWall@(1,-4), RotateReflector@(0,-4), pWall@(0,-9) | 클리어 | 별 3 | 이동 20.0칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #271640 출발 아래 | BreakableWall@(0,-3), BreakableWall@(0,1), BreakableWall@(1,-4), RotateReflector@(0,-4), pWall@(0,-10) | 클리어 | 별 3 | 이동 21.8칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [무작위] #830 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(0,-3), BreakableWall@(-1,-1)*, RotateReflector@(-1,1)*, pWall@(1,2)* | 사망 | 별 1 | 이동 5.5칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #1793 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(0,-3), RotateReflector@(1,-3)*, pWall@(-1,0)*, BreakableWall@(1,1)* | 사망 | 별 1 | 이동 5.5칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #2426 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(0,-3), RotateReflector@(-1,-1)*, BreakableWall@(0,1), pWall@(-1,-10)* | 사망 | 별 2 | 이동 14.2칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #14655 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(1,-3)*, RotateReflector@(-1,-4)*, pWall@(1,-4)*, BreakableWall@(-1,-6)* | 사망 | 별 1 | 이동 9.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #21147 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(-1,-2)*, BreakableWall@(-1,-1)*, RotateReflector@(0,-1)*, pWall@(1,-4)* | 사망 | 별 1 | 이동 9.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #31491 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(-1,-2)*, BreakableWall@(0,-6), RotateReflector@(0,-10), pWall@(-1,-10)* | 사망 | 별 1 | 이동 10.2칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #35610 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(1,-2)*, BreakableWall@(1,-1)*, RotateReflector@(0,-7), pWall@(1,-8)* | 사망 | 별 0 | 이동 6.9칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #55090 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(-1,-1)*, pWall@(1,-4)*, RotateReflector@(1,-9)*, BreakableWall@(1,-10)* | 사망 | 별 1 | 이동 9.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #59453 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(0,-1)*, BreakableWall@(1,-1)*, pWall@(1,-3)*, RotateReflector@(1,-5)* | 사망 | 별 1 | 이동 9.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #59784 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(0,-1)*, BreakableWall@(1,-1)*, RotateReflector@(1,-7)*, pWall@(-1,-10)* | 사망 | 별 1 | 이동 9.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #62080 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(0,-1)*, RotateReflector@(-1,-1)*, pWall@(1,-7)*, BreakableWall@(1,-10)* | 사망 | 별 1 | 이동 9.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #72450 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(1,-1)*, RotateReflector@(-1,-2)*, BreakableWall@(-1,-5)* | 사망 | 별 1 | 이동 9.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #81854 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(1,-1)*, BreakableWall@(-1,-8)*, RotateReflector@(0,-9), pWall@(1,-9) | 사망 | 별 1 | 이동 9.4칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #84739 출발 아래 | BreakableWall@(-1,-3)*, RotateReflector@(0,-3), BreakableWall@(2,-4)*, BreakableWall@(5,-3), pWall@(-1,-5)* | 사망 | 별 1 | 이동 17.3칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #98656 출발 아래 | BreakableWall@(-1,-3)*, RotateReflector@(1,-2)*, BreakableWall@(1,-5)*, pWall@(-1,-5)*, BreakableWall@(-1,-7)* | 사망 | 별 1 | 이동 9.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #98813 출발 아래 | BreakableWall@(-1,-3)*, RotateReflector@(1,-2)*, BreakableWall@(1,-5)*, BreakableWall@(1,-8)*, pWall@(0,-9) | 사망 | 별 2 | 이동 17.4칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #99489 출발 아래 | BreakableWall@(-1,-3)*, RotateReflector@(1,-2)*, BreakableWall@(1,-6)*, pWall@(0,-6), BreakableWall@(-1,0)* | 사망 | 별 1 | 이동 11.5칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #99610 출발 아래 | BreakableWall@(-1,-3)*, RotateReflector@(1,-2)*, BreakableWall@(1,-6)*, pWall@(0,-9), BreakableWall@(-1,0)* | 사망 | 별 2 | 이동 17.4칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #114396 출발 아래 | BreakableWall@(-1,-3)*, pWall@(1,-3)*, RotateReflector@(0,-4), BreakableWall@(5,-3)*, BreakableWall@(6,-5)* | 사망 | 별 0 | 이동 8.9칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #114735 출발 아래 | BreakableWall@(-1,-3)*, pWall@(1,-3)*, BreakableWall@(-1,-5)*, RotateReflector@(-1,-8)*, BreakableWall@(1,-10)* | 사망 | 별 1 | 이동 9.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #120017 출발 아래 | BreakableWall@(-1,-3)*, pWall@(1,-2)*, BreakableWall@(0,-4), BreakableWall@(0,1), RotateReflector@(0,-7) | 사망 | 별 1 | 이동 13.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #123917 출발 아래 | BreakableWall@(-1,-3)*, pWall@(-1,-1)*, RotateReflector@(1,-4)*, BreakableWall@(-1,-7)*, BreakableWall@(1,-9)* | 사망 | 별 1 | 이동 9.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #130800 출발 아래 | BreakableWall@(-1,-3)*, pWall@(1,-1)*, BreakableWall@(1,-5)*, RotateReflector@(-1,-7)*, BreakableWall@(-1,-9)* | 사망 | 별 1 | 이동 9.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #132920 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(-1,-4)*, RotateReflector@(0,-4), pWall@(2,-5)*, BreakableWall@(3,-4) | 사망 | 별 1 | 이동 13.4칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #135532 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(-1,-4)*, BreakableWall@(0,-6), pWall@(0,-10), RotateReflector@(-1,2)* | 사망 | 별 2 | 이동 19.5칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #135843 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(-1,-4)*, RotateReflector@(-1,-6)*, BreakableWall@(1,-9)*, pWall@(0,-9) | 사망 | 별 2 | 이동 17.4칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #138283 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(0,-4), RotateReflector@(-1,-4)*, pWall@(0,2), BreakableWall@(-1,-6)* | 사망 | 별 2 | 이동 17.8칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #141023 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(1,-4)*, RotateReflector@(-1,-4)*, BreakableWall@(0,-10), pWall@(-1,-10)* | 사망 | 별 1 | 이동 9.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #142254 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(1,-4)*, RotateReflector@(-1,-5)*, pWall@(1,-6)* | 사망 | 별 1 | 이동 9.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #151140 출발 아래 | BreakableWall@(-1,-3)*, RotateReflector@(0,-4), BreakableWall@(3,-4), pWall@(3,-3)*, BreakableWall@(-1,-7)* | 사망 | 별 1 | 이동 13.4칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #154076 출발 아래 | BreakableWall@(-1,-3)*, RotateReflector@(1,-4)*, BreakableWall@(1,-5)*, BreakableWall@(0,-6), pWall@(-1,-7)* | 사망 | 별 1 | 이동 9.3칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #161526 출발 아래 | BreakableWall@(-1,-3)*, BreakableWall@(-1,-5)*, RotateReflector@(-1,-6)*, pWall@(0,-10), BreakableWall@(0,1) | 사망 | 별 2 | 이동 19.5칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #169623 출발 아래 | BreakableWall@(-1,-3)*, RotateReflector@(1,-5)*, BreakableWall@(0,-7), pWall@(-1,-7)*, BreakableWall@(1,-9)* | 사망 | 별 1 | 이동 9.1칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #170560 출발 아래 | BreakableWall@(-1,-3)*, pWall@(-1,-5)*, BreakableWall@(0,-6), BreakableWall@(-1,-7)*, RotateReflector@(1,-8)* | 사망 | 별 1 | 이동 9.3칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #192216 출발 아래 | BreakableWall@(-1,-3)*, pWall@(0,-10), BreakableWall@(-1,0)*, BreakableWall@(0,1), RotateReflector@(0,2) | 사망 | 별 2 | 이동 20.6칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #195485 출발 아래 | BreakableWall@(0,-3), BreakableWall@(1,-3)*, pWall@(0,-1), RotateReflector@(0,-4), BreakableWall@(2,-5)* | 사망 | 별 0 | 이동 10.1칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #201220 출발 아래 | BreakableWall@(0,-3), BreakableWall@(-1,-2)*, pWall@(-1,-1)*, BreakableWall@(0,2), RotateReflector@(0,-6) | 사망 | 별 1 | 이동 12.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #204532 출발 아래 | BreakableWall@(0,-3), BreakableWall@(1,-2)*, BreakableWall@(-1,-1)*, pWall@(0,1), RotateReflector@(-1,-7)* | 사망 | 별 2 | 이동 14.2칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #205470 출발 아래 | BreakableWall@(0,-3), BreakableWall@(1,-2)*, RotateReflector@(-1,-3)*, pWall@(-1,0)*, BreakableWall@(-1,2)* | 사망 | 별 1 | 이동 5.5칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #214754 출발 아래 | BreakableWall@(0,-3), BreakableWall@(-1,-1)*, BreakableWall@(0,2), RotateReflector@(-1,-5)*, pWall@(-1,-9)* | 사망 | 별 2 | 이동 16.0칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #222588 출발 아래 | BreakableWall@(0,-3), BreakableWall@(0,-1), RotateReflector@(1,-4)*, pWall@(-1,-4)*, BreakableWall@(0,-7) | 사망 | 별 1 | 이동 10.3칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #226516 출발 아래 | BreakableWall@(0,-3), BreakableWall@(0,-1), RotateReflector@(-1,-7)*, BreakableWall@(1,-9)*, pWall@(-1,-9)* | 사망 | 별 1 | 이동 10.2칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #241507 출발 아래 | BreakableWall@(0,-3), RotateReflector@(1,-2)*, BreakableWall@(0,2), BreakableWall@(1,-7)*, pWall@(-1,-10)* | 사망 | 별 2 | 이동 16.0칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #249931 출발 아래 | BreakableWall@(0,-3), pWall@(-1,-2)*, BreakableWall@(0,1), RotateReflector@(1,-6)*, BreakableWall@(0,-7) | 사망 | 별 2 | 이동 14.3칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #251226 출발 아래 | BreakableWall@(0,-3), pWall@(1,-2)*, BreakableWall@(0,1), BreakableWall@(1,-6)*, RotateReflector@(1,-8)* | 사망 | 별 2 | 이동 14.2칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #279529 출발 왼쪽 | BreakableWall@(1,-3)*, BreakableWall@(0,-1)*, RotateReflector@(-1,-2), pWall@(-1,-3)*, BreakableWall@(-1,0) | 사망 | 별 0 | 이동 4.2칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #280293 출발 왼쪽 | BreakableWall@(1,-3)*, RotateReflector@(1,-1)*, pWall@(0,-3)* | 사망 | 별 0 | 이동 2.0칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #280398 출발 왼쪽 | BreakableWall@(-1,-2), BreakableWall@(1,-2), BreakableWall@(-1,-1)*, RotateReflector@(-1,-3)*, pWall@(-3,-3)* | 사망 | 별 0 | 이동 3.2칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #283235 출발 왼쪽 | BreakableWall@(-1,-2), RotateReflector@(1,-2), pWall@(0,-4)*, BreakableWall@(1,-7), BreakableWall@(3,-3)* | 사망 | 별 0 | 이동 10.8칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #289884 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,-3), RotateReflector@(1,-2)*, pWall@(0,2), BreakableWall@(1,-9)* | 사망 | 별 2 | 이동 22.6칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #293453 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(1,-3)*, BreakableWall@(0,-1), pWall@(1,-2)*, RotateReflector@(0,-10) | 사망 | 별 1 | 이동 10.5칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #295742 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(1,-3)*, pWall@(0,-1), RotateReflector@(1,-6)*, BreakableWall@(-1,-7)* | 사망 | 별 1 | 이동 9.6칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #298977 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(-1,-2)*, BreakableWall@(-1,-1)*, RotateReflector@(1,0)*, pWall@(-1,2)* | 사망 | 별 1 | 이동 4.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #323093 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,-1), BreakableWall@(-1,-5)*, pWall@(0,-9), RotateReflector@(0,1) | 사망 | 별 2 | 이동 18.1칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #329136 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(1,-1)*, BreakableWall@(1,0)*, pWall@(0,2), RotateReflector@(-1,-4)* | 사망 | 별 2 | 이동 15.4칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #333528 출발 위 | BreakableWall@(-1,-3)*, RotateReflector@(0,-3), pWall@(0,2), BreakableWall@(4,-3), BreakableWall@(1,-7)* | 사망 | 별 2 | 이동 21.8칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #333755 출발 위 | BreakableWall@(-1,-3)*, RotateReflector@(1,-3)*, pWall@(1,-2)*, BreakableWall@(0,2), BreakableWall@(1,-9)* | 사망 | 별 2 | 이동 15.4칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #341698 출발 위 | BreakableWall@(-1,-3)*, RotateReflector@(-1,-1)*, BreakableWall@(0,1), BreakableWall@(1,-4)*, pWall@(-1,-4)* | 사망 | 별 2 | 이동 13.6칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #346852 출발 위 | BreakableWall@(-1,-3)*, pWall@(1,-3)*, BreakableWall@(0,2), RotateReflector@(1,-6)*, BreakableWall@(0,-10) | 사망 | 별 2 | 이동 15.4칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #349679 출발 위 | BreakableWall@(-1,-3)*, pWall@(-1,-1)*, BreakableWall@(-1,0)*, BreakableWall@(1,1)*, RotateReflector@(1,2)* | 사망 | 별 1 | 이동 4.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #361080 출발 위 | BreakableWall@(-1,-3)*, RotateReflector@(-1,0)*, BreakableWall@(-1,2)*, pWall@(0,2), BreakableWall@(-1,-5)* | 사망 | 별 2 | 이동 15.4칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #367220 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), BreakableWall@(1,1)*, pWall@(-1,-4)*, RotateReflector@(1,-7)* | 사망 | 별 2 | 이동 13.6칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #369003 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), BreakableWall@(-1,-4)*, RotateReflector@(-1,-5)* | 사망 | 별 2 | 이동 13.6칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #369883 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,1), RotateReflector@(-1,-4)*, BreakableWall@(1,-10)* | 사망 | 별 2 | 이동 13.6칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #376087 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(1,1)*, pWall@(0,2), RotateReflector@(-1,-8)*, BreakableWall@(0,-10) | 사망 | 별 2 | 이동 15.4칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #380935 출발 위 | BreakableWall@(-1,-3)*, pWall@(0,1), RotateReflector@(-1,-6)*, BreakableWall@(1,-8)* | 사망 | 별 2 | 이동 13.6칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #387099 출발 위 | BreakableWall@(-1,-3)*, BreakableWall@(0,2), BreakableWall@(1,-5)*, pWall@(-1,-7)*, RotateReflector@(-1,-8)* | 사망 | 별 2 | 이동 15.4칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #409267 출발 위 | BreakableWall@(0,-3), BreakableWall@(-1,-1)*, BreakableWall@(1,1)*, pWall@(0,1), RotateReflector@(-1,-4)* | 사망 | 별 2 | 이동 18.6칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #420683 출발 위 | BreakableWall@(0,-3)*, RotateReflector@(-1,-2)*, pWall@(1,-3)*, BreakableWall@(1,0)*, BreakableWall@(1,1)* | 사망 | 별 1 | 이동 4.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #423208 출발 위 | BreakableWall@(0,-3)*, RotateReflector@(-1,-1)*, pWall@(-1,-2)*, BreakableWall@(1,1)*, BreakableWall@(1,2)* | 사망 | 별 1 | 이동 4.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #427299 출발 위 | BreakableWall@(0,-3), pWall@(0,-1), BreakableWall@(-1,-4)*, BreakableWall@(0,-7), RotateReflector@(0,-9) | 사망 | 별 1 | 이동 10.8칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #429475 출발 위 | BreakableWall@(0,-3), pWall@(0,-1), BreakableWall@(1,-6)*, RotateReflector@(-1,-6)* | 사망 | 별 1 | 이동 10.8칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #430740 출발 위 | BreakableWall@(0,-3)*, BreakableWall@(-1,0)*, BreakableWall@(1,0)*, pWall@(1,1)*, RotateReflector@(0,2) | 사망 | 별 1 | 이동 5.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #439329 출발 위 | BreakableWall@(0,-3), pWall@(0,1), BreakableWall@(0,-4), BreakableWall@(1,-4)*, RotateReflector@(-1,-7)* | 사망 | 별 2 | 이동 25.8칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #445057 출발 위 | BreakableWall@(0,-3), pWall@(0,2), BreakableWall@(-1,-5)*, RotateReflector@(1,-6)*, BreakableWall@(-1,-8)* | 사망 | 별 2 | 이동 22.6칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #452043 출발 위 | BreakableWall@(1,-3)*, BreakableWall@(-1,-2)*, BreakableWall@(0,2), pWall@(1,-5)*, RotateReflector@(-1,-8)* | 사망 | 별 2 | 이동 15.4칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #453731 출발 위 | BreakableWall@(1,-3)*, BreakableWall@(1,-2)*, RotateReflector@(-1,-3)*, pWall@(-1,-1)*, BreakableWall@(-1,2)* | 사망 | 별 1 | 이동 4.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #456262 출발 위 | BreakableWall@(1,-3)*, BreakableWall@(1,-2)*, BreakableWall@(0,1), RotateReflector@(-1,1)*, pWall@(0,-7) | 사망 | 별 1 | 이동 17.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #457874 출발 위 | BreakableWall@(1,-3)*, BreakableWall@(1,-2)*, pWall@(0,2), BreakableWall@(-1,-4)*, RotateReflector@(0,-7) | 사망 | 별 1 | 이동 13.3칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #458963 출발 위 | BreakableWall@(1,-3)*, BreakableWall@(-1,-1)*, BreakableWall@(1,-1)*, pWall@(1,0)*, RotateReflector@(-1,1)* | 사망 | 별 1 | 이동 4.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #470433 출발 위 | BreakableWall@(1,-3)*, BreakableWall@(0,-1), RotateReflector@(0,-4), BreakableWall@(6,-4), pWall@(0,-7) | 사망 | 별 1 | 이동 24.2칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #475142 출발 위 | BreakableWall@(1,-3)*, BreakableWall@(0,-1), BreakableWall@(-1,-9)*, RotateReflector@(1,-9)*, pWall@(0,-9) | 사망 | 별 2 | 이동 18.0칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #484420 출발 위 | BreakableWall@(1,-3), RotateReflector@(0,-3), BreakableWall@(0,2), pWall@(1,-4)*, BreakableWall@(1,-7)* | 사망 | 별 2 | 이동 15.8칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #487406 출발 위 | BreakableWall@(1,-3)*, RotateReflector@(1,-2)*, pWall@(-1,-2)*, BreakableWall@(0,1) | 사망 | 별 2 | 이동 13.6칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #489107 출발 위 | BreakableWall@(1,-3)*, RotateReflector@(1,-2)*, BreakableWall@(0,2), BreakableWall@(1,-4)*, pWall@(-1,-4)* | 사망 | 별 2 | 이동 15.4칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #491933 출발 위 | BreakableWall@(1,-3)*, RotateReflector@(-1,-1)*, pWall@(0,2), BreakableWall@(1,-7)*, BreakableWall@(-1,-9)* | 사망 | 별 2 | 이동 15.4칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #495578 출발 위 | BreakableWall@(1,-3)*, pWall@(-1,-3)*, BreakableWall@(0,2), RotateReflector@(1,-6)*, BreakableWall@(1,-10)* | 사망 | 별 2 | 이동 15.4칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #497389 출발 위 | BreakableWall@(1,-3)*, pWall@(1,-2)*, BreakableWall@(-1,0)*, BreakableWall@(1,2)* | 사망 | 별 1 | 이동 4.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #513543 출발 위 | BreakableWall@(1,-3)*, pWall@(1,0)*, BreakableWall@(0,1), BreakableWall@(-1,-6)* | 사망 | 별 2 | 이동 13.6칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #514342 출발 위 | BreakableWall@(1,-3)*, BreakableWall@(-1,1)*, BreakableWall@(0,1), RotateReflector@(-1,-4)*, pWall@(-1,-9)* | 사망 | 별 2 | 이동 13.6칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #516534 출발 위 | BreakableWall@(1,-3)*, BreakableWall@(0,1), RotateReflector@(-1,1)*, BreakableWall@(0,-4) | 사망 | 별 1 | 이동 12.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #524027 출발 위 | BreakableWall@(1,-3)*, BreakableWall@(1,1)*, pWall@(0,1), RotateReflector@(-1,-5)*, BreakableWall@(-1,-8)* | 사망 | 별 2 | 이동 13.6칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #525326 출발 위 | BreakableWall@(1,-3)*, RotateReflector@(-1,1)*, pWall@(1,1)*, BreakableWall@(-1,2)* | 사망 | 별 1 | 이동 4.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #525838 출발 위 | BreakableWall@(1,-3)*, RotateReflector@(-1,1)*, pWall@(0,2), BreakableWall@(0,-4), BreakableWall@(1,-8)* | 사망 | 별 2 | 이동 24.2칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #532374 출발 오른쪽 | BreakableWall@(-1,-3)*, BreakableWall@(-1,-1)*, pWall@(0,-3)*, BreakableWall@(2,-3)*, RotateReflector@(3,-3)* | 사망 | 별 0 | 이동 2.0칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #537578 출발 오른쪽 | BreakableWall@(0,-3)*, BreakableWall@(1,-1)*, RotateReflector@(1,-2), pWall@(-1,-3)*, BreakableWall@(1,-8) | 사망 | 별 0 | 이동 12.3칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #538844 출발 오른쪽 | BreakableWall@(0,-3)*, RotateReflector@(1,-2), BreakableWall@(2,-4)*, pWall@(1,-4) | 사망 | 별 0 | 이동 4.2칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #543589 출발 오른쪽 | BreakableWall@(-1,-2)*, RotateReflector@(1,-2), pWall@(0,-1)*, BreakableWall@(1,-6), BreakableWall@(3,-3)* | 사망 | 별 0 | 이동 8.3칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #547161 출발 오른쪽 | BreakableWall@(-1,-1)*, RotateReflector@(1,-2), pWall@(0,-3)*, BreakableWall@(0,-9)*, BreakableWall@(1,-9) | 사망 | 별 0 | 이동 14.3칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #549089 출발 오른쪽 | BreakableWall@(0,-1)*, RotateReflector@(1,-2), pWall@(0,-3)*, BreakableWall@(1,-4), BreakableWall@(2,-4)* | 사망 | 별 0 | 이동 4.2칸 | 물리: 사망, 별 0 → 일치
+  [사망 최단] #271641 출발 왼쪽 | (배치 없음) | 사망 | 별 0 | 이동 2.0칸 | 물리: 사망, 별 0 → 일치
+시뮬레이터가 실행한 모든 경우 556286개는 C:\Users\SeongJ\Documents\GitHub\PIONEER\Library\MapValidator\result_000_sim_cases.txt 에 있습니다.
 

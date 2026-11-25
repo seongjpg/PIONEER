@@ -108,8 +108,18 @@ namespace Pioneer.Validation.EditorTools
             DrawDropArea(guids);
 
             EditorGUILayout.Space();
+            EditorGUILayout.LabelField("시뮬레이터", EditorStyles.boldLabel);
+            settings.UseSimulator = EditorGUILayout.Toggle(new GUIContent("시뮬레이터로 탐색", "모든 경우를 시뮬레이터로 탐색하고, 정답과 무작위 경우만 Unity 물리로 다시 확인합니다. 끄면 Unity 물리로 탐색합니다."), settings.UseSimulator);
+            using (new EditorGUI.DisabledScope(!settings.UseSimulator))
+            {
+                settings.SimMaxRuns = EditorGUILayout.IntField(new GUIContent("시뮬레이터 런 한도(맵당)", "이만큼 실행해도 끝나지 않으면 '판정 불가'로 끝냅니다."), settings.SimMaxRuns);
+                settings.RandomCheckCount = EditorGUILayout.IntField(new GUIContent("무작위 물리 재검증 수", "정답 외에 무작위로 골라 Unity 물리로 다시 확인할 경우 수"), settings.RandomCheckCount);
+                settings.RandomSeed = EditorGUILayout.IntField(new GUIContent("무작위 시드", "같은 시드면 같은 경우를 고릅니다 (로그에 남습니다)."), settings.RandomSeed);
+            }
+
+            EditorGUILayout.Space();
             EditorGUILayout.LabelField("탐색", EditorStyles.boldLabel);
-            settings.MaxRuns = EditorGUILayout.IntField(new GUIContent("런 한도(맵당)", "이만큼 실행해도 끝나지 않으면 '판정 불가'로 끝냅니다."), settings.MaxRuns);
+            settings.MaxRuns = EditorGUILayout.IntField(new GUIContent("물리 탐색 런 한도(맵당)", "시뮬레이터를 쓰지 못할 때 Unity 물리 탐색의 한도입니다. 이만큼 실행해도 끝나지 않으면 '판정 불가'로 끝냅니다."), settings.MaxRuns);
             settings.MaxCells = EditorGUILayout.IntField(new GUIContent("이동 상한(칸)", "공이 이만큼 이동해도 끝나지 않으면 '미종료'(실패)로 봅니다."), settings.MaxCells);
             settings.TimeScale = EditorGUILayout.Slider(new GUIContent("가속 배율", "고정 스텝은 그대로라 결과는 실제 속도와 같습니다."), settings.TimeScale, 1f, 100f);
             settings.StopAtSecondSolution = EditorGUILayout.Toggle(new GUIContent("정답 2개째에서 멈춤", "불통과가 확정되면 바로 멈춥니다. 끄면 모든 정답을 찾습니다."), settings.StopAtSecondSolution);
@@ -221,6 +231,24 @@ namespace Pioneer.Validation.EditorTools
             foreach (InventoryRecord item in result.Inventory) inventory.Add($"{item.TileName} ×{item.Count}");
             EditorGUILayout.LabelField("배치 오브젝트", inventory.Count > 0 ? string.Join(", ", inventory) : "없음");
             EditorGUILayout.LabelField("스폰 칸", result.SpawnCell ?? "-");
+            if (!string.IsNullOrEmpty(result.SearchEngine))
+            {
+                EditorGUILayout.LabelField("탐색", $"{result.SearchEngine}, 런 {result.SimRunCount:N0}회, {result.SimSeconds:0.0}초");
+                EditorGUILayout.LabelField("물리 재검증", $"{result.CheckedCases.Count}개 (무작위 {result.RandomRequested}개 요청, 시드 {result.RandomSeed}), 불일치 {result.Mismatches.Count}개");
+            }
+            else if (!string.IsNullOrEmpty(result.SimFallbackReason))
+            {
+                EditorGUILayout.HelpBox("Unity 물리로 탐색함: " + result.SimFallbackReason, MessageType.Info);
+            }
+
+            if (result.Mismatches.Count > 0)
+            {
+                Color warn = GUI.color;
+                GUI.color = new Color(1f, 0.6f, 0.6f);
+                EditorGUILayout.LabelField($"시뮬레이터 불일치 ({result.Mismatches.Count}개)", EditorStyles.boldLabel);
+                GUI.color = warn;
+                foreach (CaseRecord record in result.Mismatches) DrawCase(result, record, true);
+            }
 
             EditorGUILayout.LabelField($"정답 ({result.Solutions.Count}개)", EditorStyles.boldLabel);
             if (result.Solutions.Count == 0) EditorGUILayout.LabelField("없음");
@@ -231,10 +259,31 @@ namespace Pioneer.Validation.EditorTools
                 foreach (CaseRecord record in result.NearMisses) DrawCase(result, record, true);
             }
 
+            if (result.CheckedCases.Count > 0 && Foldout(key + ":checked", $"물리 재검증한 경우 ({result.CheckedCases.Count}개)"))
+            {
+                foreach (CaseRecord record in result.CheckedCases) DrawCase(result, record, true);
+            }
+
+            if (result.SimNotes.Count > 0 && Foldout(key + ":notes", $"시뮬레이터 참고 ({result.SimNotes.Count}개)"))
+            {
+                foreach (string note in result.SimNotes) EditorGUILayout.LabelField(note, EditorStyles.wordWrappedMiniLabel);
+            }
+
             if (result.UseCases.Count > 0 && Foldout(key + ":uc", $"Use case ({TestLogWriter.Summarize(result.UseCases)})"))
                 DrawUseCases(result.UseCases);
 
-            EditorGUILayout.LabelField($"전체 배치 경우 {result.AllCases.Count}개는 testLog.txt에 있습니다.", EditorStyles.miniLabel);
+            if (!string.IsNullOrEmpty(result.SimCasesPath))
+            {
+                EditorGUILayout.BeginHorizontal();
+                EditorGUILayout.LabelField($"시뮬레이터가 실행한 모든 경우 {result.SimRunCount:N0}개는 파일에 있습니다.", EditorStyles.miniLabel);
+                if (GUILayout.Button("열기", GUILayout.Width(48)))
+                {
+                    if (File.Exists(result.SimCasesPath)) EditorUtility.OpenWithDefaultApp(result.SimCasesPath);
+                    else EditorUtility.DisplayDialog("맵 검증", "경우 목록 파일이 없습니다.", "확인");
+                }
+                EditorGUILayout.EndHorizontal();
+            }
+            else EditorGUILayout.LabelField($"전체 배치 경우 {result.AllCases.Count}개는 testLog.txt에 있습니다.", EditorStyles.miniLabel);
             EditorGUI.indentLevel--;
         }
 
@@ -283,7 +332,7 @@ namespace Pioneer.Validation.EditorTools
         private static Color VerdictColor(string verdict)
         {
             if (verdict == MapVerdict.Pass) return new Color(0.6f, 1f, 0.6f);
-            if (verdict == MapVerdict.Undecided) return new Color(1f, 0.95f, 0.6f);
+            if (verdict == MapVerdict.Undecided || verdict == MapVerdict.SimMismatch) return new Color(1f, 0.95f, 0.6f);
             return new Color(1f, 0.6f, 0.6f);
         }
 

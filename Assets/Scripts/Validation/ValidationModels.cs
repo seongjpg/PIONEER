@@ -32,6 +32,7 @@ namespace Pioneer.Validation
         public const string NoSolution = "불통과 (정답 없음)";
         public const string MultipleSolutions = "불통과 (정답 2개 이상)";
         public const string Undecided = "판정 불가 (탐색 한도 도달)";
+        public const string SimMismatch = "판정 불가 (시뮬레이터 불일치)";
         public const string Error = "오류";
     }
 
@@ -60,6 +61,12 @@ namespace Pioneer.Validation
         public int DeterminismRepeats = 10;
         public bool StopAtSecondSolution;
         public bool RunInGameUseCases = true;
+
+        // 시뮬레이터 설정 (UseSimulator가 꺼져 있거나 맵에 시뮬레이터가 모르는 것이 있으면 Unity 물리 탐색을 쓴다)
+        public bool UseSimulator = true;
+        public int SimMaxRuns = 2000000;
+        public int RandomCheckCount = 100;  // 정답 외에 Unity 물리로 다시 확인할 무작위 경우 수
+        public int RandomSeed = 12345;
 
         // Title UI 작업: 진입해도 되는 맵 씬 이름(지정 씬만)과 그 맵의 정답
         public List<string> AllowedMapScenes = new List<string>();
@@ -106,6 +113,17 @@ namespace Pioneer.Validation
         public bool AllInteracted;
         public bool IsSolution;
         public string Note;
+
+        // 시뮬레이터 결과를 Unity 물리로 다시 확인한 값 (PhysicsChecked일 때만 의미가 있다)
+        public string CheckKind;            // 정답 / 무작위 / 사망 최단
+        public bool PhysicsChecked;
+        public string PhysicsOutcome;
+        public int PhysicsStars;
+        public float PhysicsCells;
+        public bool PhysicsAllInteracted;
+        public bool PhysicsIsSolution;
+        public bool Mismatch;
+        public string MismatchReason;
 
         // 배치만 문자열로 (정답 비교·로그용)
         public string PlacementText()
@@ -156,6 +174,18 @@ namespace Pioneer.Validation
         public List<CaseRecord> NearMisses = new List<CaseRecord>();
         public List<CaseRecord> AllCases = new List<CaseRecord>();
         public List<UseCaseResult> UseCases = new List<UseCaseResult>();
+
+        // 시뮬레이터 탐색 정보 (SearchEngine이 비어 있으면 Unity 물리 탐색)
+        public string SearchEngine;
+        public string SimFallbackReason;
+        public int SimRunCount;
+        public double SimSeconds;
+        public string SimCasesPath;
+        public int RandomSeed;
+        public int RandomRequested;
+        public List<CaseRecord> CheckedCases = new List<CaseRecord>();
+        public List<CaseRecord> Mismatches = new List<CaseRecord>();
+        public List<string> SimNotes = new List<string>();
 
         // Title UI: 종료 직전 설정이 저장됐는지 에디터가 플레이 모드 종료 후 확인할 기대값
         public bool ExpectQuitSave;
