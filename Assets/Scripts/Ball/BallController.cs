@@ -41,6 +41,11 @@ namespace Pioneer.Ball
         public event Action Cleared;
         public event Action Died;
 
+        internal event Action<Vector2, Vector2Int> StepStarted;
+        internal event Action PathReset;
+        internal event Action<GridObject, Vector2Int, Vector2Int> TurnedAtContact;
+        internal bool IsMotionPaused => _isPaused;
+
         // 실행 순서와 상관없이 쓸 수 있도록 처음 접근할 때 만든다
         public BallModel Model
         {
@@ -135,6 +140,7 @@ namespace Pioneer.Ball
 
             if (_currentMovement == null) return;
 
+            StepStarted?.Invoke(Rigid.position, _currentMovement.Direction);
             Vector2 delta = (Vector2)_currentMovement.Direction * StepDistance;
             Rigid.MovePosition(Rigid.position + delta);
             if (HasPendingChange) _alignStepsRemaining--;
@@ -184,6 +190,7 @@ namespace Pioneer.Ball
             _mapGrid = mapGrid;
             _spawnPosition = mapGrid.CellToWorldCenter(spawnCell);
             Teleport(_spawnPosition);
+            PathReset?.Invoke();
         }
 
         // 편집 중 표시할 출발 방향을 정하고 화살표를 갱신한다
@@ -214,6 +221,7 @@ namespace Pioneer.Ball
             ClearMotionState();
             Model.ResetMaterial();
             Teleport(_spawnPosition);
+            PathReset?.Invoke();
             if (_view != null)
             {
                 _view.SetVisible(true);
@@ -314,7 +322,7 @@ namespace Pioneer.Ball
             // 상태 변경으로 사망·클리어가 났으면 이동은 바꾸지 않는다
             if (!_isRunning || _isDying) return;
 
-            if (movementChanger != null) ApplyMovement(movementChanger.CreateMovement(_currentMovement));
+            if (movementChanger != null) ApplyContactMovement(movementChanger);
             // 실제로 반대 방향으로 튕긴 경우만 재처리한다. 쇠 공이 파괴 가능한 벽을 부수고 직진하는 경우는 제외한다.
             if (wasSolid && _currentMovement.Direction == -incoming && movementChanger is GridObject obstacle)
                 ApplyWallReturnReflection(obstacle);
@@ -334,7 +342,16 @@ namespace Pioneer.Ball
             // 스냅으로 새 Enter가 발생하는 경우에도 같은 복귀를 중복 처리하지 않는다.
             _wallReturnReflector = reflector;
             // 벽에서 튕긴 방향을 입력으로 사용하며, 회전·효과음도 기존 반사판 로직을 따른다.
-            ApplyMovement(reflector.CreateMovement(_currentMovement));
+            ApplyContactMovement(reflector);
+        }
+
+        private void ApplyContactMovement(IBallMovementChanger source)
+        {
+            Vector2Int incoming = _currentMovement.Direction;
+            ApplyMovement(source.CreateMovement(_currentMovement));
+            Vector2Int outgoing = _currentMovement.Direction;
+            if (incoming != outgoing && source is GridObject surface)
+                TurnedAtContact?.Invoke(surface, incoming, outgoing);
         }
 
         private void ApplyTransport(TransportObject entrance, bool shouldTransport)
@@ -356,6 +373,7 @@ namespace Pioneer.Ball
             Vector3 destination = _mapGrid.CellToWorldCenter(exit.Cell);
             _transportExit = exit;
             Teleport(destination);
+            PathReset?.Invoke();
             entrance.PlayTransportSound();
             if (entrance is PipeObject)
                 ReplaceWithTransportDirection(direction);

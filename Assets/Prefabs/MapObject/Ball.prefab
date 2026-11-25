@@ -114,6 +114,8 @@ GameObject:
   - component: {fileID: 7903572472326628843}
   - component: {fileID: 3612479241196704123}
   - component: {fileID: 9093119608264788171}
+  - component: {fileID: 8447308596210918205}
+  - component: {fileID: 3066827369447264163}
   m_Layer: 0
   m_Name: Ball
   m_TagString: Untagged
@@ -215,6 +217,39 @@ MonoBehaviour:
   _view: {fileID: 3508955933049785449}
   _cellsPerSecond: 7.5
   _deathEffectSteps: 25
+--- !u!114 &8447308596210918205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3193844726695414716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59436aa8344d4b84ae92c43135aa2880, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _shadowStrength: 0.72
+  _contactStrength: 0.95
+  _shadowSprite: {fileID: 21300000, guid: be06ac663e1247f9a0d9061396e2db40, type: 3}
+  _contactSprite: {fileID: 21300000, guid: 58be994d07c6426481a9043577f14b51, type: 3}
+--- !u!114 &3066827369447264163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3193844726695414716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe23d72434da456aa1f573334cc2b52b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _length: 1.8
+  _width: 0.12
+  _gray: 0.78
+  _opacity: 0.82
+  _material: {fileID: 2100000, guid: 9076ad0c5b253e44f8e7ddcaff3604d1, type: 2}
 --- !u!1001 &2093610965087408310
 PrefabInstance:
   m_ObjectHideFlags: 0

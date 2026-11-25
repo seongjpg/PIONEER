@@ -188,4 +188,19 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Build/World/W_004/00409.unity
     guid: e9969b7e4c7ac80479965cc11163c42b
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_004/00411.unity
+    guid: 05a2c4f81e8bfa744b6467f9fba7648a
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_004/00412.unity
+    guid: a465c53ffab3ca94d8fedbb0d625c202
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_004/00413.unity
+    guid: 007aef2638764d14a99f667fc6f7fe64
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_004/00414.unity
+    guid: 80a7c61d57538584cabfb2b7a1136455
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_004/00415.unity
+    guid: f632a8ffb83f5e54c969099cd87c8677
   m_configObjects: {}
