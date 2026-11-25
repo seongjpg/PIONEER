@@ -30,6 +30,7 @@ namespace Pioneer.Objects
         private bool _savedIsBroken;
 
         public override bool IsSolid => !_isBroken;
+        public int RemainingHits => _isBroken ? 0 : Mathf.Max(0, _maxHits - _hitCount);
 
         private void Awake()
         {

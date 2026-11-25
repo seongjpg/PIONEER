@@ -40,8 +40,10 @@ public sealed class MapArt : MonoBehaviour
     private sealed class VisualChange
     {
         public Transform Model;
+        public BreakableWallVisual Wall;
         public Transform OffPart;
         public Transform OnPart;
+        public Transform WallSparks;
         public Transform SpawnedModel;
         public SpriteRenderer SpriteRenderer;
         public Sprite OriginalSprite;
@@ -243,9 +245,13 @@ public sealed class MapArt : MonoBehaviour
             change.Model.localRotation = Quaternion.AngleAxis(angles.z, Vector3.forward) *
                 Quaternion.Euler(angles.x, angles.y, 0) * change.Model.localRotation;
             change.SpawnedModel = binding.SpawnedModel;
-            if (!string.IsNullOrEmpty(binding.ModelPart))
+            if (item is BreakableWallObject && binding.ModelPart == "Durability_3")
+                change.Wall = BreakableWallVisual.Bind(change.Model);
+            if (change.Wall == null && !string.IsNullOrEmpty(binding.ModelPart))
             {
                 change.OffPart = change.Model.Find(binding.ModelPart);
+                if (item is LaserObject)
+                    change.WallSparks = change.OffPart.Find("Wall Sparks");
                 if (!string.IsNullOrEmpty(binding.ModelOnPart))
                 {
                     change.OnPart = change.Model.Find(binding.ModelOnPart);
@@ -318,8 +324,25 @@ public sealed class MapArt : MonoBehaviour
                 change.OnPart.gameObject.SetActive(isOn);
         }
 
-        if (item is BreakableWallObject wall && change.Model.gameObject.activeSelf != wall.IsSolid)
-            change.Model.gameObject.SetActive(wall.IsSolid);
+        var sparks = change.WallSparks;
+        if (sparks && item is LaserObject laser)
+        {
+            var contact = laser.BeamContactPoint;
+            if (contact is Vector3 point)
+            {
+                point.z = sparks.position.z; // Keep the spark height above the board.
+                if (sparks.position != point) sparks.position = point;
+            }
+            if (sparks.gameObject.activeSelf != contact.HasValue)
+                sparks.gameObject.SetActive(contact.HasValue);
+        }
+
+        if (item is BreakableWallObject wall)
+        {
+            if (change.Wall != null) change.Wall.Show(wall.RemainingHits);
+            else if (change.Model.gameObject.activeSelf != wall.IsSolid)
+                change.Model.gameObject.SetActive(wall.IsSolid);
+        }
         if (!change.SpawnedModel) return;
 
         if (item is LaserObject)

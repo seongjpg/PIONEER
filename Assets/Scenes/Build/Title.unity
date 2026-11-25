@@ -227,7 +227,7 @@ RectTransform:
   m_GameObject: {fileID: 97229940}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5962963, y: 0.5962963, z: 1}
+  m_LocalScale: {x: 0.27072704, y: 0.27072704, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1573967791}
@@ -236,7 +236,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1423.7888, y: 1080}
+  m_SizeDelta: {x: 1920, y: 1440.5654}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &97229942
 MonoBehaviour:
@@ -315,6 +315,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _referenceHeight: 1080
+  _referenceWidth: 1920
 --- !u!1 &104685806
 GameObject:
   m_ObjectHideFlags: 0
@@ -3727,7 +3728,7 @@ RectTransform:
   m_GameObject: {fileID: 1087846852}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.3611111, y: 0.3611111, z: 1}
+  m_LocalScale: {x: 0.27072704, y: 0.27072704, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 703463899}
@@ -3739,7 +3740,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1423.7888, y: 1080}
+  m_SizeDelta: {x: 1920, y: 1440.5654}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1087846854
 MonoBehaviour:
@@ -3761,7 +3762,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 6b047625c6e58b1498e2ab7e76fb4b86, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3819,6 +3820,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _referenceHeight: 1080
+  _referenceWidth: 1920
 --- !u!1 &1112203402
 GameObject:
   m_ObjectHideFlags: 0
@@ -5780,7 +5782,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC6D4\uB4DC \uC120\uD0DD"
+  m_text: World Select
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
