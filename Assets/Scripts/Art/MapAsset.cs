@@ -37,6 +37,12 @@ namespace Pioneer.Objects
 
         internal bool TryGetVisual(ObjectTile tile, out VisualBinding visual)
         {
+            return TryFindVisual(tile, out visual) ||
+                   (tile && tile.VisualSource && TryFindVisual(tile.VisualSource, out visual));
+        }
+
+        private bool TryFindVisual(ObjectTile tile, out VisualBinding visual)
+        {
             foreach (var binding in _visuals)
             {
                 if (binding.Tile != tile || (!binding.Model && !binding.Sprite)) continue;

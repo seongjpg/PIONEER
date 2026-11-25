@@ -12,12 +12,17 @@ namespace Pioneer.Objects
         public Collider2D _collider;
         public Sprite _onSprite;
         public Sprite _offSprite;
+        [Tooltip("ON이면 길이 열립니다.")]
         public bool _isOn;
+        [SerializeField, Tooltip("스위치가 OFF일 때 열리고 ON일 때 막힙니다.")]
+        private bool _reverse;
 
         private bool _savedIsOn;
 
         public bool IsOn => _isOn;
         public override bool IsSolid => !_isOn;
+
+        internal bool IsOnForSwitch(bool switchIsOn) => switchIsOn != _reverse;
 
         private ObjectSound _objectSound;
 
@@ -43,8 +48,8 @@ namespace Pioneer.Objects
 
         public override void ReceiveSignal(GridObject sender)
         {
-            if (sender is SwitchObject switchObject && switchObject.index == switchIndex) TrySetOn(switchObject.IsOn);
-            // sender가 SwitchObject면 상태 변경
+            if (sender is SwitchObject sw && sw.index == switchIndex)
+                TrySetOn(IsOnForSwitch(sw.IsOn));
         }
 
         // 런 시작 전 켜짐 여부를 저장한다
