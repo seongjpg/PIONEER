@@ -385,6 +385,8 @@ namespace Pioneer.Ball
         // Model의 사망을 받아 이동을 멈추고 사망 연출을 시작한다
         private void HandleDied()
         {
+            if (!_isRunning || _isDying) return;
+
             _isDying = true;
             _deathStepsRemaining = _deathEffectSteps;
             ClearPending();
@@ -394,6 +396,7 @@ namespace Pioneer.Ball
         // 사망 연출 스텝이 끝나면 Died를 알려 InGameManager가 정지하게 한다
         private void FinishDeath()
         {
+            _isRunning = false;
             _isDying = false;
             Died?.Invoke();
         }
@@ -401,6 +404,8 @@ namespace Pioneer.Ball
         // Model의 클리어를 받아 공을 멈추고 알린다
         private void HandleCleared()
         {
+            if (!_isRunning || _isDying) return;
+
             _isRunning = false;
             ClearPending();
             Cleared?.Invoke();
