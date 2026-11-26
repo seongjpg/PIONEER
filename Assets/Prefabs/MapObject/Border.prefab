@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _playFall: 1
+  _allowsProjectiles: 1
   _fallDistance: 5
   _fallDirection: {x: 0, y: 0, z: 1}
 --- !u!61 &3140497922466753397

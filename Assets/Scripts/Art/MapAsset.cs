@@ -20,6 +20,7 @@ namespace Pioneer.Objects
             public Vector3 ModelEulerOffset;
             public MaterialOverride ModelMaterial;
             public Sprite Sprite;
+            // For model bindings this renderer remains visible as an overlay.
             public string SpriteRendererPath;
             public float SpriteZ;
             public Transform SpawnedModel;
