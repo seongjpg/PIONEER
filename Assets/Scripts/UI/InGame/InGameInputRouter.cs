@@ -16,7 +16,7 @@ namespace Pioneer.UI
     public class InGameInputRouter : MonoBehaviour
     {
         // 한 번의 누름이 어떤 제스처로 판정되었는지 나타낸다
-        private enum Gesture { None, ListPending, ListDrag, MapPending, MapPan, ObjectDrag, Ignored, Pinch }
+        private enum Gesture { None, ListPending, ListDrag, MapPending, MapPan, ObjectDrag, BallSwipe, Ignored, Pinch }
 
         // 마우스 입력에 쓰는 가상 손가락 번호 (EventSystem 규약)
         private const int MousePointerId = -1;
@@ -31,8 +31,11 @@ namespace Pioneer.UI
         private float _lastPinchDistance;
         // 맵을 누른 위치가 선택된 오브젝트 위였는지 (움직이면 카메라 이동 대신 오브젝트 드래그)
         private bool _pressedOnObject;
+        // 맵을 누른 위치가 공 위였는지 (움직이면 카메라 이동 대신 공 방향 스와이프)
+        private bool _pressedOnBall;
         private Func<Vector2, bool> _listHitTest;
         private Func<Vector2, bool> _objectDragHitTest;
+        private Func<Vector2, bool> _ballHitTest;
 
         public event Action<Vector2> MapTapped;
         public event Action<Vector2> MapPanned;
@@ -43,6 +46,14 @@ namespace Pioneer.UI
         public event Action<Vector2> ObjectDragStarted;
         public event Action<Vector2> ObjectDragMoved;
         public event Action<Vector2> ObjectDragEnded;
+        // 공 위에서 시작한 스와이프를 뗐을 때 (누른 화면 좌표, 뗀 화면 좌표)
+        public event Action<Vector2, Vector2> BallSwiped;
+        // 공 위를 누른 순간 (누른 화면 좌표)
+        public event Action<Vector2> BallPressed;
+        // 공 스와이프 중 (누른 화면 좌표, 지금 화면 좌표)
+        public event Action<Vector2, Vector2> BallSwipeMoved;
+        // 공 스와이프가 놓이지 않고 끝남 (핀치, 입력 꺼짐)
+        public event Action BallSwipeCanceled;
         // UI 위에서 놓았거나 입력이 꺼져 드래그가 놓이지 않고 끝났을 때
         public event Action ListDragCanceled;
         public event Action ObjectDragCanceled;
@@ -115,6 +126,7 @@ namespace Pioneer.UI
         {
             if (_gesture == Gesture.ListDrag) ListDragCanceled?.Invoke();
             else if (_gesture == Gesture.ObjectDrag) ObjectDragCanceled?.Invoke();
+            else if (_gesture == Gesture.BallSwipe) BallSwipeCanceled?.Invoke();
         }
 
         // 터치가 버튼 등 UI 위에 있는지 반환한다
@@ -137,6 +149,12 @@ namespace Pioneer.UI
         public void SetObjectDragHitTest(Func<Vector2, bool> hitTest)
         {
             _objectDragHitTest = hitTest;
+        }
+
+        // 공 방향 스와이프를 시작할 수 있는 위치인지 판정할 함수를 정한다 (null이면 공 스와이프 없음)
+        public void SetBallHitTest(Func<Vector2, bool> hitTest)
+        {
+            _ballHitTest = hitTest;
         }
 
         // 화면 좌표가 오브젝트 목록의 슬롯 위인지 반환한다
@@ -208,6 +226,7 @@ namespace Pioneer.UI
             _startPosition = position;
             _lastPosition = position;
             _pressedOnObject = false;
+            _pressedOnBall = false;
 
             if (IsOverObjectList(position)) _gesture = Gesture.ListPending;
             else if (IsOverUI(fingerId)) _gesture = Gesture.Ignored;
@@ -215,6 +234,8 @@ namespace Pioneer.UI
             {
                 _gesture = Gesture.MapPending;
                 _pressedOnObject = IsOverDraggableObject(position);
+                _pressedOnBall = !_pressedOnObject && _ballHitTest != null && _ballHitTest(position);
+                if (_pressedOnBall) BallPressed?.Invoke(position);
             }
         }
 
@@ -245,6 +266,11 @@ namespace Pioneer.UI
                         ObjectDragStarted?.Invoke(_startPosition);
                         ObjectDragMoved?.Invoke(position);
                     }
+                    else if (_pressedOnBall)
+                    {
+                        _gesture = Gesture.BallSwipe;
+                        BallSwipeMoved?.Invoke(_startPosition, position);
+                    }
                     else
                     {
                         _gesture = Gesture.MapPan;
@@ -256,6 +282,9 @@ namespace Pioneer.UI
                     break;
                 case Gesture.ObjectDrag:
                     if (delta != Vector2.zero) ObjectDragMoved?.Invoke(position);
+                    break;
+                case Gesture.BallSwipe:
+                    if (delta != Vector2.zero) BallSwipeMoved?.Invoke(_startPosition, position);
                     break;
             }
 
@@ -277,6 +306,9 @@ namespace Pioneer.UI
                 case Gesture.ObjectDrag:
                     if (!IsOverUI(fingerId)) ObjectDragEnded?.Invoke(position);
                     else ObjectDragCanceled?.Invoke();
+                    break;
+                case Gesture.BallSwipe:
+                    BallSwiped?.Invoke(_startPosition, position);
                     break;
             }
 

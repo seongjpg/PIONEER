@@ -7,6 +7,13 @@
 //       그 밖의 맵 드래그는 카메라 이동이라 선택을 유지한다.
 //       삭제는 DeleteSelected(삭제 아이콘) 또는 놓은 오브젝트 더블탭(_doubleTapSeconds 안에 같은 칸 두 번)으로 한다.
 //       회전은 RotateSelected(회전 아이콘)로 하고 선택을 유지한다.
+//       이동 버튼(UI)을 끌어서도 옮긴다: BeginSelectionMove → UpdateSelectionMove → EndSelectionMove.
+//       이동 버튼으로 옮길 때는 맵 드래그와 달리 선택을 유지하고, 끄는 동안 아이콘 위치(앵커)도 옮겨 갈 칸을 따라간다 (사용자 결정).
+//       잡은 지점과 칸 가운데의 차이(_moveGrabOffset)를 빼서, 손가락이 이동 버튼을 잡은 채로 칸이 따라오게 한다.
+//       이동 버튼을 탭하면 탭 이동 모드(IsTapMoveArmed)가 켜지고, 다음 맵 탭 칸으로 옮긴 뒤 선택을 그 칸으로 옮긴다.
+//       편집 중에는 지금 출발 방향 화살표가 늘 보인다. 공을 누르거나 탭하면 화살표 4개가 뜬다(IsChoosingDirection).
+//       누른 채 끌면 미는 방향 화살표가 강조되고(HoverDirection), 떼면 그 방향으로 정한다. 탭으로 연 화살표는 공을 다시 탭하면 닫힌다.
+//       화살표가 열려 있으면 공 중심 기준 X자로 나눈 네 영역 중 커서가 있는 쪽을 강조하고, 그 영역을 탭하면 그 방향으로 정한다.
 using System;
 using Pioneer.Objects;
 using UnityEngine;
@@ -27,6 +34,20 @@ namespace Pioneer.UI
         private PlaceableTile _draggingTile;
         private Vector3Int? _selectedCell;
         private bool _isMovingSelection;
+        // 이동 버튼(UI)을 끄는 손가락의 화면 좌표. 맵에서 바로 끄는 경우는 null이고 입력 라우터의 위치를 쓴다
+        private Vector2? _selectionMovePointer;
+        // 이동 버튼을 잡은 맵 위치 - 선택된 칸 가운데 (월드 좌표)
+        private Vector3 _moveGrabOffset;
+        // 이동 버튼을 탭해 다음 맵 탭을 기다리는 중인지
+        private bool _isTapMoveArmed;
+        // 공을 탭하거나 눌러 방향 화살표 4개를 띄운 상태인지
+        private bool _isChoosingDirection;
+        // 이번 누름으로 화살표를 열었는지 (그대로 떼면 탭이라도 닫지 않는다)
+        private bool _ballPressOpened;
+        // 공 스와이프 중 미리 보여 줄 방향
+        private Vector2Int? _swipePreview;
+        // 화살표가 열려 있을 때 커서가 가리키는 방향
+        private Vector2Int? _hoverPreview;
         private bool _isEditable;
         // 더블탭 판정: 마지막으로 탭한 놓은 오브젝트의 칸과 시각
         private Vector3Int? _lastPlacedTapCell;
@@ -41,6 +62,22 @@ namespace Pioneer.UI
         public Vector3Int? SelectedCell => _selectedCell;
         // 선택된 오브젝트를 끌어서 옮기는 중인지
         public bool IsMovingSelection => _isMovingSelection;
+        // 이동 버튼(UI)을 끌어서 옮기는 중인지 (이때는 아이콘이 옮겨 갈 칸을 따라간다)
+        public bool IsMovingByHandle => _isMovingSelection && _selectionMovePointer.HasValue;
+        // 이동 버튼 탭으로 옮길 칸을 기다리는 중인지 (이동 아이콘 강조 표시)
+        public bool IsTapMoveArmed => _isTapMoveArmed && _isEditable && _selectedCell.HasValue;
+        // 공 방향 화살표를 띄울지
+        public bool IsChoosingDirection => _isChoosingDirection && _isEditable && _map != null;
+
+        // 아이콘을 붙일 칸: 이동 버튼을 끄는 중이면 옮겨 갈 칸, 아니면 선택된 칸
+        private Vector3Int? ActionCell
+        {
+            get
+            {
+                if (IsMovingByHandle && TryGetSelectionMovePointer(out Vector2 screen)) return ScreenToCell(screen);
+                return _selectedCell;
+            }
+        }
 
         // 배치 모드: 편집 중이고 목록 오브젝트를 골랐거나 끌고 있거나, 맵의 놓은 오브젝트를 골랐거나 옮기는 중 (명세 3.6, 그리드 표시 조건)
         // 놓은 오브젝트를 고른 상태도 처음 배치할 때처럼 그리드와 미리보기가 커서를 따라온다 (사용자 결정)
@@ -80,7 +117,7 @@ namespace Pioneer.UI
             if (!_isEditable || _map == null || !_selectedCell.HasValue) return false;
 
             MapGrid grid = _map.MapGrid;
-            Vector3Int cell = _selectedCell.Value;
+            Vector3Int cell = ActionCell.Value;
             Vector3 bottomLeft = grid.CellToWorld(cell);
             Vector3 topLeft = grid.CellToWorld(cell + Vector3Int.up);
             leftScreen = _cameraController.WorldToScreen((bottomLeft + topLeft) * 0.5f);
@@ -91,14 +128,151 @@ namespace Pioneer.UI
         public bool CanRotateSelected => _isEditable && _map != null && _selectedCell.HasValue
             && _map.GetObjectAt(_selectedCell.Value) is IRotatable rotatable && rotatable.CanRotate;
 
-        // 선택된 칸의 위쪽 변 가운데를 화면 좌표로 구한다 (회전 아이콘 위치)
+        // 선택된 칸의 오른쪽 변 가운데를 화면 좌표로 구한다 (회전 아이콘 위치)
+        public bool TryGetSelectionRightAnchor(out Vector2 rightScreen)
+        {
+            rightScreen = default;
+            if (!_isEditable || _map == null || !_selectedCell.HasValue) return false;
+
+            MapGrid grid = _map.MapGrid;
+            Vector3Int cell = ActionCell.Value;
+            Vector3 bottomRight = grid.CellToWorld(cell + Vector3Int.right);
+            Vector3 topRight = grid.CellToWorld(cell + new Vector3Int(1, 1, 0));
+            rightScreen = _cameraController.WorldToScreen((bottomRight + topRight) * 0.5f);
+            return true;
+        }
+
+        // 이동 버튼 끌기 시작: 맵에서 고른 오브젝트를 옮기는 중으로 두고, 잡은 지점과 칸 가운데의 차이를 기억한다
+        public bool BeginSelectionMove(Vector2 screenPosition)
+        {
+            if (!_isEditable || _map == null || !_selectedCell.HasValue) return false;
+
+            _isMovingSelection = true;
+            _moveGrabOffset = _cameraController.ScreenToWorld(screenPosition) - CellCenterWorld(_selectedCell.Value);
+            _selectionMovePointer = screenPosition;
+            return true;
+        }
+
+        // 이동 버튼을 끄는 중인 화면 좌표를 기억한다 (미리보기와 아이콘 위치)
+        public void UpdateSelectionMove(Vector2 screenPosition)
+        {
+            if (_isMovingSelection) _selectionMovePointer = screenPosition;
+        }
+
+        // 이동 버튼 놓음: 취소가 아니면 옮겨 갈 칸으로 옮기고 선택을 그 칸으로 옮긴다 (못 옮기면 원래 칸 선택 유지)
+        public void EndSelectionMove(Vector2 screenPosition, bool canceled)
+        {
+            if (!_isMovingSelection) return;
+
+            Vector2 target = GrabbedToCellScreen(screenPosition);
+            _isMovingSelection = false;
+            _selectionMovePointer = null;
+            if (canceled || !_selectedCell.HasValue) return;
+
+            _isTapMoveArmed = false;
+            Vector3Int toCell = ScreenToCell(target);
+            if (toCell != _selectedCell.Value && Execute(new MoveCommand(_selectedCell.Value, toCell))) SetPlacedSelection(toCell);
+        }
+
+        // 이동 버튼 탭: 탭 이동 모드를 켜거나 끈다
+        public void ToggleTapMove()
+        {
+            _isTapMoveArmed = _isEditable && _selectedCell.HasValue && !_isTapMoveArmed;
+        }
+
+        // 공 방향 화살표 탭: 그 방향으로 정하고 화살표를 닫는다
+        public bool SetBallDirection(Vector2Int direction)
+        {
+            _isChoosingDirection = false;
+            return Execute(new SetDirectionCommand(_inGameManager, direction));
+        }
+
+        // 지금 출발 방향 (선택 완료 화살표)
+        public Vector2Int CurrentDirection => _inGameManager.StartDirection;
+        // 고르려는 방향 (선택 예정 화살표): 공 스와이프 중이면 미는 방향, 화살표가 열려 있으면 커서가 있는 영역
+        public Vector2Int? HoverDirection => _swipePreview ?? _hoverPreview;
+
+        // 화살표가 열려 있을 때 커서(손가락) 위치로 고르려는 방향을 갱신한다. 공 칸 위거나 위치가 없으면 비운다
+        public void UpdateDirectionHover(Vector2 screenPosition, bool hasPointer)
+        {
+            _hoverPreview = null;
+            if (!IsChoosingDirection || !hasPointer || _map.MapGrid.IsSpawnCell(ScreenToCell(screenPosition))) return;
+            if (TryGetDirectionFromBall(screenPosition, out Vector2Int direction)) _hoverPreview = direction;
+        }
+
+        // 공 중심에서 화면 좌표까지를 X자로 나눈 네 영역 중 어느 방향인지 구한다
+        private bool TryGetDirectionFromBall(Vector2 screenPosition, out Vector2Int direction)
+        {
+            Vector3 ballWorld = _inGameManager != null && _inGameManager.Ball != null
+                ? _inGameManager.Ball.transform.position
+                : CellCenterWorld(_map.MapGrid.SpawnCell);
+            return TryGetSwipeDirection(_cameraController.WorldToScreen(ballWorld), screenPosition, out direction);
+        }
+
+        // 공 칸 네 변의 가운데를 화면 좌표로 구한다 (방향 화살표 위치). 편집 중에는 항상 (지금 방향 화살표는 늘 보인다)
+        public bool TryGetBallArrowAnchors(out Vector2 up, out Vector2 down, out Vector2 left, out Vector2 right)
+        {
+            up = down = left = right = default;
+            if (!_isEditable || _map == null) return false;
+
+            Vector3Int cell = _map.MapGrid.SpawnCell;
+            Vector2 floorUp = EdgeScreen(cell, Vector3Int.up, new Vector3Int(1, 1, 0));
+            Vector2 floorDown = EdgeScreen(cell, Vector3Int.zero, Vector3Int.right);
+            Vector2 floorLeft = EdgeScreen(cell, Vector3Int.zero, Vector3Int.up);
+            Vector2 floorRight = EdgeScreen(cell, Vector3Int.right, new Vector3Int(1, 1, 0));
+
+            // 공은 바닥보다 떠 있어 원근 때문에 칸 가운데와 어긋나 보인다.
+            // 칸의 화면 크기 절반만 바닥에서 재고, 네 화살표는 공이 보이는 중심에서 위아래·좌우로 같은 거리에 둔다
+            Vector2 center = (floorUp + floorDown + floorLeft + floorRight) * 0.25f;
+            if (_inGameManager != null && _inGameManager.Ball != null)
+            {
+                center = _cameraController.WorldToScreen(_inGameManager.Ball.transform.position);
+            }
+            float halfWidth = Mathf.Abs(floorRight.x - floorLeft.x) * 0.5f;
+            float halfHeight = Mathf.Abs(floorUp.y - floorDown.y) * 0.5f;
+            up = center + new Vector2(0f, halfHeight);
+            down = center - new Vector2(0f, halfHeight);
+            left = center - new Vector2(halfWidth, 0f);
+            right = center + new Vector2(halfWidth, 0f);
+            return true;
+        }
+
+        // 칸의 두 모서리(cell + a, cell + b) 가운데를 화면 좌표로 바꾼다
+        private Vector2 EdgeScreen(Vector3Int cell, Vector3Int a, Vector3Int b)
+        {
+            MapGrid grid = _map.MapGrid;
+            return _cameraController.WorldToScreen((grid.CellToWorld(cell + a) + grid.CellToWorld(cell + b)) * 0.5f);
+        }
+
+        // 이동 버튼을 끄는 중이면 옮겨 갈 칸 가운데의 화면 좌표를 준다 (UI 끌기라 입력 라우터에는 위치가 없다)
+        public bool TryGetSelectionMovePointer(out Vector2 screenPosition)
+        {
+            bool moving = _isMovingSelection && _selectionMovePointer.HasValue;
+            screenPosition = moving ? GrabbedToCellScreen(_selectionMovePointer.Value) : default;
+            return moving;
+        }
+
+        // 이동 버튼을 잡은 손가락 위치를, 잡은 차이만큼 되돌려 칸 가운데가 올 화면 좌표로 바꾼다
+        private Vector2 GrabbedToCellScreen(Vector2 screenPosition)
+        {
+            return _cameraController.WorldToScreen(_cameraController.ScreenToWorld(screenPosition) - _moveGrabOffset);
+        }
+
+        // 칸 가운데의 월드 좌표
+        private Vector3 CellCenterWorld(Vector3Int cell)
+        {
+            MapGrid grid = _map.MapGrid;
+            return (grid.CellToWorld(cell) + grid.CellToWorld(cell + new Vector3Int(1, 1, 0))) * 0.5f;
+        }
+
+        // 선택된 칸의 위쪽 변 가운데를 화면 좌표로 구한다 (이동 아이콘 위치)
         public bool TryGetSelectionTopAnchor(out Vector2 topScreen)
         {
             topScreen = default;
             if (!_isEditable || _map == null || !_selectedCell.HasValue) return false;
 
             MapGrid grid = _map.MapGrid;
-            Vector3Int cell = _selectedCell.Value;
+            Vector3Int cell = ActionCell.Value;
             Vector3 topLeft = grid.CellToWorld(cell + Vector3Int.up);
             Vector3 topRight = grid.CellToWorld(cell + new Vector3Int(1, 1, 0));
             topScreen = _cameraController.WorldToScreen((topLeft + topRight) * 0.5f);
@@ -122,6 +296,11 @@ namespace Pioneer.UI
             _inputRouter.ListDragEnded += HandleListDragEnded;
             _inputRouter.ListDragCanceled += HandleListDragCanceled;
             _inputRouter.SetObjectDragHitTest(IsOverPlacedObject);
+            _inputRouter.BallSwiped += HandleBallSwiped;
+            _inputRouter.BallPressed += HandleBallPressed;
+            _inputRouter.BallSwipeMoved += HandleBallSwipeMoved;
+            _inputRouter.BallSwipeCanceled += HandleBallSwipeCanceled;
+            _inputRouter.SetBallHitTest(IsOverBall);
         }
 
         // 입력 이벤트 구독 해제
@@ -134,6 +313,11 @@ namespace Pioneer.UI
             _inputRouter.ListDragEnded -= HandleListDragEnded;
             _inputRouter.ListDragCanceled -= HandleListDragCanceled;
             _inputRouter.SetObjectDragHitTest(null);
+            _inputRouter.BallSwiped -= HandleBallSwiped;
+            _inputRouter.BallPressed -= HandleBallPressed;
+            _inputRouter.BallSwipeMoved -= HandleBallSwipeMoved;
+            _inputRouter.BallSwipeCanceled -= HandleBallSwipeCanceled;
+            _inputRouter.SetBallHitTest(null);
         }
 
         // 배치 대상 맵을 바꾸고 진행 중인 선택·드래그를 비운다
@@ -162,10 +346,15 @@ namespace Pioneer.UI
             SelectionChanged?.Invoke(_selectedTile);
         }
 
-        // 맵에서 고른 배치 오브젝트 선택을 푼다
+        // 맵에서 고른 배치 오브젝트 선택과 공 방향 화살표를 푼다 (다른 기능을 쓰면 불린다)
         public void ClearPlacedSelection()
         {
+            _isChoosingDirection = false;
+            _swipePreview = null;
+            _hoverPreview = null;
+            _isTapMoveArmed = false;
             _isMovingSelection = false;
+            _selectionMovePointer = null;
             SetPlacedSelection(null);
         }
 
@@ -210,6 +399,19 @@ namespace Pioneer.UI
             if (!_isEditable || _map == null) return;
 
             Vector3Int cell = ScreenToCell(screenPosition);
+            // 방향 화살표는 맵을 탭하면 닫힌다 (공을 다시 탭해도 닫힌다)
+            bool wasChoosingDirection = _isChoosingDirection;
+            _isChoosingDirection = false;
+
+            // 화살표가 열려 있으면 공 밖 어디를 탭해도 그 영역(X자로 나눈 네 방향)의 방향으로 정한다
+            if (wasChoosingDirection && !_map.MapGrid.IsSpawnCell(cell))
+            {
+                bool found = TryGetDirectionFromBall(screenPosition, out Vector2Int direction);
+                ClearPlacedSelection();
+                _ballPressOpened = false;
+                if (found) Execute(new SetDirectionCommand(_inGameManager, direction));
+                return;
+            }
 
             // 놓은 오브젝트를 빠르게 두 번 탭하면 걷어서 목록으로 돌려보낸다
             if (IsDoubleTap(cell))
@@ -221,14 +423,19 @@ namespace Pioneer.UI
 
             if (_map.MapGrid.IsSpawnCell(cell))
             {
+                // 이번 누름으로 연 화살표는 그대로 두고, 이미 열려 있던 화살표는 닫는다
+                bool keepOpen = _ballPressOpened || !wasChoosingDirection;
                 ClearPlacedSelection();
-                Execute(new SetDirectionCommand(_inGameManager));
+                _isChoosingDirection = keepOpen;
+                _ballPressOpened = false;
                 return;
             }
+            _ballPressOpened = false;
 
             if (_selectedCell.HasValue)
             {
-                HandleTapWhileSelected(cell);
+                if (_isTapMoveArmed) HandleTapMove(cell);
+                else HandleTapWhileSelected(cell);
                 return;
             }
 
@@ -255,6 +462,16 @@ namespace Pioneer.UI
             else if (_map.IsPlacedByPlayer(cell)) SelectPlaced(cell);
             else if (_map.MapGrid.CanPlace(cell)) MoveSelection(cell);
             else ClearPlacedSelection();
+        }
+
+        // 탭 이동 모드의 맵 탭: 놓을 수 있는 칸 = 옮기고 그 칸 선택, 다른 배치 오브젝트 = 선택 변경, 그 밖 = 모드만 끔 (선택 유지)
+        private void HandleTapMove(Vector3Int cell)
+        {
+            _isTapMoveArmed = false;
+            Vector3Int fromCell = _selectedCell.Value;
+            if (cell == fromCell) return;
+            if (_map.IsPlacedByPlayer(cell)) SelectPlaced(cell);
+            else if (_map.MapGrid.CanPlace(cell) && Execute(new MoveCommand(fromCell, cell))) SetPlacedSelection(cell);
         }
 
         // 맵의 배치 오브젝트를 고른다 (목록 선택은 푼다)
@@ -286,6 +503,7 @@ namespace Pioneer.UI
         {
             if (_selectedCell == cell) return;
 
+            _isTapMoveArmed = false;
             _selectedCell = cell;
             PlacedSelectionChanged?.Invoke(cell);
         }
@@ -296,9 +514,71 @@ namespace Pioneer.UI
             return _isEditable && _map != null && _map.IsPlacedByPlayer(ScreenToCell(screenPosition));
         }
 
+        // 입력 라우터의 공 스와이프 판정: 편집 중 공(스폰 칸) 위에서 누른 경우
+        private bool IsOverBall(Vector2 screenPosition)
+        {
+            return _isEditable && _map != null && _map.MapGrid.IsSpawnCell(ScreenToCell(screenPosition));
+        }
+
+        // 공을 누름: 바로 화살표 4개를 띄운다 (이미 떠 있으면 그대로)
+        private void HandleBallPressed(Vector2 screenPosition)
+        {
+            if (!_isEditable || _map == null) return;
+            _ballPressOpened = !_isChoosingDirection;
+            if (_isChoosingDirection) return;
+            ClearPlacedSelection();
+            _isChoosingDirection = true;
+        }
+
+        // 공 스와이프 중: 미는 방향 화살표를 강조한다
+        private void HandleBallSwipeMoved(Vector2 startScreen, Vector2 currentScreen)
+        {
+            if (!_isEditable || _map == null) return;
+            if (TryGetSwipeDirection(startScreen, currentScreen, out Vector2Int direction)) _swipePreview = direction;
+        }
+
+        // 공 스와이프가 놓이지 않고 끝남: 미리보기와 화살표를 닫는다
+        private void HandleBallSwipeCanceled()
+        {
+            _swipePreview = null;
+            _isChoosingDirection = false;
+            _ballPressOpened = false;
+        }
+
+        // 공 스와이프를 뗌: 그 방향으로 정하고 화살표를 닫는다
+        private void HandleBallSwiped(Vector2 startScreen, Vector2 endScreen)
+        {
+            _ballPressOpened = false;
+            if (!_isEditable || _map == null) return;
+            bool found = TryGetSwipeDirection(startScreen, endScreen, out Vector2Int direction);
+            ClearPlacedSelection();
+            if (found) Execute(new SetDirectionCommand(_inGameManager, direction));
+        }
+
+        // 누른 곳에서 지금 곳까지를 맵 격자 축으로 나눠 더 크게 움직인 축의 방향을 구한다
+        private bool TryGetSwipeDirection(Vector2 startScreen, Vector2 endScreen, out Vector2Int direction)
+        {
+            direction = default;
+            MapGrid grid = _map.MapGrid;
+            Vector3Int spawn = grid.SpawnCell;
+            Vector3 origin = grid.CellToWorld(spawn);
+            Vector3 xAxis = (grid.CellToWorld(spawn + Vector3Int.right) - origin).normalized;
+            Vector3 yAxis = (grid.CellToWorld(spawn + Vector3Int.up) - origin).normalized;
+            Vector3 delta = _cameraController.ScreenToWorld(endScreen) - _cameraController.ScreenToWorld(startScreen);
+            float x = Vector3.Dot(delta, xAxis);
+            float y = Vector3.Dot(delta, yAxis);
+            if (Mathf.Approximately(x, 0f) && Mathf.Approximately(y, 0f)) return false;
+
+            direction = Mathf.Abs(x) >= Mathf.Abs(y)
+                ? (x > 0f ? Vector2Int.right : Vector2Int.left)
+                : (y > 0f ? Vector2Int.up : Vector2Int.down);
+            return true;
+        }
+
         // 놓은 오브젝트 드래그 시작: 선택되지 않은 오브젝트면 먼저 고른 뒤 옮긴다
         private void HandleObjectDragStarted(Vector2 screenPosition)
         {
+            _isChoosingDirection = false;
             _isMovingSelection = false;
             if (!IsOverPlacedObject(screenPosition)) return;
 

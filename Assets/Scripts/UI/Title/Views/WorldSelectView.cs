@@ -1,5 +1,7 @@
-﻿// 역할: 월드 선택 화면 v3 (명세 4장). 카드 한 장을 화살표로 넘기고(끝에서 반대쪽으로), 열린 카드를 탭하면 공을 내보낸 뒤 알린다.
-// 의존: WorldCardView, UITween, CanvasGroup (입력을 이벤트로 TitleUIController에 알린다)
+﻿// 역할: 월드 선택 화면 v3 (명세 4장). 카드 한 장을 화면 좌우 탭이나 가로 스와이프로 넘기고(끝에서 반대쪽으로), 열린 카드를 탭하면 공을 내보낸 뒤 알린다.
+// 의존: WorldCardView, UITween, CanvasGroup, EventSystem (입력을 이벤트로 TitleUIController에 알린다)
+// 입력: 화면 폭의 왼쪽 1/3 탭 = 이전, 오른쪽 1/3 탭 = 다음, 왼쪽으로 스와이프 = 다음, 오른쪽 = 이전 (사용자 결정 2026-11-14, 화살표 대신).
+//       탭과 스와이프는 이 화면의 배경 Image가 받은 이벤트가 이 컴포넌트까지 올라와서 처리된다. 화살표 버튼 칸은 비워도 된다.
 // 비고: 카드 수와 내용(번호, 열림)은 Controller가 BuildCards·SetCard로 준다. 카드 오브젝트는 두 장만 만들어 번갈아 쓴다.
 //       넘김: 0.3초 ease-out, 나가는 카드는 화면 폭만큼 밀려 나가고 들어오는 카드는 반대쪽 화면 밖에서 들어온다(명세 4.4).
 //       넘기는 도중 다시 누르면 진행 중인 넘김을 끝 상태로 보낸 뒤 다음 넘김을 시작한다.
@@ -9,13 +11,14 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Pioneer.UI
 {
     // 월드 선택 View
     [RequireComponent(typeof(CanvasGroup))]
-    public class WorldSelectView : MonoBehaviour
+    public class WorldSelectView : MonoBehaviour, IPointerClickHandler, IDragHandler, IEndDragHandler
     {
         // 카드 한 장의 표시 내용
         private struct CardData
@@ -25,6 +28,8 @@ namespace Pioneer.UI
         }
 
         [SerializeField] private Button _backButton;
+        // 오른쪽 위 톱니 버튼 (설정 창 열기). 비어 있어도 된다
+        [SerializeField] private Button _settingsButton;
         [SerializeField] private Button _prevButton;
         [SerializeField] private Button _nextButton;
         [SerializeField] private RectTransform _cardRoot;
@@ -42,8 +47,13 @@ namespace Pioneer.UI
         [SerializeField] private float _ballExitDuration = 0.4f;
         [SerializeField] private float _ballExitMargin = 48f;
 
+        [Header("넘기기 입력")]
+        [SerializeField, Range(0.1f, 0.5f), Tooltip("화면 폭에서 왼쪽·오른쪽 탭 영역이 차지하는 비율")] private float _sideTapRatio = 1f / 3f;
+        [SerializeField, Tooltip("넘기기로 인정할 가로 스와이프 거리 (Canvas 단위)")] private float _swipeDistance = 60f;
+
         private readonly List<CardData> _data = new List<CardData>();
         private CanvasGroup _canvasGroup;
+        private Canvas _rootCanvas;
         private RectTransform _canvasRect;
         private WorldCardView _currentCard;
         private WorldCardView _spareCard;
@@ -55,6 +65,7 @@ namespace Pioneer.UI
 
         public event Action<int> WorldSelected;
         public event Action BackClicked;
+        public event Action SettingsClicked;
 
         public int CurrentWorld => _currentWorld;
 
@@ -63,7 +74,11 @@ namespace Pioneer.UI
         {
             _canvasGroup = GetComponent<CanvasGroup>();
             Canvas canvas = GetComponentInParent<Canvas>();
-            if (canvas != null) _canvasRect = (RectTransform)canvas.rootCanvas.transform;
+            if (canvas != null)
+            {
+                _rootCanvas = canvas.rootCanvas;
+                _canvasRect = (RectTransform)_rootCanvas.transform;
+            }
             if (_ball != null) _ballHome = _ball.anchoredPosition;
 
             _currentCard = CreateCard();
@@ -71,8 +86,36 @@ namespace Pioneer.UI
             if (_spareCard != null) _spareCard.gameObject.SetActive(false);
 
             _backButton.onClick.AddListener(() => BackClicked?.Invoke());
-            _prevButton.onClick.AddListener(() => Slide(-1));
-            _nextButton.onClick.AddListener(() => Slide(1));
+            // 화살표는 없어도 된다 (화면 좌우 탭과 스와이프로 넘긴다)
+            if (_settingsButton != null) _settingsButton.onClick.AddListener(() => SettingsClicked?.Invoke());
+            if (_prevButton != null) _prevButton.onClick.AddListener(() => Slide(-1));
+            if (_nextButton != null) _nextButton.onClick.AddListener(() => Slide(1));
+        }
+
+        // 화면 왼쪽·오른쪽 영역 탭: 이전·다음 월드 (가운데는 카드 버튼이 먼저 받는다)
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.dragging || Screen.width <= 0) return;
+
+            float x = eventData.position.x / Screen.width;
+            if (x < _sideTapRatio) Slide(-1);
+            else if (x > 1f - _sideTapRatio) Slide(1);
+        }
+
+        // 끌기를 받기 위해 필요하다 (위치는 놓을 때 계산한다)
+        public void OnDrag(PointerEventData eventData)
+        {
+        }
+
+        // 스와이프: 가로로 충분히 끌었으면 왼쪽으로 민 경우 다음, 오른쪽이면 이전 월드
+        public void OnEndDrag(PointerEventData eventData)
+        {
+            Vector2 delta = eventData.position - eventData.pressPosition;
+            float scale = _rootCanvas != null && _rootCanvas.scaleFactor > 0f ? _rootCanvas.scaleFactor : 1f;
+            float dx = delta.x / scale;
+            if (Mathf.Abs(dx) < _swipeDistance || Mathf.Abs(delta.x) <= Mathf.Abs(delta.y)) return;
+
+            Slide(dx < 0f ? 1 : -1);
         }
 
         // 월드 수만큼 카드 내용 칸을 준비한다
