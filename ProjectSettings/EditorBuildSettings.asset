@@ -70,10 +70,13 @@ EditorBuildSettings:
     guid: ca2ee43321f509a4ead8cadf583b754a
   - enabled: 1
     path: Assets/Scenes/Build/World/W_005/00502.unity
-    guid: 3b8ffcd6bd6699e43857ffa467eeb6a4
+    guid: bd8b78dc8f349134882b9a3dc1fcb02a
+  - enabled: 1
+    path: Assets/Scenes/Build/World/W_005/00502.unity
+    guid: bd8b78dc8f349134882b9a3dc1fcb02a
   - enabled: 1
     path: Assets/Scenes/Build/World/W_005/00503.unity
-    guid: bd8b78dc8f349134882b9a3dc1fcb02a
+    guid: a5c026122b624c6438f50449fd5f27b6
   - enabled: 1
     path: Assets/Scenes/Build/World/W_005/00504.unity
     guid: b7fc0c36bb6612c4d8df1aff29edc8a8
@@ -82,7 +85,7 @@ EditorBuildSettings:
     guid: 097a64cd28fa2b748988fe440536384e
   - enabled: 1
     path: Assets/Scenes/Build/World/W_005/00506.unity
-    guid: a5c026122b624c6438f50449fd5f27b6
+    guid: a2da3e682709206499df0781ceb798a8
   - enabled: 1
     path: Assets/Scenes/Build/World/W_005/00507.unity
     guid: 376d0e40d2ba73a4d8b7eb2fc3836693
