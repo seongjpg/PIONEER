@@ -4,6 +4,8 @@
 //       월드 선택은 시작하기로 들어오면 마지막으로 플레이한 월드, 맵 선택에서 돌아오면 들어갔던 월드를 보여 준다.
 //       전환(명세 6장): 월드 → 맵은 공 퇴장 후 맵 선택 페이드 인, 맵 → 월드는 맵 선택 페이드 아웃, 인게임 → 맵 선택은 바로 표시.
 //       맵 선택 화면은 월드 선택 화면보다 위(뒤 형제)에 있어야 페이드가 보인다.
+//       타이틀 → 월드 선택은 원형 전환(IrisTransitionView)으로 넘어간다. 비어 있으면 바로 바꾼다.
+//       뒤로가기 키(안드로이드, 에디터는 Esc): 설정 창 닫기 > 맵 선택 → 월드 선택 → 타이틀 → 게임 종료. 전환 중에는 무시한다.
 using Pioneer.Data;
 using UnityEngine;
 
@@ -12,26 +14,36 @@ namespace Pioneer.UI
     // Title 씬 단일 Controller
     public class TitleUIController : MonoBehaviour
     {
+        // 지금 보이는 화면 (뒤로가기 키 처리용)
+        private enum TitleScreen
+        {
+            Title,
+            WorldSelect,
+            MapSelect,
+        }
+
         [SerializeField] private TitleView _titleView;
         [SerializeField] private SettingsView _settingsView;
         [SerializeField] private WorldSelectView _worldSelectView;
         [SerializeField] private MapSelectView _mapSelectView;
+        [SerializeField] private IrisTransitionView _iris;
 
         private TitleModel _model;
         private GameManager _gameManager;
+        private TitleScreen _screen;
+        private bool _settingsOpen;
 
         // View 이벤트 구독
         private void OnEnable()
         {
             _titleView.StartClicked += HandleStartClicked;
-            _titleView.SettingsClicked += HandleSettingsClicked;
-            _titleView.QuitClicked += HandleQuitClicked;
             _settingsView.CloseClicked += HandleSettingsClosed;
             _settingsView.Volume.MasterVolumeChanged += HandleMasterVolumeChanged;
             _settingsView.Volume.SfxVolumeChanged += HandleSfxVolumeChanged;
             _settingsView.Volume.BgmVolumeChanged += HandleBgmVolumeChanged;
             _worldSelectView.WorldSelected += HandleWorldSelected;
             _worldSelectView.BackClicked += HandleBackToTitle;
+            _worldSelectView.SettingsClicked += HandleSettingsClicked;
             _mapSelectView.MapSelected += HandleMapSelected;
             _mapSelectView.BackClicked += HandleBackToWorld;
         }
@@ -40,14 +52,13 @@ namespace Pioneer.UI
         private void OnDisable()
         {
             _titleView.StartClicked -= HandleStartClicked;
-            _titleView.SettingsClicked -= HandleSettingsClicked;
-            _titleView.QuitClicked -= HandleQuitClicked;
             _settingsView.CloseClicked -= HandleSettingsClosed;
             _settingsView.Volume.MasterVolumeChanged -= HandleMasterVolumeChanged;
             _settingsView.Volume.SfxVolumeChanged -= HandleSfxVolumeChanged;
             _settingsView.Volume.BgmVolumeChanged -= HandleBgmVolumeChanged;
             _worldSelectView.WorldSelected -= HandleWorldSelected;
             _worldSelectView.BackClicked -= HandleBackToTitle;
+            _worldSelectView.SettingsClicked -= HandleSettingsClicked;
             _mapSelectView.MapSelected -= HandleMapSelected;
             _mapSelectView.BackClicked -= HandleBackToWorld;
         }
@@ -77,9 +88,22 @@ namespace Pioneer.UI
             }
         }
 
+        // 뒤로가기 키 처리
+        private void Update()
+        {
+            if (_model == null || !Input.GetKeyDown(KeyCode.Escape)) return;
+            if (_iris != null && _iris.IsPlaying) return;
+
+            if (_settingsOpen) HandleSettingsClosed();
+            else if (_screen == TitleScreen.MapSelect) HandleBackToWorld();
+            else if (_screen == TitleScreen.WorldSelect) HandleBackToTitle();
+            else HandleQuitClicked();
+        }
+
         // 타이틀 화면만 표시한다
         private void ShowTitle()
         {
+            _screen = TitleScreen.Title;
             _titleView.SetVisible(true);
             _worldSelectView.SetVisible(false);
             _mapSelectView.SetVisible(false);
@@ -88,6 +112,7 @@ namespace Pioneer.UI
         // 월드 선택 화면을 갱신해 해당 월드 카드로 표시한다
         private void ShowWorldSelect(int worldIndex)
         {
+            _screen = TitleScreen.WorldSelect;
             RefreshWorldSelect(worldIndex);
             _titleView.SetVisible(false);
             _worldSelectView.SetVisible(true);
@@ -109,6 +134,7 @@ namespace Pioneer.UI
         // 해당 월드의 맵 선택 화면을 바로 표시한다 (인게임에서 돌아올 때)
         private void ShowMapSelect(int worldIndex)
         {
+            _screen = TitleScreen.MapSelect;
             RefreshMapSelect(worldIndex);
             _titleView.SetVisible(false);
             _worldSelectView.SetVisible(false);
@@ -129,18 +155,21 @@ namespace Pioneer.UI
             }
         }
 
-        // 시작하기 버튼 처리: 마지막으로 플레이한 월드를 보여 준다
+        // 타이틀 탭 처리: 원형 전환으로 화면을 덮은 뒤 마지막으로 플레이한 월드를 보여 준다
         private void HandleStartClicked()
         {
-            ShowWorldSelect(_model.GetInitialWorld());
+            if (_model == null) return;
+            int world = _model.GetInitialWorld();
+            if (_iris == null || !_iris.Play(() => ShowWorldSelect(world))) ShowWorldSelect(world);
         }
 
-        // 설정 열기 처리: 현재 볼륨을 표시하고 창을 연다
+        // 설정 열기 처리 (월드 선택의 톱니 버튼): 현재 볼륨을 표시하고 창을 연다
         private void HandleSettingsClicked()
         {
             SettingsData settings = _gameManager.Settings;
             if (settings != null) _settingsView.Volume.SetVolumes(settings.MasterVolume, settings.SfxVolume, settings.BgmVolume);
             _settingsView.SetVisible(true);
+            _settingsOpen = true;
         }
 
         // 게임 종료 처리
@@ -154,6 +183,7 @@ namespace Pioneer.UI
         {
             _gameManager.SavePendingSettings();
             _settingsView.SetVisible(false);
+            _settingsOpen = false;
         }
 
         // 마스터 볼륨 변경 처리
@@ -178,6 +208,7 @@ namespace Pioneer.UI
         private void HandleWorldSelected(int worldIndex)
         {
             if (!_model.IsWorldUnlocked(worldIndex)) return;
+            _screen = TitleScreen.MapSelect;
             RefreshMapSelect(worldIndex);
             _mapSelectView.FadeIn(() => _worldSelectView.SetVisible(false));
         }
@@ -200,6 +231,7 @@ namespace Pioneer.UI
         private void HandleBackToWorld()
         {
             int world = _model.SelectedWorld >= 0 ? _model.SelectedWorld : _model.GetInitialWorld();
+            _screen = TitleScreen.WorldSelect;
             RefreshWorldSelect(world);
             _titleView.SetVisible(false);
             _worldSelectView.SetVisible(true);
