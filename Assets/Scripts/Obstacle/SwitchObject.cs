@@ -33,6 +33,14 @@ namespace Pioneer.Objects
             SendSignal();
         }
 
+        public override void ReceiveSignal(GridObject sender)
+        {
+            if (!(sender is SwitchObject other) || other.index != index) return;
+
+            _isOn = other.IsOn;
+            RefreshVisual();
+        }
+
         // 런 시작 전 켜짐 여부를 저장한다
         public override void SaveRunState()
         {

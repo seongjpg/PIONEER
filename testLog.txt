@@ -1,0 +1,239 @@
+﻿Pioneer 맵 검증 로그
+시작 2026-11-27 17:12:41 / 끝 2026-11-27 17:14:17
+설정: 시뮬레이터 (런 한도 2000000회, 물리 재검증 무작위 100개, 시드 12345), 물리 탐색 런 한도 20000회, 이동 상한 2000칸, 가속 ×100, 결정성 10회, 두 번째 정답에서 멈춤 예, 인게임 use case 예, UI use case 예
+판정 기준: 정답(클리어 + 놓은 배치 오브젝트가 모두 실제로 상호작용)이 정확히 1개면 통과, 0개 또는 2개 이상이면 불통과.
+          출발 방향이 다르면 다른 정답으로 센다. 일부 오브젝트만 써도 정답이다. 쓰이지 않은 오브젝트가 있는 배치는 정답에서 뺀다.
+
+==== 요약 ====
+[불통과 (정답 2개 이상)] 00512 — 정답 2개, 런 71644회, use case 통과 44 / 불통과 4 / 기타 1, 63초
+[UI] Title — use case 통과 30 / 불통과 1 / 기타 1
+
+==== 맵: 00512 (Assets/Scenes/Build/World/W_005/00512.unity) ====
+판정: 불통과 (정답 2개 이상) — 탐색 중 정답 2개를 찾아 멈춤 (실제로는 더 있을 수 있음) (물리 재검증 103개 모두 일치)
+탐색: 시뮬레이터, 끝까지 하지 못함, 실행한 배치 경우 71644개, 22.2초
+물리 재검증: 103개 (정답 2개 + 무작위 100개 요청, 시드 12345), 불일치 0개
+시뮬레이터가 실행한 모든 경우: C:\Users\SeongJ\Documents\GitHub\PIONEER\Library\MapValidator\result_000_sim_cases.txt
+스폰 칸: (-7,4)
+배치 오브젝트: Reflector90 ×1, Reflector90Back ×2, pWall ×1, RotateReflectorBack ×1
+
+정답 (2개):
+  [정답] #31671 출발 아래 | Reflector90Back@(1,-12), Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), Reflector90@(10,-4), pWall@(1,5) | 물리 확인
+  [정답] #31774 출발 아래 | Reflector90Back@(1,-12), Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), Reflector90@(10,-4), pWall@(1,6) | 물리 확인
+
+시뮬레이터 참고:
+  접촉 여유 거리 0.01 (Physics2D.Distance로 7개 측정)
+
+근접 실패 (별을 많이 모은 순, 20개):
+  [근접 실패] #30103 출발 아래 | Reflector90Back@(-7,-4), Reflector90@(1,-4) | 사망 | 별 2 | 이동 26.8칸
+  [근접 실패] #30810 출발 아래 | Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4) | 사망 | 별 2 | 이동 26.8칸
+  [근접 실패] #67095 출발 오른쪽 | Reflector90@(13,-12), Reflector90Back@(13,-4) | 사망 | 별 2 | 이동 34.4칸
+  [근접 실패] #70009 출발 오른쪽 | RotateReflectorBack@(13,-12), Reflector90Back@(13,-4) | 사망 | 별 2 | 이동 34.4칸
+  [근접 실패] #30207 출발 아래 | Reflector90Back@(-7,-4), Reflector90@(1,-4), Reflector90Back@(1,5) | 사망 | 별 2 | 이동 26.8칸
+  [근접 실패] #30214 출발 아래 | Reflector90Back@(-7,-4), Reflector90@(1,-4), RotateReflectorBack@(1,5) | 사망 | 별 2 | 이동 26.8칸
+  [근접 실패] #30220 출발 아래 | Reflector90Back@(-7,-4), Reflector90@(1,-4), pWall@(1,5) | 사망 | 별 2 | 이동 51.4칸
+  [근접 실패] #30227 출발 아래 | Reflector90Back@(-7,-4), Reflector90@(1,-4), Reflector90Back@(1,6) | 사망 | 별 2 | 이동 26.8칸
+  [근접 실패] #30228 출발 아래 | Reflector90Back@(-7,-4), Reflector90@(1,-4), RotateReflectorBack@(1,6) | 사망 | 별 2 | 이동 26.8칸
+  [근접 실패] #30229 출발 아래 | Reflector90Back@(-7,-4), Reflector90@(1,-4), pWall@(1,6) | 사망 | 별 2 | 이동 53.1칸
+  [근접 실패] #30572 출발 아래 | Reflector90@(1,-12), Reflector90Back@(-7,-4), Reflector90Back@(1,-4) | 사망 | 별 2 | 이동 49.7칸
+  [근접 실패] #30675 출발 아래 | RotateReflectorBack@(1,-12), Reflector90Back@(-7,-4), Reflector90Back@(1,-4) | 사망 | 별 2 | 이동 49.7칸
+  [근접 실패] #31548 출발 아래 | Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), Reflector90@(1,5) | 사망 | 별 2 | 이동 26.8칸
+  [근접 실패] #31565 출발 아래 | Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), Reflector90Back@(1,5) | 사망 | 별 2 | 이동 26.8칸
+  [근접 실패] #31582 출발 아래 | Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), pWall@(1,5) | 미종료 | 별 2 | 이동 52.4칸 | 같은 상태 반복·맵 밖 이탈로 미종료 판단
+  [근접 실패] #31683 출발 아래 | Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), Reflector90@(1,6) | 사망 | 별 2 | 이동 26.8칸
+  [근접 실패] #31684 출발 아래 | Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), Reflector90Back@(1,6) | 사망 | 별 2 | 이동 26.8칸
+  [근접 실패] #31685 출발 아래 | Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), pWall@(1,6) | 미종료 | 별 2 | 이동 54.1칸 | 같은 상태 반복·맵 밖 이탈로 미종료 판단
+  [근접 실패] #35087 출발 왼쪽 | Reflector90@(13,-12), Reflector90Back@(13,-4), pWall@(-8,4) | 사망 | 별 2 | 이동 35.0칸
+  [근접 실패] #35621 출발 왼쪽 | RotateReflectorBack@(13,-12), Reflector90Back@(13,-4), pWall@(-8,4) | 사망 | 별 2 | 이동 35.0칸
+
+Use case 검사 (통과 44 / 불통과 4 / 기타 1):
+  [통과] 인게임 / 오브젝트 선택 / 오브젝트 목록 서랍 펼치기
+  [통과] 인게임 / 오브젝트 선택 / 인벤토리 슬롯 수만큼 목록 표시 — 인벤토리 슬롯 4개, 목록 4개
+  [통과] 인게임 / 오브젝트 선택 / 목록 탭 시 선택 표시 — 선택된 오브젝트: Reflector90
+  [통과] 인게임 / 그리드 배치 / 탭-탭으로 빈 칸에 배치 — 칸 (-11,-14)
+  [통과] 인게임 / 그리드 배치 / 배치하면 개수 1 차감 — 1 → 0
+  [통과] 인게임 / 그리드 배치 / NFR: 터치 후 100ms 이내 반영 — 3.9ms (탭 처리 시점부터 오브젝트 생성까지)
+  [통과] 인게임 / 그리드 배치 / 시작 칸에는 배치 불가 — 스폰 칸 (-7,4)
+  [통과] 인게임 / 런 실행 / 스폰 칸 탭으로 출발 방향 90° 회전 — 아래 → 왼쪽 (기대 왼쪽)
+  [통과] 인게임 / 런 실행 / 스폰 칸 4번 탭하면 처음 방향으로 돌아옴 — 현재 아래
+  [통과] 인게임 / 그리드 배치 / 이미 오브젝트가 있는 칸에는 배치 불가 — 칸 (-15,-14)
+  [통과] 인게임 / 그리드 배치 / 맵 밖 칸에는 배치 불가 — 칸 (-16,-4)
+  [건너뜀] 인게임 / 그리드 배치 / 드래그 앤 드롭으로 빈 칸에 배치 — 이 오브젝트의 수량이 1개라 남은 수량이 없습니다.
+  [통과] 인게임 / 오브젝트 선택 / 남은 개수가 0이면 선택 불가(비활성 표시)
+  [통과] 인게임 / 그리드 배치 / 남은 개수가 0이면 배치 거부
+  [불통과] 인게임 / 배치 취소 / 배치된 오브젝트를 탭하면 제거 — 칸 (-11,-14)
+  [불통과] 인게임 / 배치 취소 / 제거하면 개수 1 복구 — 0 → 0
+  [통과] 인게임 / 전체 초기화 / 초기화 버튼 탭 시 모든 배치 제거
+  [통과] 인게임 / 전체 초기화 / 초기화 후 개수가 맵 시작 값과 일치 — Reflector90 1/1  Reflector90Back 2/2  pWall 1/1  RotateReflectorBack 1/1
+  [통과] 인게임 / 런 실행 / 런 탭 시 공 출발(실행 상태) — 상태: RunState, 공 실행 중: True
+  [통과] 인게임 / 런 실행 / 고른 방향으로 출발 — 출발 방향 아래, 공 방향 아래
+  [통과] 인게임 / 런 실행 / 런 중 편집 잠금(초기화 버튼 비활성)
+  [통과] 인게임 / 일시정지 / 일시정지 탭 시 UI 표시
+  [불통과] 인게임 / 일시정지 / 공 이동 정지(10 스텝 동안 위치 그대로)
+  [통과] 인게임 / 일시정지 / 입력 비활성
+  [통과] 인게임 / 재개 / X 탭 시 UI 닫고 이전 상태로 복귀
+  [불통과] 인게임 / 재개 / NFR: 재개 후 공 위치가 멈춘 순간과 동일
+  [통과] 인게임 / 재개 / NFR: 재개 후 같은 속도로 계속 이동
+  [통과] 인게임 / 런 정지 / 정지 탭 시 편집 상태로 — 상태: EditState
+  [통과] 인게임 / 런 정지 / 공이 스폰 위치로 복귀
+  [통과] 인게임 / 런 정지 / 배치는 유지 — 칸 (-11,-14)
+  [통과] 인게임 / 런 정지 / 맵 상태가 런 이전으로 복원(Memento)
+  [통과] 인게임 / 런 정지 / NFR: 정지 직후 바로 배치 수정 가능
+  [통과] 인게임 / 맵 이동 / 맵 드래그로 카메라 이동
+  [통과] 인게임 / 맵 이동 / 맵 경계 밖으로 나가지 않음 — 화면 중앙 (-15.00, -14.00, 0.00), 맵 (-15.00, -14.00, 0.00)~(16.00, 7.00, 0.00)
+  [통과] 인게임 / 맵 확대 / 스프레드 시 확대 — 11.00 → 7.33
+  [통과] 인게임 / 맵 확대 / 확대 기준점이 손가락 사이에서 벗어나지 않음 — 기준점 이동 0.000
+  [통과] 인게임 / 맵 확대 / 최대 줌에서 멈춤 — 크기 4.400, 기대 4.400
+  [통과] 인게임 / 맵 축소 / 핀치 시 축소하고 최소 줌에서 멈춤 — 크기 13.200, 기대 13.200
+  [통과] 인게임 / 맵 축소 / NFR: 화면비와 관계없이 최소 줌에서 맵 전체가 보임 — 맞춤 크기에서 네 꼭짓점 보임: True, 최소 줌 배율 1.20 (1 이상이어야 함), 화면비 1.78
+  [통과] 인게임 / 런 실행 / NFR: 같은 배치 10회 런 결과 100% 일치 — 경우 #31671 (아래, Reflector90Back@(1,-12), Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), Reflector90@(10,-4), pWall@(1,5)): 10/10회 일치, 결과 클리어
+  [통과] 검증기 / 가속 실행 / 가속 실행과 실제 속도 실행의 결과 일치 — 경우 #31671: 실제 속도 결과 클리어
+  [통과] 인게임 / 런 실행 / NFR: 같은 배치 10회 런 결과 100% 일치 — 경우 #31774 (아래, Reflector90Back@(1,-12), Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), Reflector90@(10,-4), pWall@(1,6)): 10/10회 일치, 결과 클리어
+  [통과] 인게임 / 클리어 판정 / NFR: 별 3개를 얻지 않으면 클리어되지 않음(탐색한 모든 런) — 탐색 런 103개 중 별 3개 미만 클리어 0개
+  [통과] 인게임 / 실패 판정 / 사망 오브젝트·맵 밖에 닿으면 사망 후 정지 — 경우 #32414 (왼쪽, RotateReflectorBack@(-8,3), Reflector90@(-8,4))
+  [통과] 인게임 / 실패 판정 / 사망 후 편집 상태로 복귀하고 배치 유지
+  [통과] 인게임 / 실패 판정 / NFR: 사망 즉시 스폰 위치로 복귀 — 복귀까지 7ms
+  [통과] 인게임 / 클리어 판정 / 별 3개 획득 시 클리어 화면 표시 — 정답 #31671 (아래, Reflector90Back@(1,-12), Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), Reflector90@(10,-4), pWall@(1,5)), 별 3개
+  [통과] 인게임 / 클리어 판정 / 다음 맵이 있을 때만 '다음 맵' 버튼 표시 — 다음 맵 있음: True, 버튼 표시: True (지정 씬 밖의 맵을 열지 않도록 누르지는 않음)
+  [통과] 인게임 / 클리어 판정 / 클리어 창의 나가기 버튼 (GameManager 없이 실행: 편집 상태로 복귀)
+
+물리 재검증한 경우 (103개)  * 표시는 쓰이지 않은(상호작용 없는) 배치 오브젝트
+  [정답] #31671 출발 아래 | Reflector90Back@(1,-12), Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), Reflector90@(10,-4), pWall@(1,5) | 클리어 | 별 3 | 이동 74.6칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #31774 출발 아래 | Reflector90Back@(1,-12), Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), Reflector90@(10,-4), pWall@(1,6) | 클리어 | 별 3 | 이동 76.3칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [무작위] #474 출발 아래 | Reflector90Back@(8,-9), Reflector90Back@(-8,3), RotateReflectorBack@(-7,3), Reflector90@(-8,4), pWall@(2,4) | 사망 | 별 1 | 이동 46.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #692 출발 아래 | Reflector90@(-7,0), Reflector90Back@(-8,3), RotateReflectorBack@(-7,3), pWall@(-8,4) | 사망 | 별 0 | 이동 13.1칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #861 출발 아래 | Reflector90Back@(8,-11), Reflector90Back@(-8,3), RotateReflectorBack@(-7,3), pWall@(-8,4) | 사망 | 별 0 | 이동 28.1칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #931 출발 아래 | Reflector90Back@(-7,-8), Reflector90Back@(-8,3), RotateReflectorBack@(-7,3), Reflector90@(-8,5), pWall@(-6,5) | 사망 | 별 0 | 이동 42.9칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #2371 출발 아래 | RotateReflectorBack@(-8,1), Reflector90@(-7,1) | 사망 | 별 0 | 이동 10.7칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #2812 출발 아래 | Reflector90Back@(-7,1), pWall@(-6,1), Reflector90@(-6,4), RotateReflectorBack@(-7,5), Reflector90Back@(-6,5) | 사망 | 별 0 | 이동 13.1칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #3394 출발 아래 | pWall@(8,-12), Reflector90Back@(-8,-4), Reflector90Back@(-7,-4), Reflector90@(-8,1), RotateReflectorBack@(-7,1) | 사망 | 별 0 | 이동 80.8칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #4472 출발 아래 | Reflector90Back@(-7,-9), Reflector90@(-3,-9), Reflector90Back@(-3,-5), pWall@(-8,1), RotateReflectorBack@(-7,1) | 사망 | 별 0 | 이동 23.1칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #5184 출발 아래 | Reflector90Back@(-8,-1), pWall@(-6,-1), RotateReflectorBack@(-8,0), Reflector90@(-7,0) | 사망 | 별 0 | 이동 15.1칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #5186 출발 아래 | Reflector90Back@(-8,-1), pWall@(-6,-1), Reflector90Back@(-10,0), RotateReflectorBack@(-8,0), Reflector90@(-7,0) | 사망 | 별 0 | 이동 13.0칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #5733 출발 아래 | Reflector90Back@(-11,-4), pWall@(-2,-4), Reflector90Back@(-13,0), RotateReflectorBack@(-11,0), Reflector90@(-7,0) | 사망 | 별 0 | 이동 36.1칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #6438 출발 아래 | pWall@(8,-7), Reflector90Back@(-8,-1), Reflector90Back@(-7,-1), Reflector90@(-8,0), RotateReflectorBack@(-7,0) | 사망 | 별 0 | 이동 38.5칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #7631 출발 아래 | Reflector90Back@(8,-8), Reflector90@(11,-8), Reflector90Back@(-8,0), RotateReflectorBack@(-7,0), pWall@(-8,1) | 사망 | 별 0 | 이동 26.0칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #7705 출발 아래 | Reflector90Back@(-8,-3), Reflector90@(-7,-3), pWall@(-8,0), RotateReflectorBack@(-7,0), Reflector90Back@(-5,0) | 사망 | 별 0 | 이동 19.6칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #8983 출발 아래 | Reflector90Back@(-7,-8), Reflector90Back@(4,-8), pWall@(-9,0), RotateReflectorBack@(-7,0) | 사망 | 별 0 | 이동 27.1칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #9519 출발 아래 | Reflector90@(8,-10), pWall@(-9,0), RotateReflectorBack@(-7,0) | 사망 | 별 0 | 이동 26.0칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #11132 출발 아래 | Reflector90Back@(8,-5), Reflector90Back@(-11,-1), pWall@(-10,-1), Reflector90@(-11,0), RotateReflectorBack@(-7,0) | 사망 | 별 0 | 이동 29.9칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #11802 출발 아래 | Reflector90Back@(-11,-4), Reflector90Back@(-7,-3), pWall@(-6,-3), Reflector90@(-11,0), RotateReflectorBack@(-7,0) | 사망 | 별 0 | 이동 59.6칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #11972 출발 아래 | Reflector90Back@(-7,-8), Reflector90Back@(14,-8), pWall@(-11,-4), Reflector90@(-11,0), RotateReflectorBack@(-7,0) | 사망 | 별 0 | 이동 49.3칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #12335 출발 아래 | Reflector90Back@(-11,-7), pWall@(-6,-7), Reflector90Back@(8,-5), Reflector90@(-11,0), RotateReflectorBack@(-7,0) | 사망 | 별 0 | 이동 49.8칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #13009 출발 아래 | Reflector90Back@(-7,-11), Reflector90Back@(-11,-8), pWall@(14,-8), Reflector90@(-11,0), RotateReflectorBack@(-7,0) | 사망 | 별 0 | 이동 89.2칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #13468 출발 아래 | pWall@(-11,-11), Reflector90Back@(8,-10), Reflector90Back@(9,-10), Reflector90@(-11,0), RotateReflectorBack@(-7,0) | 사망 | 별 0 | 이동 54.6칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #15204 출발 아래 | Reflector90Back@(-7,-4), Reflector90Back@(-12,-1), pWall@(-11,-1), Reflector90@(-12,0), RotateReflectorBack@(-7,0) | 사망 | 별 0 | 이동 49.4칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #16350 출발 아래 | Reflector90Back@(7,-6), Reflector90@(8,-6), pWall@(-12,0), RotateReflectorBack@(-7,0), Reflector90Back@(-6,0) | 사망 | 별 0 | 이동 63.1칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #17942 출발 아래 | Reflector90Back@(-2,-8), Reflector90@(8,-8), pWall@(-13,0), RotateReflectorBack@(-7,0) | 사망 | 별 0 | 이동 42.0칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #18053 출발 아래 | Reflector90Back@(7,-9), Reflector90@(8,-9), Reflector90Back@(7,-4), pWall@(-13,0), RotateReflectorBack@(-7,0) | 사망 | 별 0 | 이동 65.0칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #18453 출발 아래 | Reflector90Back@(-8,-1), Reflector90@(-7,-1), RotateReflectorBack@(-8,0) | 사망 | 별 0 | 이동 10.7칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #18701 출발 아래 | Reflector90Back@(-7,-1), Reflector90@(-6,-1), RotateReflectorBack@(-8,1), Reflector90Back@(-6,1) | 사망 | 별 0 | 이동 16.7칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #18919 출발 아래 | pWall@(8,-12), Reflector90Back@(-8,-3), Reflector90Back@(-7,-3), Reflector90@(-8,-1), RotateReflectorBack@(-7,-1) | 사망 | 별 0 | 이동 48.5칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #19717 출발 아래 | Reflector90@(8,-5), Reflector90Back@(-8,-1), RotateReflectorBack@(-7,-1), pWall@(-10,0), Reflector90Back@(-8,0) | 사망 | 별 0 | 이동 27.7칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #20157 출발 아래 | Reflector90Back@(4,-9), Reflector90@(8,-9), Reflector90Back@(-8,-1), RotateReflectorBack@(-7,-1), pWall@(-8,1) | 사망 | 별 0 | 이동 31.8칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #20390 출발 아래 | Reflector90Back@(-7,-8), Reflector90Back@(-6,-8), pWall@(-8,-1), RotateReflectorBack@(-7,-1) | 사망 | 별 0 | 이동 15.3칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #20530 출발 아래 | Reflector90Back@(-7,-8), Reflector90@(10,-8), Reflector90Back@(10,-5), pWall@(-8,-1), RotateReflectorBack@(-7,-1) | 사망 | 별 0 | 이동 39.1칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #20583 출발 아래 | Reflector90Back@(-7,-9), Reflector90@(-6,-9), pWall@(-8,-1), RotateReflectorBack@(-7,-1) | 사망 | 별 0 | 이동 21.2칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #21705 출발 아래 | Reflector90Back@(8,-13), Reflector90Back@(-8,-4), pWall@(-4,-4), Reflector90@(-8,-2), RotateReflectorBack@(-7,-2) | 사망 | 별 0 | 이동 40.0칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #22225 출발 아래 | Reflector90Back@(-7,-4), Reflector90@(2,-4), Reflector90Back@(-8,-2), RotateReflectorBack@(-7,-2), pWall@(-8,-1) | 사망 | 별 0 | 이동 21.1칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #22560 출발 아래 | Reflector90Back@(-7,-4), Reflector90@(-1,-4), Reflector90Back@(-8,-2), RotateReflectorBack@(-7,-2), pWall@(-8,0) | 사망 | 별 0 | 이동 18.9칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #22763 출발 아래 | Reflector90Back@(-7,-4), Reflector90@(-1,-4), Reflector90Back@(-8,-2), RotateReflectorBack@(-7,-2), pWall@(-8,1) | 사망 | 별 0 | 이동 21.0칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #22943 출발 아래 | Reflector90Back@(-11,-4), Reflector90@(-7,-4), Reflector90Back@(-11,-2), pWall@(-8,-2), RotateReflectorBack@(-7,-2) | 사망 | 별 0 | 이동 15.1칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #23768 출발 아래 | Reflector90Back@(5,-12), Reflector90@(8,-12), Reflector90Back@(5,-6), pWall@(-8,-2), RotateReflectorBack@(-7,-2) | 사망 | 별 0 | 이동 34.0칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #24619 출발 아래 | Reflector90@(-9,-8), RotateReflectorBack@(-6,-8), Reflector90Back@(-7,-3), Reflector90Back@(-6,-3) | 사망 | 별 0 | 이동 16.6칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #27353 출발 아래 | Reflector90Back@(-8,-4), Reflector90@(-7,-4), pWall@(-8,0), RotateReflectorBack@(-7,6) | 사망 | 별 0 | 이동 27.2칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #28473 출발 아래 | pWall@(-10,-8), RotateReflectorBack@(-6,-8), Reflector90Back@(-7,-4), Reflector90Back@(-6,-4) | 사망 | 별 0 | 이동 21.4칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #30162 출발 아래 | Reflector90Back@(-7,-4), Reflector90@(1,-4), pWall@(0,1), Reflector90Back@(1,1) | 사망 | 별 1 | 이동 45.2칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #30511 출발 아래 | pWall@(-11,-8), RotateReflectorBack@(1,-8), Reflector90Back@(-7,-4), Reflector90Back@(1,-4) | 미종료 | 별 0 | 이동 51.7칸 | 물리: 미종료, 별 0 → 일치 | 같은 상태 반복·맵 밖 이탈로 미종료 판단
+  [무작위] #30824 출발 아래 | Reflector90Back@(1,-11), Reflector90Back@(-7,-4), RotateReflectorBack@(1,-4), Reflector90@(1,-3), pWall@(2,-3) | 사망 | 별 0 | 이동 33.7칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #32374 출발 왼쪽 | Reflector90Back@(-8,3), pWall@(-6,3), Reflector90@(-8,4), Reflector90Back@(3,4) | 사망 | 별 1 | 이동 17.0칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #35174 출발 왼쪽 | Reflector90Back@(-10,-13), RotateReflectorBack@(-10,-12), Reflector90@(13,-12), Reflector90Back@(13,-4), pWall@(-8,4) | 사망 | 별 1 | 이동 32.8칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #35267 출발 왼쪽 | Reflector90@(13,-12), RotateReflectorBack@(13,0), Reflector90Back@(15,0), pWall@(-8,4) | 사망 | 별 1 | 이동 30.1칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #36682 출발 왼쪽 | Reflector90@(13,-12), Reflector90Back@(10,-8), Reflector90Back@(13,-8), RotateReflectorBack@(0,-4), pWall@(-9,4) | 사망 | 별 1 | 이동 258.8칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #37986 출발 위 | pWall@(11,-12), Reflector90Back@(-6,4), Reflector90@(-7,5), Reflector90Back@(-6,5) | 사망 | 별 1 | 이동 53.1칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #38200 출발 위 | RotateReflectorBack@(5,-12), Reflector90Back@(-7,-4), pWall@(-6,4), Reflector90@(-7,5), Reflector90Back@(-6,5) | 사망 | 별 0 | 이동 100.3칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #39464 출발 위 | Reflector90Back@(-11,-8), RotateReflectorBack@(-7,-8), Reflector90Back@(-11,1), Reflector90@(-7,5), pWall@(-6,5) | 사망 | 별 0 | 이동 30.2칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #40061 출발 위 | Reflector90Back@(8,-12), Reflector90Back@(6,-1), RotateReflectorBack@(10,-1), Reflector90@(-7,5), pWall@(-6,5) | 사망 | 별 0 | 이동 100.8칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #40586 출발 위 | RotateReflectorBack@(13,-12), Reflector90Back@(-8,4), Reflector90@(-8,5), Reflector90Back@(-7,5), pWall@(13,6) | 사망 | 별 1 | 이동 55.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #40846 출발 위 | Reflector90Back@(6,-8), RotateReflectorBack@(8,-8), pWall@(-8,4), Reflector90@(-8,5), Reflector90Back@(-7,5) | 사망 | 별 0 | 이동 27.9칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #41432 출발 위 | Reflector90Back@(-13,0), Reflector90@(-7,0), RotateReflectorBack@(-13,1), pWall@(-8,5), Reflector90Back@(-7,5) | 사망 | 별 0 | 이동 17.2칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #42014 출발 위 | RotateReflectorBack@(-10,-12), Reflector90Back@(-7,-4), Reflector90@(10,-4), pWall@(-8,5), Reflector90Back@(-7,5) | 사망 | 별 0 | 이동 186.0칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #42936 출발 위 | Reflector90Back@(7,-9), RotateReflectorBack@(7,-6), Reflector90@(8,-6), pWall@(-8,5), Reflector90Back@(-7,5) | 사망 | 별 0 | 이동 27.9칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #43581 출발 위 | Reflector90Back@(0,-9), Reflector90@(0,-8), RotateReflectorBack@(8,-8), pWall@(-8,5), Reflector90Back@(-7,5) | 사망 | 별 0 | 이동 34.0칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #44970 출발 위 | Reflector90Back@(-11,-2), RotateReflectorBack@(-11,0), Reflector90@(-7,0), pWall@(-7,5) | 사망 | 별 0 | 이동 11.3칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #45584 출발 위 | Reflector90Back@(-8,-4), Reflector90Back@(1,-4), Reflector90@(-8,-3), RotateReflectorBack@(-7,-3), pWall@(-7,5) | 미종료 | 별 0 | 이동 31.7칸 | 물리: 미종료, 별 0 → 일치 | 같은 상태 반복·맵 밖 이탈로 미종료 판단
+  [무작위] #45841 출발 위 | Reflector90@(-4,-5), RotateReflectorBack@(-3,-5), Reflector90Back@(-7,-4), Reflector90Back@(-3,-4), pWall@(-7,5) | 사망 | 별 0 | 이동 15.2칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #46723 출발 위 | Reflector90@(-4,-12), RotateReflectorBack@(-4,-8), Reflector90Back@(6,-8), Reflector90Back@(-7,-4), pWall@(-7,5) | 사망 | 별 0 | 이동 80.9칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #47258 출발 위 | Reflector90@(5,-12), RotateReflectorBack@(-1,-8), Reflector90Back@(5,-8), Reflector90Back@(-7,-4), pWall@(-7,5) | 사망 | 별 0 | 이동 84.8칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #47362 출발 위 | Reflector90Back@(5,-12), Reflector90Back@(-7,-4), pWall@(-7,5) | 미종료 | 별 0 | 이동 79.5칸 | 물리: 미종료, 별 0 → 일치 | 같은 상태 반복·맵 밖 이탈로 미종료 판단
+  [무작위] #48781 출발 위 | Reflector90Back@(-7,-4), RotateReflectorBack@(5,-1), Reflector90@(10,-1), pWall@(-7,5) | 미종료 | 별 0 | 이동 192.2칸 | 물리: 미종료, 별 0 → 일치 | 같은 상태 반복·맵 밖 이탈로 미종료 판단
+  [무작위] #48932 출발 위 | Reflector90Back@(-7,-4), RotateReflectorBack@(5,-3), Reflector90@(10,-3), pWall@(-7,5) | 미종료 | 별 0 | 이동 192.1칸 | 물리: 미종료, 별 0 → 일치 | 같은 상태 반복·맵 밖 이탈로 미종료 판단
+  [무작위] #49127 출발 위 | RotateReflectorBack@(-7,-6), Reflector90Back@(8,-5), Reflector90@(10,-5), Reflector90Back@(-7,-4), pWall@(-7,5) | 사망 | 별 0 | 이동 185.4칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #49148 출발 위 | Reflector90Back@(7,-5), Reflector90@(10,-5), Reflector90Back@(-7,-4), RotateReflectorBack@(7,0), pWall@(-7,5) | 사망 | 별 0 | 이동 184.6칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #49271 출발 위 | Reflector90Back@(9,-8), RotateReflectorBack@(9,-6), Reflector90@(10,-6), Reflector90Back@(-7,-4), pWall@(-7,5) | 사망 | 별 0 | 이동 185.5칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #49642 출발 위 | Reflector90Back@(-3,-8), Reflector90@(10,-8), RotateReflectorBack@(-3,-7), Reflector90Back@(-7,-4), pWall@(-7,5) | 사망 | 별 0 | 이동 193.5칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #50261 출발 위 | Reflector90Back@(-12,-5), Reflector90Back@(-10,-5), Reflector90@(-12,-4), RotateReflectorBack@(-7,-4), pWall@(-7,5) | 사망 | 별 0 | 이동 17.3칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #51312 출발 위 | Reflector90Back@(-11,-8), Reflector90@(-7,-8), RotateReflectorBack@(-11,0), Reflector90Back@(-6,0), pWall@(-7,5) | 사망 | 별 0 | 이동 31.3칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #51927 출발 위 | Reflector90Back@(-7,-8), RotateReflectorBack@(1,-8), pWall@(-7,5), Reflector90@(0,5), Reflector90Back@(1,5) | 사망 | 별 2 | 이동 37.2칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #52241 출발 위 | Reflector90Back@(5,-13), Reflector90Back@(-7,-8), RotateReflectorBack@(5,-8), Reflector90@(7,-8), pWall@(-7,5) | 사망 | 별 0 | 이동 64.2칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #53256 출발 위 | Reflector90Back@(-7,-8), Reflector90@(10,-8), Reflector90Back@(-2,-4), RotateReflectorBack@(5,4), pWall@(-7,5) | 사망 | 별 0 | 이동 175.8칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #53554 출발 위 | Reflector90Back@(-7,-8), RotateReflectorBack@(10,-8), Reflector90@(10,-4), Reflector90Back@(14,-4), pWall@(-7,5) | 사망 | 별 0 | 이동 39.3칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #54156 출발 위 | Reflector90Back@(-7,-9), RotateReflectorBack@(-6,-9), Reflector90@(-6,-8), Reflector90Back@(10,-8), pWall@(-7,5) | 사망 | 별 0 | 이동 33.3칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #55802 출발 위 | Reflector90Back@(8,-13), Reflector90Back@(7,-12), Reflector90@(7,-5), RotateReflectorBack@(8,-5), pWall@(-7,5) | 사망 | 별 0 | 이동 52.0칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #56126 출발 오른쪽 | Reflector90@(-6,4), RotateReflectorBack@(-8,5), Reflector90Back@(-6,5) | 사망 | 별 0 | 이동 6.7칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #56283 출발 오른쪽 | pWall@(8,-9), Reflector90Back@(-8,3), RotateReflectorBack@(-7,3), Reflector90@(-6,3), Reflector90Back@(-6,4) | 사망 | 별 0 | 이동 44.6칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #58303 출발 오른쪽 | Reflector90Back@(-8,3), pWall@(-3,3), RotateReflectorBack@(-8,4), Reflector90Back@(-3,4) | 사망 | 별 0 | 이동 13.2칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #60949 출발 오른쪽 | Reflector90@(13,-12), Reflector90Back@(13,-11), RotateReflectorBack@(2,4), pWall@(0,5), Reflector90Back@(2,5) | 사망 | 별 1 | 이동 21.7칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #61162 출발 오른쪽 | Reflector90@(-7,0), Reflector90Back@(-8,4), pWall@(2,4), RotateReflectorBack@(-8,5), Reflector90Back@(-7,5) | 사망 | 별 1 | 이동 31.2칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #61545 출발 오른쪽 | Reflector90@(10,-12), Reflector90Back@(8,-11), Reflector90Back@(10,-11), pWall@(-7,-5), RotateReflectorBack@(-9,4) | 사망 | 별 1 | 이동 58.1칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #61604 출발 오른쪽 | Reflector90@(10,-12), Reflector90Back@(8,-11), Reflector90Back@(10,-11), RotateReflectorBack@(-7,5) | 사망 | 별 1 | 이동 40.2칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #61763 출발 오른쪽 | Reflector90Back@(7,-12), Reflector90@(10,-12), RotateReflectorBack@(7,-11), Reflector90Back@(10,-11) | 사망 | 별 1 | 이동 29.4칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #63269 출발 오른쪽 | RotateReflectorBack@(10,-12), Reflector90@(13,-12), pWall@(4,-11), Reflector90Back@(10,-11), Reflector90Back@(13,-9) | 사망 | 별 1 | 이동 31.9칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #65258 출발 오른쪽 | Reflector90@(13,-12), pWall@(7,-10), Reflector90Back@(-7,-8), RotateReflectorBack@(7,-8), Reflector90Back@(13,-8) | 사망 | 별 1 | 이동 55.7칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #65504 출발 오른쪽 | Reflector90Back@(5,-12), pWall@(6,-12), Reflector90@(13,-12), RotateReflectorBack@(5,-8), Reflector90Back@(13,-8) | 사망 | 별 1 | 이동 53.8칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #65991 출발 오른쪽 | Reflector90@(13,-12), Reflector90Back@(-2,-8), Reflector90Back@(13,-8), pWall@(-2,-7) | 사망 | 별 1 | 이동 70.7칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #66265 출발 오른쪽 | Reflector90@(13,-12), pWall@(-5,-9), Reflector90Back@(-6,-8), RotateReflectorBack@(-5,-8), Reflector90Back@(13,-8) | 사망 | 별 1 | 이동 43.8칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #67415 출발 오른쪽 | Reflector90Back@(-8,-13), pWall@(-7,-13), RotateReflectorBack@(-8,-12), Reflector90@(13,-12), Reflector90Back@(13,-4) | 사망 | 별 2 | 이동 36.7칸 | 물리: 사망, 별 2 → 일치
+  [무작위] #68899 출발 오른쪽 | RotateReflectorBack@(13,-12), Reflector90@(14,-12), Reflector90Back@(7,-8), Reflector90Back@(13,-8) | 사망 | 별 1 | 이동 59.8칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #69037 출발 오른쪽 | RotateReflectorBack@(13,-12), Reflector90Back@(4,-8), Reflector90Back@(13,-8), Reflector90@(4,-7), pWall@(7,-7) | 사망 | 별 1 | 이동 49.8칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #69920 출발 오른쪽 | RotateReflectorBack@(13,-12), Reflector90Back@(14,-12), pWall@(12,-9), Reflector90@(12,-7), Reflector90Back@(13,-7) | 사망 | 별 1 | 이동 31.6칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #70149 출발 오른쪽 | RotateReflectorBack@(13,-12), Reflector90Back@(14,-12), pWall@(9,-8), Reflector90@(9,-4), Reflector90Back@(13,-4) | 사망 | 별 1 | 이동 47.8칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #70270 출발 오른쪽 | Reflector90Back@(-10,-12), RotateReflectorBack@(13,-12), Reflector90@(-10,-8), pWall@(15,-8), Reflector90Back@(13,-4) | 사망 | 별 1 | 이동 105.6칸 | 물리: 사망, 별 1 → 일치
+  [무작위] #70293 출발 오른쪽 | pWall@(-12,-13), Reflector90@(-12,-12), RotateReflectorBack@(13,-12), Reflector90Back@(13,-4) | 사망 | 별 2 | 이동 53.5칸 | 물리: 사망, 별 2 → 일치
+  [사망 최단] #32414 출발 왼쪽 | RotateReflectorBack@(-8,3), Reflector90@(-8,4) | 사망 | 별 0 | 이동 2.8칸 | 물리: 사망, 별 0 → 일치
+시뮬레이터가 실행한 모든 경우 71644개는 C:\Users\SeongJ\Documents\GitHub\PIONEER\Library\MapValidator\result_000_sim_cases.txt 에 있습니다.
+
+==== UI use case: Title (Assets/Scenes/Build/Title.unity) ====
+Use case 검사 (통과 30 / 불통과 1 / 기타 1):
+  [통과] 타이틀 / 설정 창 열기 / 설정 버튼 한 번 탭으로 창 표시
+  [통과] 타이틀 / 설정 창 열기 / 저장된 값으로 슬라이더 초기화 — 저장값 0.50/0.42/0.00, 슬라이더 0.50/0.42/0.00
+  [통과] 타이틀 / 설정 창 열기 / NFR: 창 뒤의 버튼은 눌리지 않음 — 시작 버튼 위치의 맨 위 UI: Volume
+  [통과] 설정 창 / 마스터 볼륨 조절 / 슬라이더 이동 시 설정값 반영
+  [통과] 설정 창 / 마스터 볼륨 조절 / Audio Mixer Master 그룹에 즉시 반영 — MasterVolume -10.46dB (기대 -10.46dB)
+  [통과] 설정 창 / 효과음 볼륨 조절 / 슬라이더 변경 시 SFX 그룹에 반영 — SfxVolume -3.74dB (기대 -3.74dB)
+  [불통과] 설정 창 / 효과음 볼륨 조절 / 변경 시 확인용 효과음 재생 — 슬라이더를 바꿔도 효과음이 재생되지 않았습니다 (현재 HandleSfxVolumeChanged는 값만 저장).
+  [통과] 설정 창 / 배경음 볼륨 조절 / 슬라이더 변경 시 BGM 그룹에 반영 — BgmVolume -4.44dB (기대 -4.44dB)
+  [통과] 설정 창 / 배경음 볼륨 조절 / NFR: 재생 중인 배경음이 끊기지 않고 크기만 변함
+  [통과] 설정 창 / 설정 창 닫기 / 닫기 탭 시 창을 닫고 연 화면(타이틀)으로 복귀
+  [통과] 설정 창 / 마스터 볼륨 조절 / NFR: 값 저장 — 앱 재실행 후에도 마지막 값 유지 — 다시 읽은 값 0.30/0.65/0.60
+  [통과] 타이틀 / 맵 선택 화면 이동 / 시작하기 탭 시 월드 선택 화면 표시
+  [통과] 타이틀 / 맵 선택 화면 이동 / 처음 보여 주는 월드 = 마지막으로 플레이한 월드(없으면 첫 월드) — 표시 0, 기대 0
+  [통과] 타이틀 / 맵 선택 화면 이동 / NFR: 화면 전환 2초 이내 — 0.00초
+  [통과] 맵 선택 화면 / 월드 선택 / 해금된 월드만 선택 가능 — W1:열림/누름가능, W2:열림/누름가능, W3:열림/누름가능, W4:열림/누름가능, W5:열림/누름가능, W6:열림/누름가능, W7:열림/누름가능
+  [통과] 맵 선택 화면 / 월드 선택 / 선택 시 그 월드의 맵 목록 표시 — 선택 월드 5
+  [통과] 맵 선택 화면 / 맵 선택 / 해금된 맵만 선택 가능 — 맵 15개 중 불일치 0개
+  [통과] 맵 선택 화면 / 월드로 돌아가기 / 뒤로 탭 시 월드 목록 표시, 보던 월드 위치 유지 — 표시 월드 5, 보던 월드 5
+  [통과] 맵 선택 화면 / 타이틀로 돌아가기 / 월드 목록에서 뒤로 탭 시 타이틀 화면 표시
+  [통과] 맵 선택 화면 / 타이틀로 돌아가기 / NFR: 화면 전환 2초 이내 — 0.00초
+  [통과] 맵 선택 화면 / 맵 선택 / 선택 시 InGame 씬 로드 — 00512 (월드 5, 맵 12)
+  [통과] 맵 선택 화면 / 맵 선택 / NFR: 맵 로드 2초 이내 — 1.21초
+  [통과] 시스템 / 진행도 저장 / 클리어 시 progress.json에 자동 저장 — 맵 ID '00512', 클리어 True
+  [통과] 시스템 / 진행도 저장 / 다음 맵 해금은 클리어 기록으로 판정
+  [통과] 일시정지 / 일시정지 / 일시정지 탭 시 UI 표시(GameManager 있는 실제 흐름)
+  [통과] 설정 창 / 설정 창 열기 / 일시정지 창에서도 저장된 볼륨 표시
+  [통과] 설정 창 / 설정 창 닫기 / NFR: 두 화면(타이틀·일시정지)에서 같은 위치 — 볼륨 영역 중심 차이 0.0px
+  [통과] 일시정지 / 게임에서 나가기 / 나가기 탭 시 Title의 해당 월드 맵 선택 화면 표시 — 월드 5
+  [통과] 일시정지 / 게임에서 나가기 / NFR: 씬 전환 2초 이내 — 0.32초
+  [통과] 타이틀 / 맵 선택 화면 이동 / 인게임에서 나온 경우 보던 월드의 맵 선택을 먼저 표시
+  [수동 확인] 맵 선택 화면 / 월드로 돌아가기 / NFR: Android 뒤로 가기 버튼도 같은 동작 — 에디터에서 뒤로 가기 키를 흉내 낼 수 없습니다. 기기에서 확인하세요 (현재 스크립트에서 뒤로 가기 입력 처리 코드를 찾지 못함).
+  [통과] 타이틀 / 게임 종료 / NFR: 종료 직전의 설정이 유실되지 않음(종료 버튼 → 저장 후 종료) — 종료 직전 마스터 볼륨 0.70, 종료 후 저장값 0.70
+

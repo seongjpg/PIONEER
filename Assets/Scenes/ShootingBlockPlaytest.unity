@@ -614,10 +614,15 @@ MonoBehaviour:
   _pipeRight: {fileID: 5415947144011397204, guid: c877f7b3030d83f4f90d298b35eaa432, type: 3}
   _pipeUp: {fileID: 484258820218986827, guid: 1bc270d8d7dceec459fd5f85f492e7ab, type: 3}
   _switch: {fileID: 5654503691040259062, guid: 0aae04985e0961c45b223726679acd1d, type: 3}
+  _forge: {fileID: 5820193746102837714, guid: 90ed5f12d03c4c50aa7012639a048183, type: 3}
   _toggle: {fileID: 1985541185672877022, guid: ddcceff10682494d99bc9f1d95ad604d, type: 3}
   _shift: {fileID: 1985541185672877022, guid: 70cc6cd5af8b50448df3714583398ff9, type: 3}
   _laser: {fileID: 3968226721014880371, guid: f9e593076f135edb828478a9cea5c777, type: 3}
   _shooter: {fileID: -1267737766537615680, guid: 90d8e8da6b5202b4a91314b5cb9fd286, type: 3}
+  _shootUp: {fileID: 11400000, guid: f7d514068b5a4d89a0d92ef867ef0f2c, type: 2}
+  _shootDown: {fileID: 11400000, guid: 2d7e69f38d384b73829fc429645f0353, type: 2}
+  _shootLeft: {fileID: 11400000, guid: 9bcacbf6642f43349d4e63cb2365d14b, type: 2}
+  _shootRight: {fileID: 11400000, guid: fa0474e8fd654904a794a2f1bdd77cd2, type: 2}
   _wall: {fileID: 1985541185672877022, guid: 08baf54a0223e36418ec85c4afa7a74b, type: 3}
   _border: {fileID: -2398273559443956597, guid: 46216ec1bb6a35745a897b3c7a493428, type: 3}
   _breakable: {fileID: 3708738862737609859, guid: 8da8da06e65ac5c40abdbfcaa426e13d, type: 3}

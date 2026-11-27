@@ -26,6 +26,8 @@ namespace Pioneer.Test
             // 이 플레이테스트는 자체 공·카메라·조작을 쓴다.
             SfxPlaytestDriver sfxDriver = Object.FindFirstObjectByType<SfxPlaytestDriver>();
             if (sfxDriver != null && sfxDriver.gameObject.scene == activeScene) return;
+            ShootingBlockPlaytestDriver shootingDriver = Object.FindFirstObjectByType<ShootingBlockPlaytestDriver>();
+            if (shootingDriver != null && shootingDriver.gameObject.scene == activeScene) return;
 
             if (SceneManager.LoadSceneAsync(InGameSceneName, LoadSceneMode.Additive) == null)
             {

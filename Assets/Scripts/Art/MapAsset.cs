@@ -20,6 +20,7 @@ namespace Pioneer.Objects
             public Vector3 ModelEulerOffset;
             public MaterialOverride ModelMaterial;
             public Sprite Sprite;
+            // For model bindings this renderer remains visible as an overlay.
             public string SpriteRendererPath;
             public float SpriteZ;
             public Transform SpawnedModel;
@@ -36,6 +37,12 @@ namespace Pioneer.Objects
         [SerializeField] private VisualBinding[] _visuals = Array.Empty<VisualBinding>();
 
         internal bool TryGetVisual(ObjectTile tile, out VisualBinding visual)
+        {
+            return TryFindVisual(tile, out visual) ||
+                   (tile && tile.VisualSource && TryFindVisual(tile.VisualSource, out visual));
+        }
+
+        private bool TryFindVisual(ObjectTile tile, out VisualBinding visual)
         {
             foreach (var binding in _visuals)
             {
