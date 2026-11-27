@@ -11,8 +11,10 @@ namespace Pioneer.Objects
         public int switchIndex = 0;
         public Vector2Int direction = Vector2Int.right;
         public GameObject beamPrefab;
-        [Tooltip("OFF이면 발사하고, 스위치 신호가 ON이면 소등합니다.")]
+        [Tooltip("OFF이면 빔을 발사하고 ON이면 소등합니다.")]
         public bool isOn;
+        [SerializeField, Tooltip("스위치가 OFF일 때 소등하고 ON일 때 발사합니다.")]
+        private bool _reverse;
 
         private readonly List<GameObject> _beams = new List<GameObject>();
         private bool _savedIsOn;
@@ -43,9 +45,10 @@ namespace Pioneer.Objects
         {
             if (!(sender is SwitchObject sw) || sw.index != switchIndex) return;
 
-            bool activated = isOn && !sw.IsOn;
-            SetOn(sw.IsOn);
-            if (activated) _objectSound?.PlayInteractionSound();
+            bool nextOn = sw.IsOn != _reverse;
+            bool startsFiring = isOn && !nextOn;
+            SetOn(nextOn);
+            if (startsFiring) _objectSound?.PlayInteractionSound();
         }
 
         public override BallMovement CreateMovement(BallMovement current)

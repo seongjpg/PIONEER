@@ -268,8 +268,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: World 1
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 03bbe25ae54d6b947b193e02c6661e85, type: 2}
+  m_sharedMaterial: {fileID: 8588264849975348338, guid: 03bbe25ae54d6b947b193e02c6661e85, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -477,6 +477,8 @@ MonoBehaviour:
   _shadow: {fileID: 0}
   _themeBar: {fileID: 0}
   _lockedThemeBarAlpha: 0.5
+  _showFrameOnHoverOnly: 1
+  _hoverFadeDuration: 0.12
   _openBackground: {r: 1, g: 1, b: 1, a: 1}
   _openBorder: {r: 0.8156863, g: 0.87058824, b: 0.90588236, a: 1}
   _openNumber: {r: 0.18431373, g: 0.24313726, b: 0.2901961, a: 1}

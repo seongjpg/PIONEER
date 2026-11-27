@@ -13,9 +13,12 @@ namespace Pioneer.Objects
     {
         [SerializeField] private Sprite _sprite;
         [SerializeField] private GridObject _objectPrefab;
+        [SerializeField, Tooltip("이 타일에 전용 모델이 없을 때 같은 맵 아트를 사용할 원본 타일입니다.")]
+        private ObjectTile _visualSource;
 
         public Sprite Sprite => _sprite;
         public GridObject ObjectPrefab => _objectPrefab;
+        internal ObjectTile VisualSource => _visualSource;
 
         // 타일맵에 표시할 스프라이트와 생성할 프리팹을 지정한다
         public override void GetTileData(Vector3Int position, ITilemap tilemap, ref TileData tileData)

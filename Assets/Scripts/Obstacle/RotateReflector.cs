@@ -1,6 +1,6 @@
-// 역할: 공이 칠 때마다 / 와 \ 가 뒤집히는 반사판. 편집 중 회전(IRotatable)으로도 같은 방식으로 뒤집는다.
-// 의존: GridObject(상속), IRotatable, Rotate90Object.Reflect
-// 비고: 공에 맞아 뒤집힐 때와 편집 회전이 같은 Flip을 쓴다. 런 직전에 저장하므로 편집 중 회전한 모양이 런 시작 모양이 된다.
+// 역할: 공이 칠 때마다 / 와 \ 가 뒤집히는 반사판.
+// 의존: GridObject(상속), Rotate90Object.Reflect
+// 비고: 시작 방향은 RotateReflector·RotateReflectorBack 에셋으로 따로 둔다. 런 직전 모양을 저장하고 런이 끝나면 되돌린다.
 using Pioneer.Ball;
 using UnityEngine;
 using Pioneer.Sound;
@@ -8,7 +8,7 @@ using Pioneer.Sound;
 namespace Pioneer.Objects
 {
     // 뒤집히는 반사판
-    public class RotateReflector : GridObject, IRotatable
+    public class RotateReflector : GridObject
     {
         [SerializeField] private Transform _visual;
 
@@ -18,9 +18,6 @@ namespace Pioneer.Objects
         private bool _savedIsSlash;
         private Quaternion _savedVisualRotation;
         private ObjectSound objectSound;
-
-        public bool CanRotate => true;
-        public int RotationState => _isSlash ? 1 : 0;
 
         // 소리 컴포넌트를 찾는다
         public void Awake()
@@ -36,18 +33,6 @@ namespace Pioneer.Objects
             BallMovement reflected = Rotate90Object.Reflect(current.Direction, _isSlash);
             Flip();
             return reflected;
-        }
-
-        // 편집 중 / 와 \ 를 바꾼다
-        public void Rotate()
-        {
-            Flip();
-        }
-
-        // 저장된 상태(1 = /, 0 = \)와 다르면 모양을 바꾼다
-        public void ApplyRotationState(int state)
-        {
-            if ((state == 1) != _isSlash) Flip();
         }
 
         // 런 시작 전 모양을 저장한다

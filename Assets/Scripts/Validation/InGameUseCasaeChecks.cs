@@ -312,7 +312,8 @@ namespace Pioneer.Validation
             {
                 Button pauseButton = ValidationUtil.GetField<Button>(_hud, "_pauseButton");
                 bool pauseClicked = ValidationUtil.Click(pauseButton);
-                yield return null;
+                // 일시정지 창은 열 때 짧게 페이드하므로 다 보일 때까지 기다린다 (공은 이미 멈춰 있다)
+                yield return ValidationUtil.WaitUntil(() => ValidationUtil.IsVisible(_pause), 1f, _ => { });
                 Vector3 pausedAt = _ball.transform.position;
                 yield return ValidationUtil.WaitFixedSteps(10);
                 bool frozen = (_ball.transform.position - pausedAt).sqrMagnitude < 1e-8f;
@@ -481,7 +482,8 @@ namespace Pioneer.Validation
                 ValidationUtil.Click(run);
                 yield return ValidationUtil.WaitUntil(() => cleared, WaitSecondsFor(solution), _ => { });
                 _manager.Cleared -= onCleared;
-                yield return null;
+                // 클리어 창은 열 때 짧게 페이드하므로 다 보일 때까지 기다린다
+                yield return ValidationUtil.WaitUntil(() => ValidationUtil.IsVisible(_clear), 1f, _ => { });
                 _result.AddUseCase(Group, "클리어 판정", "별 3개 획득 시 클리어 화면 표시",
                     cleared && _manager.CurrentState is ClearState && ValidationUtil.IsVisible(_clear) && _ball.Model.CollectedCount >= BallModel.StarCount,
                     $"정답 #{solution.Index} ({solution.Direction}, {solution.PlacementText()}), 별 {_ball.Model.CollectedCount}개");
