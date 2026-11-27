@@ -9,6 +9,8 @@ namespace Pioneer.Objects
     [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
     public class ProjectileController : MonoBehaviour
     {
+        private const int MapPaddingCells = 100;
+
         [SerializeField, Min(0.1f)] private float _cellsPerSecond = 7.5f;
 
         private Rigidbody2D _rigidbody;
@@ -61,13 +63,19 @@ namespace Pioneer.Objects
         {
             if (_isConsumed) return;
 
-            if (_ball == null || !_ball.IsRunning)
+            if (_ball == null || !_ball.IsRunning || _ball.IsDying)
             {
                 Despawn();
                 return;
             }
 
             Vector2 position = _rigidbody.position;
+            if (IsOutsideFlightBounds(position))
+            {
+                Despawn();
+                return;
+            }
+
             if (_movementBeforeWind != null && (position - _windEnd).sqrMagnitude < 0.000001f)
             {
                 _movement = _movementBeforeWind;
@@ -79,6 +87,8 @@ namespace Pioneer.Objects
             if (_movementBeforeWind != null)
                 distance = Mathf.Min(distance, Vector2.Distance(position, _windEnd));
 
+            Vector2 nextPosition = position + direction * distance;
+            bool leavesBounds = IsOutsideFlightBounds(nextPosition);
             _handledContacts.RemoveWhere(other =>
                 other == null || !other.isActiveAndEnabled || _collider.Distance(other).distance > 0f);
             _hits.Clear();
@@ -86,10 +96,23 @@ namespace Pioneer.Objects
 
             foreach (RaycastHit2D hit in _hits)
             {
+                if (leavesBounds && IsOutsideFlightBounds(position + direction * hit.distance)) continue;
                 if (HandleContact(hit)) return;
             }
 
-            _rigidbody.MovePosition(position + direction * distance);
+            if (leavesBounds) Despawn();
+            else _rigidbody.MovePosition(nextPosition);
+        }
+
+        private bool IsOutsideFlightBounds(Vector2 position)
+        {
+            if (_map == null) return false;
+
+            MapGrid grid = _map.MapGrid;
+            Vector3Int cell = grid.WorldToCell(position);
+            BoundsInt bounds = grid.CellBounds;
+            return cell.x < bounds.xMin - MapPaddingCells || cell.x >= bounds.xMax + MapPaddingCells ||
+                   cell.y < bounds.yMin - MapPaddingCells || cell.y >= bounds.yMax + MapPaddingCells;
         }
 
         private bool HandleContact(RaycastHit2D hit)
@@ -100,11 +123,7 @@ namespace Pioneer.Objects
                 other.GetComponentInParent<BallController>() != null)
                 return false;
 
-            if (other.GetComponentInParent<LaserBeam>() != null)
-            {
-                Despawn();
-                return true;
-            }
+            if (other.GetComponentInParent<LaserBeam>() != null) return Consume();
 
             if (other.TryGetComponent(out WindLaneCell lane))
             {
@@ -123,23 +142,16 @@ namespace Pioneer.Objects
                     _handledContacts.Add(other);
                     trigger.RegisterEntry(_movement.Direction);
                     if (!trigger.IsOpen) return false;
-                    // 다음 스텝에 방금 활성화된 내부 오브젝트까지 다시 검사한다.
+                    // 방금 활성화된 내부 오브젝트는 다음 스텝의 캐스트로 검사한다.
                     _rigidbody.MovePosition(_rigidbody.position + (Vector2)_movement.Direction * hit.distance);
                     return true;
                 case StarObject star:
-                    if (!star.TryCollect(_ball.Model)) return false;
-                    break;
-                case BreakableWallObject wall:
+                    return star.TryCollect(_ball.Model) && Consume();
+                case BreakableWallObject wall when wall.IsSolid:
                     wall.CreateMovement(_movement);
-                    break;
-                case SwitchObject switchObject:
-                    switchObject.ApplyState(_ball.Model);
-                    break;
-                case WallObject _:
-                case BorderObject _:
-                case ShiftBlockObject _:
-                case ToggleBlockObject toggle when toggle.IsSolid:
-                    break;
+                    return Consume();
+                case BorderObject border:
+                    return !border.AllowsProjectiles && Consume();
                 case TransportObject transport:
                     return ApplyTransport(transport, other);
                 case WindCellObject _:
@@ -149,10 +161,15 @@ namespace Pioneer.Objects
                 case RotateReflector _:
                     return ApplyMovement(target.CreateMovement(_movement), target.Cell, other);
                 default:
-                    if (!target.IsSolid) return false;
-                    return Reflect(target.Cell, other);
+                    if (target.IsSolid) return Consume();
+                    _handledContacts.Add(other);
+                    target.ApplyState(_ball.Model);
+                    return false;
             }
+        }
 
+        private bool Consume()
+        {
             Despawn();
             return true;
         }
@@ -171,21 +188,10 @@ namespace Pioneer.Objects
             return true;
         }
 
-        private bool Reflect(Vector3Int cell, Collider2D contact)
-        {
-            Vector2Int incoming = _movement.Direction;
-            return ApplyMovement(BallMovement.Straight(-incoming), cell - (Vector3Int)incoming, contact);
-        }
-
         private bool ApplyTransport(TransportObject entrance, Collider2D contact)
         {
             if (!entrance.TryGetExit(_movement.Direction, out TransportObject exit, out Vector2Int direction))
-            {
-                if (!(entrance is PipeObject)) return Reflect(entrance.Cell, contact);
-
-                Despawn();
-                return true;
-            }
+                return Consume();
 
             Vector2 destination = _map.MapGrid.CellToWorldCenter(exit.Cell);
             _rigidbody.position = destination;

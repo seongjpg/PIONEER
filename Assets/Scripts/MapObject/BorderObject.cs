@@ -12,11 +12,14 @@ namespace Pioneer.Objects
     public class BorderObject : GridObject
     {
         [SerializeField] private bool _playFall = true;
+        [SerializeField] private bool _allowsProjectiles;
         [SerializeField] private float _fallDistance = 3f;
         [SerializeField] private Vector3 _fallDirection = Vector3.forward;
 
         private ObjectSound _objectSound;
         private BallController _touchingBall;
+
+        internal bool AllowsProjectiles => _allowsProjectiles;
 
         private void Awake()
         {

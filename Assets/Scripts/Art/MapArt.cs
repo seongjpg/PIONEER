@@ -190,7 +190,10 @@ public sealed class MapArt : MonoBehaviour
 
         var model = binding.Model;
         var modelParent = item.transform;
-        SpriteRenderer sprite = null;
+        var spriteTransform = string.IsNullOrEmpty(binding.SpriteRendererPath)
+            ? null
+            : item.transform.Find(binding.SpriteRendererPath);
+        var sprite = spriteTransform ? spriteTransform.GetComponent<SpriteRenderer>() : null;
         if (model)
         {
             if (model.GetComponentInChildren<MonoBehaviour>(true) ||
@@ -229,12 +232,7 @@ public sealed class MapArt : MonoBehaviour
                 }
             }
         }
-        else
-        {
-            var spriteTransform = item.transform.Find(binding.SpriteRendererPath);
-            sprite = spriteTransform ? spriteTransform.GetComponent<SpriteRenderer>() : null;
-            if (!sprite) return;
-        }
+        else if (!sprite) return;
 
         var renderers = item.GetComponentsInChildren<Renderer>(true);
         var change = new VisualChange();
