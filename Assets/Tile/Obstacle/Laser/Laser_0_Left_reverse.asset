@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7aa9f025fae565042af5c49aa3951b42, type: 3}
+  m_Name: Laser_0_Left_reverse
+  m_EditorClassIdentifier: 
+  _sprite: {fileID: 21300000, guid: 65e6c31065969884ebbfce5faf4fa49a, type: 3}
+  _objectPrefab: {fileID: 2738624859390797717, guid: 8cb3bf3b3979f0c43885b04c0fd60a74, type: 3}
+  _visualSource: {fileID: 11400000, guid: 90a9feb7db78531099686713d2eee6a6, type: 2}
