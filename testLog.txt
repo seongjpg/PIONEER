@@ -1,146 +1,22 @@
 ﻿Pioneer 맵 검증 로그
-시작 2026-11-27 23:45:56 / 끝 2026-11-27 23:46:24
-설정: 시뮬레이터 (런 한도 2000000회, 물리 재검증 무작위 100개, 시드 12345), 물리 탐색 런 한도 20000회, 이동 상한 2000칸, 가속 ×100, 결정성 10회, 두 번째 정답에서 멈춤 아니오, 인게임 use case 아니오, UI use case 아니오
+시작 2026-11-28 21:56:32 / 끝 2026-11-28 22:12:42 (중지됨)
+설정: 시뮬레이터 (런 한도 200000000회, 물리 재검증 무작위 2개, 시드 12345), 물리 탐색 런 한도 20000회, 이동 상한 2000칸, 가속 ×100, 결정성 10회, 두 번째 정답에서 멈춤 아니오, 인게임 use case 아니오, UI use case 아니오
 판정 기준: 정답(클리어 + 놓은 배치 오브젝트가 모두 실제로 상호작용)이 정확히 1개면 통과, 0개 또는 2개 이상이면 불통과.
           출발 방향이 다르면 다른 정답으로 센다. 일부 오브젝트만 써도 정답이다. 쓰이지 않은 오브젝트가 있는 배치는 정답에서 뺀다.
 
 ==== 요약 ====
-[판정 불가 (시뮬레이터 불일치)] 00506 — 정답 1개, 런 88회, use case 통과 2 / 불통과 0 / 기타 0, 22초
+[오류] 00515 — 정답 0개, 런 0회, use case 통과 0 / 불통과 0 / 기타 0, 0초
+    오류: 결과 없이 플레이 모드가 끝났습니다 (직접 중지했거나 세션 중 오류).
 
-==== 맵: 00506 (Assets/Scenes/Build/World/W_005/00506.unity) ====
-판정: 판정 불가 (시뮬레이터 불일치) — 물리 재검증 88개 중 4개가 시뮬레이터와 다릅니다 (시뮬레이터 정답 1개). 불일치 목록을 확인하세요.
-탐색: 시뮬레이터, 모든 경우 완료, 실행한 배치 경우 88개, 0.2초
-물리 재검증: 88개 (정답 1개 + 무작위 100개 요청, 시드 12345), 불일치 4개
-시뮬레이터가 실행한 모든 경우: C:\Users\SeongJ\Documents\GitHub\PIONEER\Library\MapValidator\result_000_sim_cases.txt
-스폰 칸: (-2,-2)
-배치 오브젝트: Reflector90 ×6
+==== 맵: 00515 (Assets/Scenes/Build/World/W_005/00515.unity) ====
+판정: 오류
+오류: 결과 없이 플레이 모드가 끝났습니다 (직접 중지했거나 세션 중 오류).
+탐색: Unity 물리, 끝까지 하지 못함, 실행한 배치 경우 0개
+스폰 칸: 
+배치 오브젝트: 없음
 
-정답 (1개):
-  [정답] #85 출발 오른쪽 | Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(7,-7), Reflector90@(6,-5), Reflector90@(6,-2), Reflector90@(-8,1) | 물리 확인
+정답 (0개):
+  없음
 
-시뮬레이터 불일치 (4개):
-  [무작위] #45 출발 오른쪽 | Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.6칸 | 물리: 사망, 별 1 → 불일치 | 별 2 → 물리 1
-  [무작위] #49 출발 오른쪽 | Reflector90@(4,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 44.2칸 | 물리: 사망, 별 1 → 불일치 | 별 2 → 물리 1
-  [무작위] #50 출발 오른쪽 | Reflector90@(5,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 45.2칸 | 물리: 사망, 별 1 → 불일치 | 별 2 → 물리 1
-  [무작위] #51 출발 오른쪽 | Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(7,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 미종료 | 별 2 | 이동 2000.1칸 | 물리: 사망, 별 1 → 불일치 | 결과 미종료 → 물리 사망 / 별 2 → 물리 1
-
-시뮬레이터 참고:
-  접촉 여유 거리 0.01 (Physics2D.Distance로 7개 측정)
-
-근접 실패 (별을 많이 모은 순, 20개):
-  [근접 실패] #86 출발 오른쪽 | Reflector90@(6,-5), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 35.6칸
-  [근접 실패] #78 출발 오른쪽 | Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.6칸
-  [근접 실패] #45 출발 오른쪽 | Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.6칸
-  [근접 실패] #82 출발 오른쪽 | Reflector90@(4,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 44.2칸
-  [근접 실패] #83 출발 오른쪽 | Reflector90@(5,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 45.2칸
-  [근접 실패] #84 출발 오른쪽 | Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(7,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 53.4칸
-  [근접 실패] #49 출발 오른쪽 | Reflector90@(4,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 44.2칸
-  [근접 실패] #50 출발 오른쪽 | Reflector90@(5,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 45.2칸
-  [근접 실패] #51 출발 오른쪽 | Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(7,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 미종료 | 별 2 | 이동 2000.1칸
-  [근접 실패] #59 출발 오른쪽 | Reflector90@(0,-8), Reflector90@(5,-8), Reflector90@(5,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.5칸
-  [근접 실패] #65 출발 오른쪽 | Reflector90@(0,-8), Reflector90@(4,-8), Reflector90@(4,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.5칸
-  [근접 실패] #70 출발 오른쪽 | Reflector90@(0,-8), Reflector90@(3,-8), Reflector90@(3,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.4칸
-  [근접 실패] #74 출발 오른쪽 | Reflector90@(0,-8), Reflector90@(2,-8), Reflector90@(2,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.5칸
-  [근접 실패] #77 출발 오른쪽 | Reflector90@(0,-8), Reflector90@(1,-8), Reflector90@(1,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.5칸
-  [근접 실패] #5 출발 오른쪽 | Reflector90@(-1,-2) | 사망 | 별 1 | 이동 5.9칸
-  [근접 실패] #15 출발 오른쪽 | Reflector90@(6,-2) | 사망 | 별 1 | 이동 26.8칸
-  [근접 실패] #8 출발 오른쪽 | Reflector90@(-1,-2), Reflector90@(-1,2) | 사망 | 별 1 | 이동 5.8칸
-  [근접 실패] #24 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(-2,1) | 사망 | 별 1 | 이동 19.8칸
-  [근접 실패] #25 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(-3,1) | 사망 | 별 1 | 이동 20.8칸
-  [근접 실패] #26 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(-4,1) | 사망 | 별 1 | 이동 21.8칸
-
-Use case 검사 (통과 2 / 불통과 0 / 기타 0):
-  [통과] 인게임 / 런 실행 / NFR: 같은 배치 10회 런 결과 100% 일치 — 경우 #85 (오른쪽, Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(7,-7), Reflector90@(6,-5), Reflector90@(6,-2), Reflector90@(-8,1)): 10/10회 일치, 결과 클리어
-  [통과] 검증기 / 가속 실행 / 가속 실행과 실제 속도 실행의 결과 일치 — 경우 #85: 실제 속도 결과 클리어
-
-물리 재검증한 경우 (88개)  * 표시는 쓰이지 않은(상호작용 없는) 배치 오브젝트
-  [정답] #85 출발 오른쪽 | Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(7,-7), Reflector90@(6,-5), Reflector90@(6,-2), Reflector90@(-8,1) | 클리어 | 별 3 | 이동 54.0칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
-  [무작위] #1 출발 아래 | (배치 없음) | 사망 | 별 0 | 이동 0.9칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #2 출발 왼쪽 | (배치 없음) | 사망 | 별 0 | 이동 0.9칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #3 출발 위 | (배치 없음) | 사망 | 별 0 | 이동 0.9칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #4 출발 오른쪽 | (배치 없음) | 사망 | 별 0 | 이동 9.9칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #5 출발 오른쪽 | Reflector90@(-1,-2) | 사망 | 별 1 | 이동 5.9칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #6 출발 오른쪽 | Reflector90@(-1,-2), Reflector90@(-1,-1) | 사망 | 별 0 | 이동 2.8칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #7 출발 오른쪽 | Reflector90@(-1,-2), Reflector90@(-1,0) | 사망 | 별 0 | 이동 3.8칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #8 출발 오른쪽 | Reflector90@(-1,-2), Reflector90@(-1,2) | 사망 | 별 1 | 이동 5.8칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #9 출발 오른쪽 | Reflector90@(0,-2) | 사망 | 별 0 | 이동 2.9칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #10 출발 오른쪽 | Reflector90@(1,-2) | 사망 | 별 0 | 이동 3.9칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #11 출발 오른쪽 | Reflector90@(2,-2) | 사망 | 별 0 | 이동 4.8칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #12 출발 오른쪽 | Reflector90@(3,-2) | 사망 | 별 0 | 이동 5.9칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #13 출발 오른쪽 | Reflector90@(4,-2) | 사망 | 별 0 | 이동 6.8칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #14 출발 오른쪽 | Reflector90@(5,-2) | 사망 | 별 0 | 이동 7.8칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #15 출발 오른쪽 | Reflector90@(6,-2) | 사망 | 별 1 | 이동 26.8칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #16 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(6,-1) | 사망 | 별 0 | 이동 9.8칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #17 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(6,0) | 사망 | 별 0 | 이동 10.8칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #18 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(5,1) | 사망 | 별 0 | 이동 12.8칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #19 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(4,1) | 사망 | 별 0 | 이동 13.8칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #20 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(3,1) | 사망 | 별 0 | 이동 14.8칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #21 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(2,1) | 사망 | 별 0 | 이동 15.8칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #22 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(1,1) | 사망 | 별 0 | 이동 16.8칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #23 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(0,1) | 사망 | 별 0 | 이동 17.8칸 | 물리: 사망, 별 0 → 일치
-  [무작위] #24 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(-2,1) | 사망 | 별 1 | 이동 19.8칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #25 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(-3,1) | 사망 | 별 1 | 이동 20.8칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #26 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(-4,1) | 사망 | 별 1 | 이동 21.8칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #27 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(-5,1) | 사망 | 별 1 | 이동 22.8칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #28 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(-6,1) | 사망 | 별 1 | 이동 23.8칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #29 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(-7,1) | 사망 | 별 1 | 이동 24.8칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #30 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 33.8칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #31 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(-8,0), Reflector90@(-8,1) | 사망 | 별 1 | 이동 26.7칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #32 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(-8,-1), Reflector90@(-8,1) | 사망 | 별 1 | 이동 27.7칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #33 출발 오른쪽 | Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 33.8칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #34 출발 오른쪽 | Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 37.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #35 출발 오른쪽 | Reflector90@(5,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 33.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #36 출발 오른쪽 | Reflector90@(5,-8), Reflector90@(5,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 38.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #37 출발 오른쪽 | Reflector90@(4,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 34.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #38 출발 오른쪽 | Reflector90@(4,-8), Reflector90@(4,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 38.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #39 출발 오른쪽 | Reflector90@(3,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 35.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #40 출발 오른쪽 | Reflector90@(3,-8), Reflector90@(3,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 38.3칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #41 출발 오른쪽 | Reflector90@(2,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 36.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #42 출발 오른쪽 | Reflector90@(2,-8), Reflector90@(2,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 38.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #43 출발 오른쪽 | Reflector90@(1,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 37.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #44 출발 오른쪽 | Reflector90@(1,-8), Reflector90@(1,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 38.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #45 출발 오른쪽 | Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.6칸 | 물리: 사망, 별 1 → 불일치
-  [무작위] #46 출발 오른쪽 | Reflector90@(0,-8), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 38.3칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #47 출발 오른쪽 | Reflector90@(1,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 41.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #48 출발 오른쪽 | Reflector90@(2,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 42.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #49 출발 오른쪽 | Reflector90@(4,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 44.2칸 | 물리: 사망, 별 1 → 불일치
-  [무작위] #50 출발 오른쪽 | Reflector90@(5,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 45.2칸 | 물리: 사망, 별 1 → 불일치
-  [무작위] #51 출발 오른쪽 | Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(7,-7), Reflector90@(6,-6), Reflector90@(6,-2), Reflector90@(-8,1) | 미종료 | 별 2 | 이동 2000.1칸 | 물리: 사망, 별 1 → 불일치
-  [무작위] #52 출발 오른쪽 | Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 37.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #53 출발 오른쪽 | Reflector90@(5,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 33.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #54 출발 오른쪽 | Reflector90@(5,-8), Reflector90@(5,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 38.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #55 출발 오른쪽 | Reflector90@(4,-8), Reflector90@(5,-8), Reflector90@(5,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 34.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #56 출발 오른쪽 | Reflector90@(3,-8), Reflector90@(5,-8), Reflector90@(5,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 35.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #57 출발 오른쪽 | Reflector90@(2,-8), Reflector90@(5,-8), Reflector90@(5,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 36.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #58 출발 오른쪽 | Reflector90@(1,-8), Reflector90@(5,-8), Reflector90@(5,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 37.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #59 출발 오른쪽 | Reflector90@(0,-8), Reflector90@(5,-8), Reflector90@(5,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.5칸 | 물리: 사망, 별 2 → 일치
-  [무작위] #60 출발 오른쪽 | Reflector90@(4,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 34.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #61 출발 오른쪽 | Reflector90@(4,-8), Reflector90@(4,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 38.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #62 출발 오른쪽 | Reflector90@(3,-8), Reflector90@(4,-8), Reflector90@(4,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 35.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #63 출발 오른쪽 | Reflector90@(2,-8), Reflector90@(4,-8), Reflector90@(4,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 36.3칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #64 출발 오른쪽 | Reflector90@(1,-8), Reflector90@(4,-8), Reflector90@(4,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 37.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #65 출발 오른쪽 | Reflector90@(0,-8), Reflector90@(4,-8), Reflector90@(4,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.5칸 | 물리: 사망, 별 2 → 일치
-  [무작위] #66 출발 오른쪽 | Reflector90@(3,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 35.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #67 출발 오른쪽 | Reflector90@(3,-8), Reflector90@(3,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 38.3칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #68 출발 오른쪽 | Reflector90@(2,-8), Reflector90@(3,-8), Reflector90@(3,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 36.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #69 출발 오른쪽 | Reflector90@(1,-8), Reflector90@(3,-8), Reflector90@(3,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 37.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #70 출발 오른쪽 | Reflector90@(0,-8), Reflector90@(3,-8), Reflector90@(3,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.4칸 | 물리: 사망, 별 2 → 일치
-  [무작위] #71 출발 오른쪽 | Reflector90@(2,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 36.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #72 출발 오른쪽 | Reflector90@(2,-8), Reflector90@(2,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 38.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #73 출발 오른쪽 | Reflector90@(1,-8), Reflector90@(2,-8), Reflector90@(2,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 37.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #74 출발 오른쪽 | Reflector90@(0,-8), Reflector90@(2,-8), Reflector90@(2,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.5칸 | 물리: 사망, 별 2 → 일치
-  [무작위] #75 출발 오른쪽 | Reflector90@(1,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 37.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #76 출발 오른쪽 | Reflector90@(1,-8), Reflector90@(1,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 38.4칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #77 출발 오른쪽 | Reflector90@(0,-8), Reflector90@(1,-8), Reflector90@(1,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.5칸 | 물리: 사망, 별 2 → 일치
-  [무작위] #78 출발 오른쪽 | Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 50.6칸 | 물리: 사망, 별 2 → 일치
-  [무작위] #79 출발 오른쪽 | Reflector90@(0,-8), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 38.3칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #80 출발 오른쪽 | Reflector90@(1,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 41.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #81 출발 오른쪽 | Reflector90@(2,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 1 | 이동 42.2칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #82 출발 오른쪽 | Reflector90@(4,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 44.2칸 | 물리: 사망, 별 2 → 일치
-  [무작위] #83 출발 오른쪽 | Reflector90@(5,-10), Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 45.2칸 | 물리: 사망, 별 2 → 일치
-  [무작위] #84 출발 오른쪽 | Reflector90@(0,-7), Reflector90@(6,-7), Reflector90@(7,-7), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 53.4칸 | 물리: 사망, 별 2 → 일치
-  [무작위] #86 출발 오른쪽 | Reflector90@(6,-5), Reflector90@(6,-2), Reflector90@(-8,1) | 사망 | 별 2 | 이동 35.6칸 | 물리: 사망, 별 2 → 일치
-  [무작위] #87 출발 오른쪽 | Reflector90@(6,-2), Reflector90@(-9,1) | 사망 | 별 1 | 이동 26.8칸 | 물리: 사망, 별 1 → 일치
-  [무작위] #88 출발 오른쪽 | Reflector90@(7,-2) | 사망 | 별 0 | 이동 9.8칸 | 물리: 사망, 별 0 → 일치
-시뮬레이터가 실행한 모든 경우 88개는 C:\Users\SeongJ\Documents\GitHub\PIONEER\Library\MapValidator\result_000_sim_cases.txt 에 있습니다.
+실행한 모든 배치 경우 (0개)  * 표시는 쓰이지 않은(상호작용 없는) 배치 오브젝트
 
