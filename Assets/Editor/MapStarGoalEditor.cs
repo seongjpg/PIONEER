@@ -43,7 +43,7 @@ namespace Pioneer.Editor
             return count;
         }
 
-        [MenuItem("Pioneer/Validate Map Star Goals (Open Scenes)")]
+        [MenuItem("PIONEER/별 검증기")]
         public static void ValidateOpenMaps()
         {
             foreach (var map in Object.FindObjectsByType<MapRoot>(FindObjectsInactive.Include, FindObjectsSortMode.None))
