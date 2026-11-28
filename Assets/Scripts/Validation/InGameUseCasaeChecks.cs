@@ -1,4 +1,4 @@
-﻿// 역할: 기획서(PPT)의 인게임 use case를 실제 View 버튼과 입력 라우터 이벤트로 조작해 검사한다.
+// 역할: 기획서(PPT)의 인게임 use case를 실제 View 버튼과 입력 라우터 이벤트로 조작해 검사한다.
 //       오브젝트 선택·그리드 배치·배치 취소·전체 초기화·런 실행·일시정지·재개·런 정지·맵 이동·확대·축소(탐색 전),
 //       실패 판정·클리어 판정·결정성(탐색 후, 탐색에서 찾은 배치를 사용)을 맡는다.
 // 의존: InGameManager·InGameUIController·PlacementController·InGameInputRouter·CameraController·각 View(UI),
@@ -425,14 +425,14 @@ namespace Pioneer.Validation
         {
             if (_ui == null && !Bind()) yield break;
 
-            // 별 3개 미만 클리어가 없었는지 (탐색한 모든 런)
+            // 목표 개수 미만 클리어가 없었는지 (탐색한 모든 런)
             int badClear = 0;
             foreach (CaseRecord record in allCases)
             {
-                if (record.Outcome == RunOutcome.Clear && record.Stars < Pioneer.Ball.BallModel.StarCount) badClear++;
+                if (record.Outcome == RunOutcome.Clear && record.Stars < _ball.Model.RequiredStarCount) badClear++;
             }
-            _result.AddUseCase(Group, "클리어 판정", "NFR: 별 3개를 얻지 않으면 클리어되지 않음(탐색한 모든 런)", badClear == 0,
-                $"탐색 런 {allCases.Count}개 중 별 3개 미만 클리어 {badClear}개");
+            _result.AddUseCase(Group, "클리어 판정", "NFR: 목표 개수만큼 별을 얻지 않으면 클리어되지 않음(탐색한 모든 런)", badClear == 0,
+                $"탐색 런 {allCases.Count}개 중 목표 개수 미만 클리어 {badClear}개");
 
             // 실패 판정: 사망한 경우 중 배치가 가장 적은 것을 런 버튼으로 실행
             CaseRecord deathCase = null;
@@ -482,8 +482,8 @@ namespace Pioneer.Validation
                 yield return ValidationUtil.WaitUntil(() => cleared, WaitSecondsFor(solution), _ => { });
                 _manager.Cleared -= onCleared;
                 yield return null;
-                _result.AddUseCase(Group, "클리어 판정", "별 3개 획득 시 클리어 화면 표시",
-                    cleared && _manager.CurrentState is ClearState && ValidationUtil.IsVisible(_clear) && _ball.Model.CollectedCount >= BallModel.StarCount,
+                _result.AddUseCase(Group, "클리어 판정", "목표 개수의 별 획득 시 클리어 화면 표시",
+                    cleared && _manager.CurrentState is ClearState && ValidationUtil.IsVisible(_clear) && _ball.Model.CollectedCount >= _ball.Model.RequiredStarCount,
                     $"정답 #{solution.Index} ({solution.Direction}, {solution.PlacementText()}), 별 {_ball.Model.CollectedCount}개");
                 if (_clear != null)
                 {
@@ -501,7 +501,7 @@ namespace Pioneer.Validation
             }
             else
             {
-                _result.AddUseCase(Group, "클리어 판정", "별 3개 획득 시 클리어 화면 표시", CheckStatus.Skip, "정답이 없어 클리어할 배치가 없습니다.");
+                _result.AddUseCase(Group, "클리어 판정", "목표 개수의 별 획득 시 클리어 화면 표시", CheckStatus.Skip, "정답이 없어 클리어할 배치가 없습니다.");
             }
 
             _map.RemoveAllPlaced();

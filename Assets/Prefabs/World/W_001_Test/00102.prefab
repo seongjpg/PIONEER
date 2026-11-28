@@ -2487,6 +2487,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7838212768301172576}
   - component: {fileID: 6110658325639630453}
+  - component: {fileID: 900000000000000000}
   m_Layer: 0
   m_Name: 00102
   m_TagString: Untagged
@@ -12868,3 +12869,16 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &900000000000000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6512159368323028310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a84caa66814423cabce7738306b0334, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _requiredStarCount: 3

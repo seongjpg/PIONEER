@@ -51,7 +51,7 @@ namespace Pioneer.Validation
             yield return null;
             yield return new WaitForFixedUpdate();
 
-            var model = new SimMap { SceneName = map.gameObject.scene.name };
+            var model = new SimMap { SceneName = map.gameObject.scene.name, RequiredStarCount = map.RequiredStarCount };
             ReadGrid(model);
             ReadBall(model, ball);
 

@@ -13556,6 +13556,7 @@ GameObject:
   m_Component:
   - component: {fileID: 702116333832498842}
   - component: {fileID: 3582029323698743183}
+  - component: {fileID: 900000000000000000}
   m_Layer: 0
   m_Name: MapGrid
   m_TagString: Untagged
@@ -13694,3 +13695,16 @@ SceneRoots:
   m_Roots:
   - {fileID: 862155435}
   - {fileID: 702116333832498842}
+--- !u!114 &900000000000000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4550695693168180396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a84caa66814423cabce7738306b0334, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _requiredStarCount: 3

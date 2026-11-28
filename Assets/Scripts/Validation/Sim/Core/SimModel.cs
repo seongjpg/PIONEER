@@ -143,6 +143,7 @@ namespace Pioneer.Validation.Sim
     {
         public int Version = 1;
         public string SceneName = string.Empty;
+        public int RequiredStarCount = 3;
 
         // 격자
         public float OriginX;
