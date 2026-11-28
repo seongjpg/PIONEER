@@ -47,6 +47,11 @@ namespace Pioneer.UI
             {
                 _selectionActionView.DeleteClicked += HandleDeleteClicked;
                 _selectionActionView.RotateClicked += HandleRotateClicked;
+                _selectionActionView.MoveDragStarted += HandleMoveDragStarted;
+                _selectionActionView.MoveDragged += HandleMoveDragged;
+                _selectionActionView.MoveDragEnded += HandleMoveDragEnded;
+                _selectionActionView.MoveClicked += HandleMoveClicked;
+                _selectionActionView.DirectionClicked += HandleDirectionClicked;
             }
 
             if (_pauseView != null)
@@ -85,6 +90,11 @@ namespace Pioneer.UI
             {
                 _selectionActionView.DeleteClicked -= HandleDeleteClicked;
                 _selectionActionView.RotateClicked -= HandleRotateClicked;
+                _selectionActionView.MoveDragStarted -= HandleMoveDragStarted;
+                _selectionActionView.MoveDragged -= HandleMoveDragged;
+                _selectionActionView.MoveDragEnded -= HandleMoveDragEnded;
+                _selectionActionView.MoveClicked -= HandleMoveClicked;
+                _selectionActionView.DirectionClicked -= HandleDirectionClicked;
             }
 
             if (_pauseView != null)
@@ -141,20 +151,40 @@ namespace Pioneer.UI
             UpdatePlacementPreview();
         }
 
-        // 맵에서 고른 오브젝트 옆에 삭제 아이콘을, 회전할 수 있으면 위에 회전 아이콘을 띄운다 (끌어서 옮기는 동안은 둘 다 숨긴다)
+        // 맵에서 고른 오브젝트 왼쪽에 삭제, 위에 이동, 회전할 수 있으면 오른쪽에 회전 아이콘을 띄운다
+        // 맵에서 바로 끌어 옮기는 동안은 모두 숨기고, 이동 버튼으로 옮기는 동안은 옮겨 갈 칸을 따라간다
         private void UpdateSelectionActions()
         {
             if (_selectionActionView == null) return;
 
-            if (!_placementController.IsMovingSelection
+            bool draggingOnMap = _placementController.IsMovingSelection && !_placementController.IsMovingByHandle;
+            if (!draggingOnMap
                 && _placementController.TryGetSelectionAnchor(out Vector2 leftScreen)
+                && _placementController.TryGetSelectionRightAnchor(out Vector2 rightScreen)
                 && _placementController.TryGetSelectionTopAnchor(out Vector2 topScreen))
             {
-                _selectionActionView.Show(leftScreen, topScreen, _placementController.CanRotateSelected);
+                _selectionActionView.Show(leftScreen, rightScreen, topScreen,
+                    _placementController.CanRotateSelected, _placementController.IsTapMoveArmed);
             }
             else
             {
                 _selectionActionView.Hide();
+            }
+
+            // 편집 중에는 공 둘레에 지금 방향 화살표를 늘 띄우고, 공을 누르거나 탭했으면 4개 모두 띄운다
+            // 커서(마우스, 누르고 있는 손가락)가 있는 영역의 방향을 미리 강조한다
+            bool hasPointer = Input.touchCount > 0 || Input.mousePresent;
+            Vector2 pointer = Input.touchCount > 0 ? Input.GetTouch(0).position : (Vector2)Input.mousePosition;
+            _placementController.UpdateDirectionHover(pointer, hasPointer);
+
+            if (_placementController.TryGetBallArrowAnchors(out Vector2 up, out Vector2 down, out Vector2 left, out Vector2 right))
+            {
+                _selectionActionView.ShowDirectionArrows(up, down, left, right, _placementController.CurrentDirection,
+                    _placementController.HoverDirection, _placementController.IsChoosingDirection);
+            }
+            else
+            {
+                _selectionActionView.HideDirectionArrows();
             }
         }
 
@@ -169,7 +199,10 @@ namespace Pioneer.UI
             _placementPreview.SetGridVisible(placing);
             if (!placing) return;
 
-            if (_inputRouter.TryGetPointer(out Vector2 screenPosition)
+            // 이동 버튼(UI)을 끄는 중이면 그 위치를, 아니면 맵 입력 위치를 쓴다
+            bool hasPointer = _placementController.TryGetSelectionMovePointer(out Vector2 screenPosition)
+                || _inputRouter.TryGetPointer(out screenPosition);
+            if (hasPointer
                 && _placementController.TryGetPreviewTarget(screenPosition, out Vector3 world, out Vector3Int cell, out bool canPlace))
             {
                 _placementPreview.SetPointer(world);
@@ -196,7 +229,9 @@ namespace Pioneer.UI
         // 클리어 창을 연다 (월드의 마지막 맵이면 다음 맵 버튼을 숨김)
         private void HandleCleared()
         {
-            if (_clearView != null) _clearView.Show(_mapLoader.HasNextMap());
+            if (_clearView == null) return;
+            string next = HudView.FormatStage(_mapLoader.CurrentWorld, _mapLoader.CurrentMapIndex + 1);
+            _clearView.Show(_mapLoader.HasNextMap(), next);
         }
 
         // 남은 수량을 목록에 반영한다. 선택 중인 오브젝트가 0개가 되면 선택을 푼다 (명세 3.5)
@@ -258,6 +293,36 @@ namespace Pioneer.UI
             _placementController.RotateSelected();
         }
 
+        // 이동 아이콘 끌기 시작: 고른 오브젝트를 옮기는 중으로 둔다
+        private void HandleMoveDragStarted(Vector2 screenPosition)
+        {
+            _placementController.BeginSelectionMove(screenPosition);
+        }
+
+        // 이동 아이콘 끄는 중: 미리보기 위치를 갱신한다
+        private void HandleMoveDragged(Vector2 screenPosition)
+        {
+            _placementController.UpdateSelectionMove(screenPosition);
+        }
+
+        // 이동 아이콘 놓음: 맵 위면 그 칸으로 옮기고 선택을 유지하며, UI 위면 취소한다
+        private void HandleMoveDragEnded(Vector2 screenPosition, bool canceled)
+        {
+            _placementController.EndSelectionMove(screenPosition, canceled);
+        }
+
+        // 이동 아이콘 탭: 탭 이동 모드를 켜거나 끈다 (다음 맵 탭 칸으로 옮기고 선택 유지)
+        private void HandleMoveClicked()
+        {
+            _placementController.ToggleTapMove();
+        }
+
+        // 공 방향 화살표 탭: 그 방향으로 정한다
+        private void HandleDirectionClicked(Vector2Int direction)
+        {
+            _placementController.SetBallDirection(direction);
+        }
+
         // 입력 라우터의 목록 판정: 펼친 서랍의 슬롯 위일 때만 목록 드래그로 본다 (접힌 서랍의 빈자리는 맵 입력)
         private bool IsOverObjectSlot(Vector2 screenPosition)
         {
@@ -301,6 +366,7 @@ namespace Pioneer.UI
             {
                 _pauseView.Volume.SetVolumes(settings.MasterVolume, settings.SfxVolume, settings.BgmVolume);
             }
+            _pauseView.SetTitle($"Stage {HudView.FormatStage(_mapLoader.CurrentWorld, _mapLoader.CurrentMapIndex)}");
             _pauseView.SetVisible(true);
         }
 

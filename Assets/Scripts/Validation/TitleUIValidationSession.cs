@@ -11,6 +11,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using Pioneer.Data;
 using Pioneer.Objects;
 using Pioneer.UI;
@@ -58,7 +59,7 @@ namespace Pioneer.Validation
                 "지정한 맵 씬 중 MapContainer에 등록되고 해금된 맵이 없어 인게임 진입을 건너뜁니다.");
 
             Result.AddUseCase("맵 선택 화면", "월드로 돌아가기", "NFR: Android 뒤로 가기 버튼도 같은 동작", CheckStatus.Manual,
-                "에디터에서 뒤로 가기 키를 흉내 낼 수 없습니다. 기기에서 확인하세요 (현재 스크립트에서 뒤로 가기 입력 처리 코드를 찾지 못함).");
+                "에디터에서 뒤로 가기 키를 흉내 낼 수 없습니다. 기기에서 확인하세요 (TitleUIController.Update가 Escape 키로 처리).");
 
             yield return CheckQuit();
         }
@@ -87,11 +88,13 @@ namespace Pioneer.Validation
             const string group = "설정 창";
             SettingsData settings = _gameManager.Settings;
 
-            // 설정 창 열기
-            Button settingsButton = ValidationUtil.GetField<Button>(_titleView, "_settingsButton");
-            bool opened = ValidationUtil.Click(settingsButton);
-            yield return null;
-            Add("타이틀", "설정 창 열기", "설정 버튼 한 번 탭으로 창 표시", opened && ValidationUtil.IsVisible(_settingsView));
+            // 설정 창 열기: 타이틀에는 버튼이 없고, 월드 선택 화면 오른쪽 위 톱니 버튼으로 연다 (열 때 페이드가 있어 보일 때까지 기다린다)
+            yield return OpenWorldSelect();
+            Button settingsButton = ValidationUtil.GetField<Button>(_worldSelectView, "_settingsButton");
+            bool clicked = ValidationUtil.Click(settingsButton);
+            bool opened = false;
+            yield return ValidationUtil.WaitUntil(() => ValidationUtil.IsVisible(_settingsView), WaitLimit, ok => opened = ok);
+            Add("월드 선택", "설정 창 열기", "톱니 버튼 한 번 탭으로 창 표시", clicked && opened);
 
             VolumeSettingsView volume = _settingsView.Volume;
             Slider master = ValidationUtil.GetField<Slider>(volume, "_masterSlider");
@@ -104,9 +107,9 @@ namespace Pioneer.Validation
             Add("타이틀", "설정 창 열기", "저장된 값으로 슬라이더 초기화", slidersMatch,
                 $"저장값 {settings.MasterVolume:0.00}/{settings.SfxVolume:0.00}/{settings.BgmVolume:0.00}, 슬라이더 {master?.value:0.00}/{sfx?.value:0.00}/{bgm?.value:0.00}");
 
-            Button startButton = ValidationUtil.GetField<Button>(_titleView, "_startButton");
-            bool blocked = IsCoveredBy(startButton, _settingsView.transform, out string hitName);
-            Add("타이틀", "설정 창 열기", "NFR: 창 뒤의 버튼은 눌리지 않음", blocked, $"시작 버튼 위치의 맨 위 UI: {hitName}");
+            Button behindButton = ValidationUtil.GetField<Button>(_worldSelectView, "_backButton");
+            bool blocked = IsCoveredBy(behindButton, _settingsView.transform, out string hitName);
+            Add("월드 선택", "설정 창 열기", "NFR: 창 뒤의 버튼은 눌리지 않음", blocked, $"뒤로 버튼 위치의 맨 위 UI: {hitName}");
 
             if (volume != null)
             {
@@ -170,8 +173,8 @@ namespace Pioneer.Validation
             Button close = ValidationUtil.GetField<Button>(_settingsView, "_closeButton");
             bool closed = ValidationUtil.Click(close);
             yield return null;
-            Add(group, "설정 창 닫기", "닫기 탭 시 창을 닫고 연 화면(타이틀)으로 복귀",
-                closed && ValidationUtil.IsHidden(_settingsView) && ValidationUtil.IsVisible(_titleView));
+            Add(group, "설정 창 닫기", "닫기 탭 시 창을 닫고 연 화면(월드 선택)으로 복귀",
+                closed && ValidationUtil.IsHidden(_settingsView) && ValidationUtil.IsVisible(_worldSelectView));
 
             var repository = new LocalSaveRepository(ProgressPath);
             SettingsData reloaded = repository.LoadSettings();
@@ -195,10 +198,14 @@ namespace Pioneer.Validation
         {
             const string group = "맵 선택 화면";
 
-            // 맵 선택 화면 이동
-            Button startButton = ValidationUtil.GetField<Button>(_titleView, "_startButton");
+            // 맵 선택 화면 이동: 월드 선택에 있으면 타이틀로 돌아간 뒤, 타이틀 화면 탭(StartClicked)으로 시작한다
+            if (ValidationUtil.IsVisible(_worldSelectView))
+            {
+                ValidationUtil.Click(ValidationUtil.GetField<Button>(_worldSelectView, "_backButton"));
+                yield return ValidationUtil.WaitUntil(() => ValidationUtil.IsVisible(_titleView), WaitLimit, _ => { });
+            }
             float start = Time.realtimeSinceStartup;
-            bool clicked = ValidationUtil.Click(startButton);
+            bool clicked = StartFromTitle();
             bool shown = false;
             yield return ValidationUtil.WaitUntil(() => ValidationUtil.IsVisible(_worldSelectView), WaitLimit, ok => shown = ok);
             float elapsed = Time.realtimeSinceStartup - start;
@@ -210,7 +217,6 @@ namespace Pioneer.Validation
 
             // 월드 카드: 해금된 월드만 선택 가능 (모든 월드를 넘겨 보며 확인)
             int worldCount = Model.GetWorldCount();
-            Button next = ValidationUtil.GetField<Button>(_worldSelectView, "_nextButton");
             int mismatched = 0;
             var lockDetail = new List<string>();
             for (int i = 0; i < worldCount; i++)
@@ -222,7 +228,7 @@ namespace Pioneer.Validation
                 if (canClick != unlocked) mismatched++;
                 lockDetail.Add($"W{world + 1}:{(unlocked ? "열림" : "잠김")}/{(canClick ? "누름가능" : "누름불가")}");
                 if (worldCount <= 1) break;
-                ValidationUtil.Click(next);
+                SlideNext();
                 yield return new WaitForSecondsRealtime(0.4f);
             }
             Add(group, "월드 선택", "해금된 월드만 선택 가능", mismatched == 0, string.Join(", ", lockDetail));
@@ -298,13 +304,34 @@ namespace Pioneer.Validation
 
         private IEnumerator SlideTo(int world)
         {
-            Button next = ValidationUtil.GetField<Button>(_worldSelectView, "_nextButton");
             int guard = Model.GetWorldCount() + 1;
             while (_worldSelectView.CurrentWorld != world && guard-- > 0)
             {
-                ValidationUtil.Click(next);
+                SlideNext();
                 yield return new WaitForSecondsRealtime(0.4f);
             }
+        }
+
+        // 타이틀 화면 탭과 같다 (타이틀에는 버튼이 없어 시작 이벤트를 직접 낸다)
+        private bool StartFromTitle()
+        {
+            return ValidationUtil.IsVisible(_titleView) && ValidationUtil.RaiseEvent(_titleView, "StartClicked");
+        }
+
+        // 월드 선택 화면이 아니면 타이틀에서 시작해 월드 선택이 보일 때까지 기다린다 (원형 전환 시간 포함)
+        private IEnumerator OpenWorldSelect()
+        {
+            if (ValidationUtil.IsVisible(_worldSelectView)) yield break;
+            StartFromTitle();
+            yield return ValidationUtil.WaitUntil(() => ValidationUtil.IsVisible(_worldSelectView), WaitLimit, _ => { });
+        }
+
+        // 다음 월드로 넘긴다: 화살표 버튼이 있으면 누르고, 없으면(화면 좌우 탭·스와이프 방식) 넘기기를 직접 부른다
+        private void SlideNext()
+        {
+            if (ValidationUtil.Click(ValidationUtil.GetField<Button>(_worldSelectView, "_nextButton"))) return;
+            MethodInfo slide = typeof(WorldSelectView).GetMethod("Slide", BindingFlags.Instance | BindingFlags.NonPublic);
+            slide?.Invoke(_worldSelectView, new object[] { 1 });
         }
 
         // ── 인게임 (GameManager가 있는 실제 흐름) ─────────────────────────
@@ -314,8 +341,7 @@ namespace Pioneer.Validation
             if (!Job.AllowedMapScenes.Contains(target.Entry.MapSceneName)) yield break;
 
             // 타이틀 → 시작하기 → 월드 → 맵 타일
-            ValidationUtil.Click(ValidationUtil.GetField<Button>(_titleView, "_startButton"));
-            yield return ValidationUtil.WaitUntil(() => ValidationUtil.IsVisible(_worldSelectView), WaitLimit, _ => { });
+            yield return OpenWorldSelect();
             yield return SlideTo(target.World);
             ValidationUtil.Click(CurrentCardButton());
             yield return ValidationUtil.WaitUntil(() => ValidationUtil.IsVisible(_mapSelectView), WaitLimit, _ => { });
@@ -382,7 +408,8 @@ namespace Pioneer.Validation
             if (hud != null && pause != null)
             {
                 ValidationUtil.Click(ValidationUtil.GetField<Button>(hud, "_pauseButton"));
-                yield return null;
+                // 일시정지 창은 열 때 짧게 페이드하므로 다 보일 때까지 기다린다
+                yield return ValidationUtil.WaitUntil(() => ValidationUtil.IsVisible(pause), 1f, _ => { });
                 Add("일시정지", "일시정지", "일시정지 탭 시 UI 표시(GameManager 있는 실제 흐름)", ValidationUtil.IsVisible(pause) && manager.IsPaused);
                 Slider master = ValidationUtil.GetField<Slider>(pause.Volume, "_masterSlider");
                 Add("설정 창", "설정 창 열기", "일시정지 창에서도 저장된 볼륨 표시",
@@ -421,10 +448,11 @@ namespace Pioneer.Validation
             if (ValidationUtil.IsVisible(_worldSelectView)) ValidationUtil.Click(ValidationUtil.GetField<Button>(_worldSelectView, "_backButton"));
             yield return ValidationUtil.WaitUntil(() => ValidationUtil.IsVisible(_titleView), WaitLimit, _ => { });
 
-            Button quit = ValidationUtil.GetField<Button>(_titleView, "_quitButton");
-            if (!ValidationUtil.CanClick(quit))
+            // 종료 버튼이 없어졌다: 타이틀에서 뒤로가기 키를 누른 것과 같은 TitleUIController.HandleQuitClicked를 부른다
+            MethodInfo quit = typeof(TitleUIController).GetMethod("HandleQuitClicked", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (quit == null || !ValidationUtil.IsVisible(_titleView))
             {
-                Add("타이틀", "게임 종료", "종료 탭 시 설정·진행도 저장 후 종료", CheckStatus.Fail, "종료 버튼을 누를 수 없습니다.");
+                Add("타이틀", "게임 종료", "뒤로가기(타이틀) 시 설정·진행도 저장 후 종료", CheckStatus.Fail, "타이틀 화면으로 돌아오지 못했거나 종료 처리를 찾지 못했습니다.");
                 yield break;
             }
 
@@ -438,7 +466,7 @@ namespace Pioneer.Validation
             WriteResult();
 
             ExitPlayModeWhenDone = false;
-            ValidationUtil.Click(quit);
+            quit.Invoke(_title, null);
             yield return null;
         }
 
