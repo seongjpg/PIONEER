@@ -8,6 +8,7 @@ using UnityEngine.Tilemaps;
 namespace Pioneer.Objects
 {
     // 맵 루트: 오브젝트 등록·배치 반영·런 상태 관리
+    [RequireComponent(typeof(MapStarGoal))]
     public class MapRoot : MonoBehaviour
     {
         [SerializeField] private Grid _grid;
@@ -31,6 +32,8 @@ namespace Pioneer.Objects
             }
         }
         public PlacementInventory Inventory => _inventory;
+        public int RequiredStarCount => TryGetComponent<MapStarGoal>(out var goal)
+            ? goal.RequiredStarCount : Pioneer.Ball.BallModel.DefaultRequiredStarCount;
 
         // MapGrid 생성과 참조 캐싱
         private void Awake()

@@ -17,7 +17,7 @@ MonoBehaviour:
   - _mapId: W_001_M1
     _mapScene: {fileID: 102900000, guid: 450a6a1985061e349b0bc73bf0e6f82e, type: 3}
     _mapSceneName: 00101
-    _spawnCell: {x: -5, y: 3, z: 0}
+    _spawnCell: {x: -5, y: 2, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: W_001_M2
     _mapScene: {fileID: 102900000, guid: c9384b21eb8e20741bf8c96b799a241c, type: 3}
