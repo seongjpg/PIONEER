@@ -22,70 +22,70 @@ MonoBehaviour:
   - _mapId: 00202
     _mapScene: {fileID: 102900000, guid: fdbb93e596a55f7cb778fb9234c87200, type: 3}
     _mapSceneName: 00202
-    _spawnCell: {x: -4, y: -3, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: 00203
     _mapScene: {fileID: 102900000, guid: 39ada771c31655b3b342b6b01f14320e, type: 3}
     _mapSceneName: 00203
-    _spawnCell: {x: -4, y: 0, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: 00204
     _mapScene: {fileID: 102900000, guid: 88eb487bdfa35acbb687df26ae43874b, type: 3}
     _mapSceneName: 00204
-    _spawnCell: {x: -5, y: 0, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: 00205
     _mapScene: {fileID: 102900000, guid: 196eff1e2b97533499cefe3c6ce3afb9, type: 3}
     _mapSceneName: 00205
-    _spawnCell: {x: -5, y: 1, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: 00206
     _mapScene: {fileID: 102900000, guid: 2b3421d8d7a55eb88d692cad76475875, type: 3}
     _mapSceneName: 00206
-    _spawnCell: {x: -5, y: -4, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: 00207
     _mapScene: {fileID: 102900000, guid: 337052dd08075e4fa2a899805d4c5cf1, type: 3}
     _mapSceneName: 00207
-    _spawnCell: {x: -4, y: -5, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: 00208
     _mapScene: {fileID: 102900000, guid: 81b1382cd4705e5888e69ae2c63f3c0c, type: 3}
     _mapSceneName: 00208
-    _spawnCell: {x: -12, y: 10, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: 00209
     _mapScene: {fileID: 102900000, guid: 68dc5476c5755d1e9474db6ba2b35865, type: 3}
     _mapSceneName: 00209
-    _spawnCell: {x: -12, y: 6, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: 00210
     _mapScene: {fileID: 102900000, guid: ea2676ea20db508c832a617e58c9b04c, type: 3}
     _mapSceneName: 00210
-    _spawnCell: {x: -12, y: 6, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: 00211
     _mapScene: {fileID: 102900000, guid: 287713a0a7585f22bde7e7ab2a7a78e9, type: 3}
     _mapSceneName: 00211
-    _spawnCell: {x: -12, y: 6, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: 00212
     _mapScene: {fileID: 102900000, guid: b409580192bd545b83eb2b0c80d6c46a, type: 3}
     _mapSceneName: 00212
-    _spawnCell: {x: -12, y: -2, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: 00213
     _mapScene: {fileID: 102900000, guid: 482303e30b1a5ab2afbf808a859fbb5a, type: 3}
     _mapSceneName: 00213
-    _spawnCell: {x: -12, y: 10, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: 00214
     _mapScene: {fileID: 102900000, guid: 8e021df6439f5defbe3331a18a5ea6fd, type: 3}
     _mapSceneName: 00214
-    _spawnCell: {x: -12, y: -6, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
   - _mapId: 00215
     _mapScene: {fileID: 102900000, guid: 6fcad64b7b4a599fa5c769b4909134c6, type: 3}
     _mapSceneName: 00215
-    _spawnCell: {x: -12, y: -2, z: 0}
+    _spawnCell: {x: 0, y: 0, z: 0}
     _bgmClip: {fileID: 0}
