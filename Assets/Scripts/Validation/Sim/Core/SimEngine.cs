@@ -41,7 +41,6 @@ namespace Pioneer.Validation.Sim
     {
         public const int Never = int.MaxValue;
 
-        private const int MaxStars = 3;
         private const float TeleportThreshold = 0.9f;  // RunTraceRecorder: 한 스텝에 이만큼 넘게 움직이면 순간 이동
         private const float RecorderSideShrink = 0.02f;
         private const int DomainMargin = 3;
@@ -1188,11 +1187,13 @@ namespace Pioneer.Validation.Sim
             _recording = false;
         }
 
-        // BallModel.CollectStar (3개째면 클리어)
+        // BallModel.CollectStar와 같은 맵별 목표를 사용한다.
         private void CollectStar()
         {
+            int required = Math.Max(1, _map.RequiredStarCount);
+            if (_stars >= required) return;
             _stars++;
-            if (_stars >= MaxStars)
+            if (_stars >= required)
             {
                 _running = false;
                 ClearPending();

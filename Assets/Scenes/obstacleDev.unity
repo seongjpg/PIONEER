@@ -796,6 +796,7 @@ GameObject:
   - component: {fileID: 1974957819}
   - component: {fileID: 1974957816}
   - component: {fileID: 1974957817}
+  - component: {fileID: 900000000000000000}
   m_Layer: 0
   m_Name: Grid
   m_TagString: Untagged
@@ -1386,3 +1387,16 @@ SceneRoots:
   - {fileID: 1483633968}
   - {fileID: 34006837}
   - {fileID: 2094770768}
+--- !u!114 &900000000000000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974957815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a84caa66814423cabce7738306b0334, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _requiredStarCount: 3
