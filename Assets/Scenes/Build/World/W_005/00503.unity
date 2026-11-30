@@ -204,7 +204,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 956302106}
-  m_Mesh: {fileID: 4300000, guid: f98a0ac21a375834dafcca2a588dd388, type: 2}
+  m_Mesh: {fileID: 4300000, guid: f231eb12ce495b144b3d2c3f2b0b591e, type: 2}
 --- !u!1 &1775453350
 GameObject:
   m_ObjectHideFlags: 0
@@ -394,7 +394,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2103502358}
-  m_Mesh: {fileID: 4300000, guid: 26e8b8ed151f53748875bf07dec85a0d, type: 2}
+  m_Mesh: {fileID: 4300000, guid: cc47404803fb84f4a956fab11829e167, type: 2}
 --- !u!1839735485 &565849126659317717
 Tilemap:
   m_ObjectHideFlags: 0
@@ -1942,16 +1942,6 @@ Tilemap:
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 3
-      dummyAlignment: 0
-      m_AllTileFlags: 6
-  - first: {x: 0, y: -4, z: 0}
-    second:
-      serializedVersion: 2
-      m_TileIndex: 4
-      m_TileSpriteIndex: 0
-      m_TileMatrixIndex: 0
-      m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 0
       dummyAlignment: 0
       m_AllTileFlags: 6
   - first: {x: 1, y: -4, z: 0}
@@ -3514,7 +3504,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 9f51558430f51564888a8cb7c85f46a4, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 001de20c1e7c1c24482142d762b25772, type: 2}
-  - m_RefCount: 95
+  - m_RefCount: 94
     m_Data: {fileID: 11400000, guid: f3eb13eae49da4849a27f3f8fb9a3bc3, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: f6234738797a8824791ecf1c398a31c6, type: 2}
@@ -3525,7 +3515,7 @@ Tilemap:
   - m_RefCount: 0
     m_Data: {fileID: 0}
   m_TileSpriteArray:
-  - m_RefCount: 95
+  - m_RefCount: 94
     m_Data: {fileID: 21300000, guid: 1b707ef7cc84dc6418b8ad58e4e46013, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
@@ -3544,7 +3534,7 @@ Tilemap:
   - m_RefCount: 1
     m_Data: {fileID: 21300000, guid: bb64d9bea15447843ad9ae9e2a85efba, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 310
+  - m_RefCount: 309
     m_Data:
       e00: 1
       e01: 0
@@ -3563,10 +3553,10 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 310
+  - m_RefCount: 309
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray:
-  - m_RefCount: 95
+  - m_RefCount: 94
     m_Data: {fileID: 8540736746276730571, guid: 46216ec1bb6a35745a897b3c7a493428, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
@@ -10344,7 +10334,7 @@ MonoBehaviour:
   _slots:
   - _tile: {fileID: 11400000, guid: 2962b8eff515cc24eba7f1491d5012ef, type: 2}
     _count: 2
-  - _tile: {fileID: 11400000, guid: 2962b8eff515cc24eba7f1491d5012ef, type: 2}
+  - _tile: {fileID: 11400000, guid: b7879db6a9799d642a07d30f7bbc7b5d, type: 2}
     _count: 2
   - _tile: {fileID: 11400000, guid: 1d8438e4c4a47d245960fc1ac1a50df2, type: 2}
     _count: 1
@@ -10533,6 +10523,7 @@ GameObject:
   - component: {fileID: 1015285705071503904}
   - component: {fileID: 1788056941849841375}
   - component: {fileID: 8860215449404666273}
+  - component: {fileID: 8860215449404666274}
   m_Layer: 0
   m_Name: MapGrid
   m_TagString: Untagged
@@ -10555,6 +10546,19 @@ MonoBehaviour:
   _theme: {fileID: 535484361961174072, guid: a035b46b42855ad682d3e3620f778b89, type: 3}
   _asset: {fileID: 1640112202611110003, guid: 7c3ab9221e5741db9e298a7269756168, type: 3}
   _objectTilemap: {fileID: 565849126659317717}
+--- !u!114 &8860215449404666274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8860215449404666272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a84caa66814423cabce7738306b0334, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _requiredStarCount: 3
 --- !u!1 &8928807690870310039
 GameObject:
   m_ObjectHideFlags: 0

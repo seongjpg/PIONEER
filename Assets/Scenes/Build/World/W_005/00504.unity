@@ -2770,6 +2770,19 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &900000000000000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8860215449404666272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a84caa66814423cabce7738306b0334, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _requiredStarCount: 3
 --- !u!4 &1015285705071503904
 Transform:
   m_ObjectHideFlags: 0
@@ -9461,7 +9474,7 @@ MonoBehaviour:
   - _tile: {fileID: 11400000, guid: 3606e4b80022e4147ad0ca34d073f4e6, type: 2}
     _count: 3
   - _tile: {fileID: 11400000, guid: 9f51558430f51564888a8cb7c85f46a4, type: 2}
-    _count: 3
+    _count: 1
 --- !u!1 &4323241773221460529
 GameObject:
   m_ObjectHideFlags: 0
@@ -9693,16 +9706,3 @@ SceneRoots:
   m_Roots:
   - {fileID: 1015285705071503904}
   - {fileID: 1613210338}
---- !u!114 &900000000000000000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8860215449404666272}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a84caa66814423cabce7738306b0334, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  _requiredStarCount: 3

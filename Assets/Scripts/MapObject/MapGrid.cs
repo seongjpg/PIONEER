@@ -64,6 +64,16 @@ namespace Pioneer.Objects
             return _grid.WorldToCell(worldPosition);
         }
 
+        // 칸 범위가 차지하는 월드 영역을 반환한다 (카메라 위치·줌 제한 기준)
+        public Bounds GetWorldBounds()
+        {
+            Vector3 min = _grid.CellToWorld(_cellBounds.min);
+            Vector3 max = _grid.CellToWorld(_cellBounds.max);
+            Bounds bounds = new Bounds();
+            bounds.SetMinMax(Vector3.Min(min, max), Vector3.Max(min, max));
+            return bounds;
+        }
+
         // 칸이 맵 범위 안인지 반환한다
         public bool IsInside(Vector3Int cell)
         {
