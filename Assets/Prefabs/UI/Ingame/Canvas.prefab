@@ -6585,7 +6585,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: World Select
+  m_text: Map Select
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 03bbe25ae54d6b947b193e02c6661e85, type: 2}
   m_sharedMaterial: {fileID: 8588264849975348338, guid: 03bbe25ae54d6b947b193e02c6661e85, type: 2}
@@ -18317,7 +18317,7 @@ GameObject:
   - component: {fileID: 5474650910446079809}
   - component: {fileID: 1627005894036672655}
   m_Layer: 5
-  m_Name: WorldSelectButton
+  m_Name: MapSelectButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21126,7 +21126,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6308347663724317624, guid: e0f4c52d23c044646b01d7fd8735c7a7, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4283055663
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 6308347663724317624, guid: e0f4c52d23c044646b01d7fd8735c7a7, type: 3}
       propertyPath: m_TextStyleHashCode

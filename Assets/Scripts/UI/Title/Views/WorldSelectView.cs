@@ -2,7 +2,7 @@
 // 의존: WorldCardView, UITween, CanvasGroup, EventSystem (입력을 이벤트로 TitleUIController에 알린다)
 // 입력: 화면 폭의 왼쪽 1/3 탭 = 이전, 오른쪽 1/3 탭 = 다음, 왼쪽으로 스와이프 = 다음, 오른쪽 = 이전 (사용자 결정 2026-11-14, 화살표 대신).
 //       탭과 스와이프는 이 화면의 배경 Image가 받은 이벤트가 이 컴포넌트까지 올라와서 처리된다. 화살표 버튼 칸은 비워도 된다.
-//       좌우 꺾쇠 화살표(요청 2026-11-30): 넘길 수 있다는 표시로 바깥쪽으로 들썩이고, 넘긴 쪽은 잠깐 커진다. 월드가 하나면 숨긴다.
+//       좌우 꺾쇠 화살표(요청 2026-11-30): 넘길 수 있다는 표시. 애니메이션 없이 고정이고, 월드가 하나면 숨긴다.
 // 비고: 카드 수와 내용(번호, 열림)은 Controller가 BuildCards·SetCard로 준다. 카드 오브젝트는 두 장만 만들어 번갈아 쓴다.
 //       넘김: 0.3초 ease-out, 나가는 카드는 화면 폭만큼 밀려 나가고 들어오는 카드는 반대쪽 화면 밖에서 들어온다(명세 4.4).
 //       넘기는 도중 다시 누르면 진행 중인 넘김을 끝 상태로 보낸 뒤 다음 넘김을 시작한다.
@@ -52,12 +52,6 @@ namespace Pioneer.UI
         [SerializeField, Range(0.1f, 0.5f), Tooltip("화면 폭에서 왼쪽·오른쪽 탭 영역이 차지하는 비율")] private float _sideTapRatio = 1f / 3f;
         [SerializeField, Tooltip("넘기기로 인정할 가로 스와이프 거리 (Canvas 단위)")] private float _swipeDistance = 60f;
 
-        [Header("좌우 넘김 화살표 연출 (지오메트리 대시 참고)")]
-        [SerializeField, Tooltip("화살표가 바깥쪽으로 들썩이는 거리 (Canvas 단위)")] private float _arrowNudge = 5f;
-        [SerializeField, Tooltip("들썩임 한 번의 주기 (초)")] private float _arrowNudgePeriod = 1.1f;
-        [SerializeField, Tooltip("넘길 때 그쪽 화살표가 커지는 배율")] private float _arrowPunchScale = 1.25f;
-        [SerializeField] private float _arrowPunchDuration = 0.18f;
-
         private readonly List<CardData> _data = new List<CardData>();
         private CanvasGroup _canvasGroup;
         private Canvas _rootCanvas;
@@ -69,13 +63,6 @@ namespace Pioneer.UI
         private bool _isLeaving;
         private Coroutine _slideRoutine;
         private Coroutine _ballRoutine;
-        // 화살표 버튼 안의 그림(Icon 자식, 없으면 버튼 자신)과 그 원래 위치, 커짐 연출 시작 시각
-        private RectTransform _prevIcon;
-        private RectTransform _nextIcon;
-        private Vector2 _prevIconHome;
-        private Vector2 _nextIconHome;
-        private float _prevPunchTime = -10f;
-        private float _nextPunchTime = -10f;
 
         public event Action<int> WorldSelected;
         public event Action BackClicked;
@@ -102,44 +89,23 @@ namespace Pioneer.UI
             _backButton.onClick.AddListener(() => BackClicked?.Invoke());
             // 화살표는 없어도 된다 (화면 좌우 탭과 스와이프로 넘긴다)
             if (_settingsButton != null) _settingsButton.onClick.AddListener(() => SettingsClicked?.Invoke());
-            _prevIcon = FindArrowIcon(_prevButton, out _prevIconHome);
-            _nextIcon = FindArrowIcon(_nextButton, out _nextIconHome);
             if (_prevButton != null) _prevButton.onClick.AddListener(() => Slide(-1));
             if (_nextButton != null) _nextButton.onClick.AddListener(() => Slide(1));
         }
 
-        // 화살표 버튼 안의 "Icon" 자식을 찾는다 (없으면 버튼 자신을 움직인다)
-        private static RectTransform FindArrowIcon(Button button, out Vector2 home)
-        {
-            home = default;
-            if (button == null) return null;
-            Transform icon = button.transform.Find("Icon");
-            var rect = (RectTransform)(icon != null ? icon : button.transform);
-            home = rect.anchoredPosition;
-            return rect;
-        }
-
-        // 좌우 화살표 연출: 넘길 수 있다는 표시로 바깥쪽으로 천천히 들썩이고, 넘긴 쪽은 잠깐 커졌다 돌아온다
+        // 좌우 화살표: 애니메이션 없이 고정 (사용자 결정 2026-11-30). 넘길 월드가 하나뿐이면 숨긴다
         private void Update()
         {
             if (_canvasGroup.alpha <= 0f) return;
             bool canSlide = _data.Count > 1;
-            float wave = _arrowNudgePeriod > 0f ? 0.5f - 0.5f * Mathf.Cos(Time.unscaledTime / _arrowNudgePeriod * Mathf.PI * 2f) : 0f;
-            AnimateArrow(_prevButton, _prevIcon, _prevIconHome, -1f, wave, _prevPunchTime, canSlide);
-            AnimateArrow(_nextButton, _nextIcon, _nextIconHome, 1f, wave, _nextPunchTime, canSlide);
+            SetArrowVisible(_prevButton, canSlide);
+            SetArrowVisible(_nextButton, canSlide);
         }
 
-        // 화살표 하나의 위치(바깥쪽 들썩임)와 크기(넘길 때 커짐)를 정한다. 넘길 월드가 하나뿐이면 숨긴다
-        private void AnimateArrow(Button button, RectTransform icon, Vector2 home, float side, float wave, float punchTime, bool visible)
+        // 화살표 버튼을 켜거나 끈다 (바뀔 때만)
+        private static void SetArrowVisible(Button button, bool visible)
         {
-            if (button == null || icon == null) return;
-            if (button.gameObject.activeSelf != visible) button.gameObject.SetActive(visible);
-            if (!visible) return;
-
-            icon.anchoredPosition = home + new Vector2(side * _arrowNudge * wave, 0f);
-            float t = _arrowPunchDuration > 0f ? (Time.unscaledTime - punchTime) / _arrowPunchDuration : 1f;
-            float punch = t < 1f ? Mathf.Lerp(_arrowPunchScale, 1f, UITween.Evaluate(UIEase.EaseOut, t)) : 1f;
-            icon.localScale = new Vector3(punch, punch, 1f);
+            if (button != null && button.gameObject.activeSelf != visible) button.gameObject.SetActive(visible);
         }
 
         // 화면 왼쪽·오른쪽 영역 탭: 이전·다음 월드 (가운데는 카드 버튼이 먼저 받는다)
@@ -231,8 +197,6 @@ namespace Pioneer.UI
         {
             if (_isLeaving || _data.Count <= 1 || _currentCard == null || _spareCard == null) return;
             FinishSlide();
-            if (direction < 0) _prevPunchTime = Time.unscaledTime;
-            else _nextPunchTime = Time.unscaledTime;
 
             int nextWorld = Wrap(_currentWorld + direction);
             WorldCardView outgoing = _currentCard;

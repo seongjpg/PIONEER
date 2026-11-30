@@ -23,6 +23,8 @@ namespace Pioneer.UI
         [SerializeField] private SelectionActionView _selectionActionView;
 
         private PlacementInventory _inventory;
+        // 공 방향 화살표 4개의 화면 모양 (매 프레임 다시 채운다)
+        private readonly PlacementController.ArrowAnchor[] _arrowAnchors = new PlacementController.ArrowAnchor[4];
 
         // View·Manager·입력 이벤트 구독
         private void OnEnable()
@@ -177,9 +179,9 @@ namespace Pioneer.UI
             Vector2 pointer = Input.touchCount > 0 ? Input.GetTouch(0).position : (Vector2)Input.mousePosition;
             _placementController.UpdateDirectionHover(pointer, hasPointer);
 
-            if (_placementController.TryGetBallArrowAnchors(out Vector2 up, out Vector2 down, out Vector2 left, out Vector2 right, out float cellSize))
+            if (_placementController.TryGetBallArrowAnchors(_arrowAnchors))
             {
-                _selectionActionView.ShowDirectionArrows(up, down, left, right, cellSize, _placementController.CurrentDirection,
+                _selectionActionView.ShowDirectionArrows(_arrowAnchors, _placementController.CurrentDirection,
                     _placementController.HoverDirection, _placementController.IsChoosingDirection);
             }
             else

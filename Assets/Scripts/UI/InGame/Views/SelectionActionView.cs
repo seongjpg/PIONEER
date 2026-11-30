@@ -140,20 +140,18 @@ namespace Pioneer.UI
             image.raycastTarget = false;
         }
 
-        // 공 칸의 상하좌우 이웃 칸 가운데에 방향 화살표를 보인다. 화살표 크기는 칸의 화면 크기를 따라가 맵과 함께 커지고 작아진다
+        // 공 칸의 상하좌우 이웃 타일에 방향 화살표를 보인다 (순서: 위, 아래, 왼쪽, 오른쪽)
+        // 화살표는 그 타일이 화면에 보이는 모양을 따른다: 가운데에 놓이고, 맵 격자 방향을 가리키며, 기울어진 카메라에서는 타일처럼 납작해진다
         // 상태 배율: 나머지 = 기본, 지금 방향 = 선택 완료, 고르려는 방향 = 선택 예정(가장 크게)
         // showAll이 거짓이면 지금 방향 화살표 하나만 보인다 (늘 보이는 출발 방향 표시)
-        public void ShowDirectionArrows(Vector2 upScreen, Vector2 downScreen, Vector2 leftScreen, Vector2 rightScreen, float cellScreenSize,
-            Vector2Int current, Vector2Int? hover, bool showAll)
+        public void ShowDirectionArrows(PlacementController.ArrowAnchor[] anchors, Vector2Int current, Vector2Int? hover, bool showAll)
         {
-            if (!CacheCanvas()) return;
+            if (!CacheCanvas() || anchors == null || anchors.Length < 4) return;
 
-            float canvasScale = _rootCanvas.scaleFactor > 0f ? _rootCanvas.scaleFactor : 1f;
-            float arrowSize = Mathf.Clamp(cellScreenSize / canvasScale * _arrowCellRatio, _arrowMinSize, _arrowMaxSize);
-            ShowArrow(0, _arrowUp, upScreen, Vector2Int.up, arrowSize, current, hover, showAll);
-            ShowArrow(1, _arrowDown, downScreen, Vector2Int.down, arrowSize, current, hover, showAll);
-            ShowArrow(2, _arrowLeft, leftScreen, Vector2Int.left, arrowSize, current, hover, showAll);
-            ShowArrow(3, _arrowRight, rightScreen, Vector2Int.right, arrowSize, current, hover, showAll);
+            ShowArrow(0, _arrowUp, anchors[0], Vector2Int.up, current, hover, showAll);
+            ShowArrow(1, _arrowDown, anchors[1], Vector2Int.down, current, hover, showAll);
+            ShowArrow(2, _arrowLeft, anchors[2], Vector2Int.left, current, hover, showAll);
+            ShowArrow(3, _arrowRight, anchors[3], Vector2Int.right, current, hover, showAll);
         }
 
         // 공 방향 화살표를 모두 숨긴다
@@ -165,9 +163,9 @@ namespace Pioneer.UI
             SetVisible(_arrowRight, false);
         }
 
-        // 화살표 하나를 이웃 칸 가운데에 바깥쪽을 가리키게 둔다. 상태 배율은 목표값으로 부드럽게 바뀐다
-        // 버튼에 손으로 넣은 Pivot·회전은 무시하고 여기서 다시 정한다 (가운데 Pivot, 방향에 맞춘 Z 회전)
-        private void ShowArrow(int index, Button arrow, Vector2 cellScreen, Vector2Int direction, float arrowSize,
+        // 화살표 하나를 이웃 타일 가운데에 두고, 화면에 보이는 격자 방향(바깥쪽)으로 돌리고, 타일의 화면 모양만큼 늘이고 줄인다
+        // 상태 배율은 목표값으로 부드럽게 바뀐다. 버튼에 손으로 넣은 Pivot·회전은 무시하고 여기서 다시 정한다
+        private void ShowArrow(int index, Button arrow, PlacementController.ArrowAnchor anchor, Vector2Int direction,
             Vector2Int current, Vector2Int? hover, bool showAll)
         {
             if (arrow == null) return;
@@ -184,17 +182,26 @@ namespace Pioneer.UI
             float step = 1f - Mathf.Exp(-_arrowScaleSpeed * Time.unscaledDeltaTime);
             _arrowScales[index] = Mathf.Lerp(_arrowScales[index], target, step);
             RectTransform rect = (RectTransform)arrow.transform;
-            // 버튼의 긴 변이 arrowSize가 되도록 맞춘 뒤 상태 배율을 곱한다
+            float canvasScale = _rootCanvas.scaleFactor > 0f ? _rootCanvas.scaleFactor : 1f;
+            // 화살표 그림이 가리키는 축 = 타일의 진행 방향 길이, 가로지르는 축 = 타일의 옆 방향 길이 (Canvas 단위)
+            float along = anchor.AlongSize / canvasScale * _arrowCellRatio;
+            float across = anchor.AcrossSize / canvasScale * _arrowCellRatio;
+            // 큰 쪽이 최소·최대 크기 안에 들도록 둘을 같은 비율로 맞춘다 (납작한 비율은 유지)
+            float longest = Mathf.Max(along, across);
+            float clamp = longest > 0f ? Mathf.Clamp(longest, _arrowMinSize, _arrowMaxSize) / longest : 1f;
             float baseSize = Mathf.Max(rect.rect.width, rect.rect.height);
-            float scale = _arrowScales[index] * (baseSize > 0f ? arrowSize / baseSize : 1f);
+            float unit = baseSize > 0f ? _arrowScales[index] * clamp / baseSize : 1f;
 
             rect.pivot = new Vector2(0.5f, 0.5f);
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            rect.localRotation = Quaternion.Euler(0f, 0f, angle - _arrowSpriteAngle);
-            rect.localScale = new Vector3(scale, scale, 1f);
+            rect.localRotation = Quaternion.Euler(0f, 0f, anchor.Angle - _arrowSpriteAngle);
+            // 그림이 오른쪽(0°)을 가리킬 때 x가 진행 방향이다. 위·아래를 가리키는 그림이면 축을 바꾼다
+            bool spriteSideways = Mathf.Abs(Mathf.Cos(_arrowSpriteAngle * Mathf.Deg2Rad)) >= 0.5f;
+            rect.localScale = spriteSideways
+                ? new Vector3(along * unit, across * unit, 1f)
+                : new Vector3(across * unit, along * unit, 1f);
             if (arrow.image != null) arrow.image.color = isCurrent || isHover ? _arrowCurrentColor : _arrowIdleColor;
 
-            Place(rect, cellScreen, Vector2.zero);
+            Place(rect, anchor.Position, Vector2.zero);
         }
 
         // 선택된 칸 왼쪽에 삭제, 위에 이동, 회전할 수 있으면 오른쪽에 회전 아이콘을 보인다 (탭 이동 모드면 이동 아이콘 강조)
