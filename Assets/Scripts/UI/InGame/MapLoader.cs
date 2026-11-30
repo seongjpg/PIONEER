@@ -139,7 +139,11 @@ namespace Pioneer.UI
             if (_ball != null) _ball.Model.ConfigureStarGoal(_currentMap.RequiredStarCount);
             PlaceBall(_currentMap);
             PlaceReverseBalls(scene, _currentMap);
-            if (_cameraController != null) _cameraController.FocusOn(_currentMap.GetWorldBounds());
+            if (_cameraController != null)
+            {
+                Quaternion? cameraRotation = entry.TryGetCameraRotation(out Quaternion rotation) ? rotation : (Quaternion?)null;
+                _cameraController.FocusOn(_currentMap.MapGrid, cameraRotation);
+            }
             AudioController.Current?.PlayMapBgm(entry.BgmClip);
             MapLoaded?.Invoke(_currentMap);
         }

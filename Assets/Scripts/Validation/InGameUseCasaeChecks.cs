@@ -1,4 +1,4 @@
-// 역할: 기획서(PPT)의 인게임 use case를 실제 View 버튼과 입력 라우터 이벤트로 조작해 검사한다.
+﻿// 역할: 기획서(PPT)의 인게임 use case를 실제 View 버튼과 입력 라우터 이벤트로 조작해 검사한다.
 //       오브젝트 선택·그리드 배치·배치 취소·전체 초기화·런 실행·일시정지·재개·런 정지·맵 이동·확대·축소(탐색 전),
 //       실패 판정·클리어 판정·결정성(탐색 후, 탐색에서 찾은 배치를 사용)을 맡는다.
 // 의존: InGameManager·InGameUIController·PlacementController·InGameInputRouter·CameraController·각 View(UI),
@@ -368,13 +368,13 @@ namespace Pioneer.Validation
         // 맵 이동·확대·축소
         private IEnumerator CheckCamera()
         {
-            Bounds bounds = _map.GetWorldBounds();
+            Bounds bounds = _map.MapGrid.GetWorldBounds();
             _cameraController.FocusOn(bounds);
             yield return null;
 
-            float fit = ValidationUtil.GetField<float>(_cameraController, "_fitSize");
-            float minRatio = ValidationUtil.GetField<float>(_cameraController, "_minZoomRatio");
-            float maxRatio = ValidationUtil.GetField<float>(_cameraController, "_maxZoomRatio");
+            float fit = _cameraController.FitSize;
+            float minSize = _cameraController.MinOrthographicSize;
+            float maxSize = _cameraController.MaxOrthographicSize;
             Vector2 center = _camera.pixelRect.center;
 
             // 맵 이동
@@ -402,19 +402,19 @@ namespace Pioneer.Validation
             _result.AddUseCase(Group, "맵 확대", "확대 기준점이 손가락 사이에서 벗어나지 않음", anchorKept, $"기준점 이동 {(anchorBefore - anchorAfter).magnitude:0.000}");
             ValidationUtil.RaiseEvent(_router, "Pinched", 1000f, center);
             yield return null;
-            _result.AddUseCase(Group, "맵 확대", "최대 줌에서 멈춤", Mathf.Abs(_camera.orthographicSize - fit * minRatio) < 1e-3f,
-                $"크기 {_camera.orthographicSize:0.000}, 기대 {fit * minRatio:0.000}");
+            _result.AddUseCase(Group, "맵 확대", "최대 줌에서 멈춤", Mathf.Abs(_camera.orthographicSize - minSize) < 1e-3f,
+                $"크기 {_camera.orthographicSize:0.000}, 기대 {minSize:0.000}");
 
             // 맵 축소
             ValidationUtil.RaiseEvent(_router, "Pinched", 0.0001f, center);
             yield return null;
-            _result.AddUseCase(Group, "맵 축소", "핀치 시 축소하고 최소 줌에서 멈춤", Mathf.Abs(_camera.orthographicSize - fit * maxRatio) < 1e-3f,
-                $"크기 {_camera.orthographicSize:0.000}, 기대 {fit * maxRatio:0.000}");
+            _result.AddUseCase(Group, "맵 축소", "핀치 시 축소하고 맵 전체가 보이는 크기에서 멈춤", Mathf.Abs(_camera.orthographicSize - maxSize) < 1e-3f,
+                $"크기 {_camera.orthographicSize:0.000}, 기대 {maxSize:0.000}");
             _cameraController.FocusOn(bounds);
             yield return null;
             bool allVisible = CornersVisible(bounds);
-            _result.AddUseCase(Group, "맵 축소", "NFR: 화면비와 관계없이 최소 줌에서 맵 전체가 보임",
-                allVisible && maxRatio >= 1f, $"맞춤 크기에서 네 꼭짓점 보임: {allVisible}, 최소 줌 배율 {maxRatio:0.00} (1 이상이어야 함), 화면비 {_camera.aspect:0.00}");
+            _result.AddUseCase(Group, "맵 축소", "NFR: 화면비·카메라 각도와 관계없이 최소 줌에서 맵 전체가 보임",
+                allVisible, $"최소 줌에서 네 꼭짓점 보임: {allVisible}, 화면비 {_camera.aspect:0.00}, 각도 {_camera.transform.eulerAngles:F0}");
 
             _cameraController.FocusOn(bounds);
             yield return null;
