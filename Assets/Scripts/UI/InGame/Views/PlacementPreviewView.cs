@@ -59,6 +59,8 @@ namespace Pioneer.UI
         private Mesh _lineMesh;
         private Mesh _fillMesh;
         private Mesh _selectionMesh;
+        private Mesh _blockedMesh;
+        private Material _blockedMaterial;
         private Vector3Int? _selectionCell;
 
         private MapGrid _mapGrid;
@@ -106,6 +108,14 @@ namespace Pioneer.UI
             _lineRenderer = CreateMeshChild("Grid lines", _lineMesh, _lineMaterial, _sortingOrder + 1);
             _selectionRenderer = CreateMeshChild("Selection frame", _selectionMesh, _selectionMaterial, _sortingOrder + 2);
 
+            // 금지 칸은 실행 중에도 바닥에 X로 표시한다. 렌더러만 만들며 물리 오브젝트는 생성하지 않는다.
+            _blockedMaterial = new Material(_selectionMaterial) { name = "Placement blocked cells" };
+            Color blockedColor = new Color(1f, 0.65f, 0.2f, 0.55f);
+            _blockedMaterial.SetColor(BaseColorId, blockedColor);
+            _blockedMaterial.SetColor(AccentColorId, blockedColor);
+            _blockedMesh = new Mesh { name = "Placement blocked marks" };
+            CreateMeshChild("Placement blocked marks", _blockedMesh, _blockedMaterial, _sortingOrder + 1);
+
             GameObject ghost = new GameObject("Ghost");
             ghost.transform.SetParent(transform, false);
             _ghost = ghost.AddComponent<SpriteRenderer>();
@@ -126,6 +136,8 @@ namespace Pioneer.UI
             if (_lineMesh != null) Destroy(_lineMesh);
             if (_fillMesh != null) Destroy(_fillMesh);
             if (_selectionMesh != null) Destroy(_selectionMesh);
+            if (_blockedMesh != null) Destroy(_blockedMesh);
+            if (_blockedMaterial != null) Destroy(_blockedMaterial);
         }
 
         // 맵의 바닥 칸으로 그리드 선과 채움 메시를 만든다
@@ -136,6 +148,7 @@ namespace Pioneer.UI
             _floorCells.Clear();
             _lineMesh.Clear();
             _fillMesh.Clear();
+            _blockedMesh.Clear();
             ClearPointer();
             ClearSelection();
             if (_mapGrid == null) return;
@@ -159,6 +172,7 @@ namespace Pioneer.UI
 
             BuildFill();
             BuildLines();
+            BuildBlockedMarks();
 
             float inner = _innerRadiusCells * _cellSize;
             float outer = Mathf.Max(_outerRadiusCells * _cellSize, inner + 0.0001f);
@@ -272,6 +286,26 @@ namespace Pioneer.UI
                 AddQuad(vertices, triangles, sw, sw + _xAxis, sw + _xAxis + _yAxis, sw + _yAxis);
             }
             ApplyMesh(_fillMesh, vertices, triangles);
+        }
+
+        private void BuildBlockedMarks()
+        {
+            var vertices = new List<Vector3>();
+            var triangles = new List<int>();
+            foreach (Vector3Int cell in _floorCells)
+            {
+                if (!_mapGrid.IsPlacementBlocked(cell)) continue;
+                Vector3 center = ToSurface(_mapGrid.CellToWorldCenter(cell), 1f);
+                Vector3 diagonalA = (_xAxis + _yAxis) * 0.22f;
+                Vector3 diagonalB = (_xAxis - _yAxis) * 0.22f;
+                Vector3 widthA = diagonalB.normalized * (_cellSize * 0.025f);
+                Vector3 widthB = diagonalA.normalized * (_cellSize * 0.025f);
+                AddQuad(vertices, triangles, center - diagonalA - widthA, center + diagonalA - widthA,
+                    center + diagonalA + widthA, center - diagonalA + widthA);
+                AddQuad(vertices, triangles, center - diagonalB - widthB, center + diagonalB - widthB,
+                    center + diagonalB + widthB, center - diagonalB + widthB);
+            }
+            ApplyMesh(_blockedMesh, vertices, triangles);
         }
 
         // 바닥 칸의 네 변을 겹치지 않게 모아 얇은 사각형으로 그린다

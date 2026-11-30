@@ -5,6 +5,7 @@ using System;
 using System.Collections;
 using Pioneer.Ball;
 using Pioneer.Objects;
+using Pioneer.ReverseBall;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -133,8 +134,16 @@ namespace Pioneer.UI
             SceneManager.SetActiveScene(scene);
 
             _currentMap.MapGrid.SetSpawnCell(entry.SpawnCell);
+            if (!_currentMap.TryGetComponent<MapStarGoal>(out _))
+                Debug.LogWarning($"[MapLoader] '{scene.name}'에 MapStarGoal이 없어 기본 별 목표를 사용합니다.", _currentMap);
+            if (_ball != null) _ball.Model.ConfigureStarGoal(_currentMap.RequiredStarCount);
             PlaceBall(_currentMap);
-            if (_cameraController != null) _cameraController.FocusOn(_currentMap.GetWorldBounds());
+            PlaceReverseBalls(scene, _currentMap);
+            if (_cameraController != null)
+            {
+                Quaternion? cameraRotation = entry.TryGetCameraRotation(out Quaternion rotation) ? rotation : (Quaternion?)null;
+                _cameraController.FocusOn(_currentMap.MapGrid, cameraRotation);
+            }
             AudioController.Current?.PlayMapBgm(entry.BgmClip);
             MapLoaded?.Invoke(_currentMap);
         }
@@ -186,5 +195,28 @@ namespace Pioneer.UI
         {
             if (_ball != null) _ball.SetSpawn(map.MapGrid, map.MapGrid.SpawnCell);
         }
+
+        // 맵에 배치한 추종체의 위치를 스폰 칸으로 정하고 InGame 씬의 원본 공에 연결한다
+        private void PlaceReverseBalls(Scene scene, MapRoot map)
+        {
+            if (_ball == null) return;
+
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                foreach (ReverseBallController follower in root.GetComponentsInChildren<ReverseBallController>(true))
+                {
+                    Vector3Int spawnCell = map.MapGrid.WorldToCell(follower.transform.position);
+                    follower.SetSpawn(map.MapGrid, spawnCell);
+                    BindReverseBall(follower, map);
+                }
+            }
+        }
+
+        // 맵 연결 후 타일이 생성한 추종체도 같은 원본에 연결한다
+        public void BindReverseBall(ReverseBallController follower, MapRoot map)
+        {
+            if (_ball == null || map != _currentMap) return;
+            follower.SetSource(_ball);
+        }
     }
-}   
+}

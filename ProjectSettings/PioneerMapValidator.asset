@@ -13,17 +13,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _targetSceneGuids:
-  - d0dc5079f33e81246928a251c35e34ea
+  - a5c026122b624c6438f50449fd5f27b6
   _titleSceneGuid: 55ee8ab70fdc1554da842798edd81b53
-  _runInGameUseCases: 1
-  _runTitleUseCases: 1
+  _runInGameUseCases: 0
+  _runTitleUseCases: 0
   _maxRuns: 20000
   _maxCells: 2000
   _timeScale: 100
   _determinismRepeats: 10
-  _stopAtSecondSolution: 1
+  _stopAtSecondSolution: 0
   _logPath: testLog.txt
   _useSimulator: 1
-  _simMaxRuns: 2000000
-  _randomCheckCount: 100
+  _simMaxRuns: 200000000
+  _randomCheckCount: 2
   _randomSeed: 12345

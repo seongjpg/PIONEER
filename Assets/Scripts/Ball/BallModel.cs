@@ -8,16 +8,38 @@ namespace Pioneer.Ball
     // 공의 별 획득·사망·클리어 상태
     public class BallModel
     {
-        // 맵마다 별은 3개다
-        public const int StarCount = 3;
+        public const int DefaultRequiredStarCount = 3;
 
         private int _collectedCount;
+        private int _requiredStarCount = DefaultRequiredStarCount;
+        private bool _cleared;
+        private BallModel _starSource;
 
         public event Action StarCollected;
         public event Action Died;
         public event Action Cleared;
 
-        public int CollectedCount => _collectedCount;
+        public int CollectedCount => _starSource != null ? _starSource.CollectedCount : _collectedCount;
+        public int RequiredStarCount => _starSource != null ? _starSource.RequiredStarCount : _requiredStarCount;
+
+        // 새 맵의 목표를 적용하고 이전 맵의 획득 진행을 비운다.
+        public void ConfigureStarGoal(int requiredStarCount)
+        {
+            if (requiredStarCount < 1) throw new ArgumentOutOfRangeException(nameof(requiredStarCount));
+            if (_starSource != null)
+            {
+                _starSource.ConfigureStarGoal(requiredStarCount);
+                return;
+            }
+            _requiredStarCount = requiredStarCount;
+            ResetStars();
+        }
+
+        // 추종체의 별 진행만 원본에 연결한다. 재질과 사망 상태는 각 공이 관리한다.
+        internal void SetStarSource(BallModel source)
+        {
+            _starSource = source;
+        }
 
         private BallMaterial _material = BallMaterial.Normal;
 
@@ -40,12 +62,23 @@ namespace Pioneer.Ball
             SetMaterial(BallMaterial.Normal);
         }
 
-        // 별을 하나 획득하고, 3개째면 클리어를 알린다
+        // 맵의 목표에 도달한 런에서 한 번만 클리어를 알린다.
         public void CollectStar()
         {
+            if (CollectedCount >= RequiredStarCount) return;
+
+            if (_starSource != null)
+            {
+                _starSource.CollectStar();
+                StarCollected?.Invoke();
+                return;
+            }
+
             _collectedCount++;
+            bool reachedGoal = !_cleared && _collectedCount >= _requiredStarCount;
+            if (reachedGoal) _cleared = true;
             StarCollected?.Invoke();
-            if (_collectedCount >= StarCount) Cleared?.Invoke();
+            if (reachedGoal) Cleared?.Invoke();
         }
 
         // 사망을 알린다
@@ -57,7 +90,13 @@ namespace Pioneer.Ball
         // 획득한 별을 모두 초기화한다 - 런 시작(Launch) 시 사용
         public void ResetStars()
         {
+            if (_starSource != null)
+            {
+                _starSource.ResetStars();
+                return;
+            }
             _collectedCount = 0;
+            _cleared = false;
         }
     }
 }

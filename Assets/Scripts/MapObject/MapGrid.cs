@@ -64,13 +64,29 @@ namespace Pioneer.Objects
             return _grid.WorldToCell(worldPosition);
         }
 
+        // 칸 범위가 차지하는 월드 영역을 반환한다 (카메라 위치·줌 제한 기준)
+        public Bounds GetWorldBounds()
+        {
+            Vector3 min = _grid.CellToWorld(_cellBounds.min);
+            Vector3 max = _grid.CellToWorld(_cellBounds.max);
+            Bounds bounds = new Bounds();
+            bounds.SetMinMax(Vector3.Min(min, max), Vector3.Max(min, max));
+            return bounds;
+        }
+
         // 칸이 맵 범위 안인지 반환한다
         public bool IsInside(Vector3Int cell)
         {
             return _cellBounds.Contains(cell);
         }
 
-        // 칸이 스폰칸이 아니고, 맵 안이고 비어 있어 배치할 수 있는지 반환한다
+        // 배치 금지 표시는 오브젝트가 없더라도 타일 자체가 칸을 점유한다.
+        public bool IsPlacementBlocked(Vector3Int cell)
+        {
+            return _objectTilemap.GetTile(cell) is PlacementBlockedTile;
+        }
+
+        // 플레이어 배치 전용 판정. 공·빔·바람·이동 블록의 이동 판정에는 사용하지 않는다.
         public bool CanPlace(Vector3Int cell)
         {
             return IsInside(cell) && !IsSpawnCell(cell) && !_objectTilemap.HasTile(cell);

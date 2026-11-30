@@ -368,13 +368,13 @@ namespace Pioneer.Validation
         // 맵 이동·확대·축소
         private IEnumerator CheckCamera()
         {
-            Bounds bounds = _map.GetWorldBounds();
+            Bounds bounds = _map.MapGrid.GetWorldBounds();
             _cameraController.FocusOn(bounds);
             yield return null;
 
-            float fit = ValidationUtil.GetField<float>(_cameraController, "_fitSize");
-            float minRatio = ValidationUtil.GetField<float>(_cameraController, "_minZoomRatio");
-            float maxRatio = ValidationUtil.GetField<float>(_cameraController, "_maxZoomRatio");
+            float fit = _cameraController.FitSize;
+            float minSize = _cameraController.MinOrthographicSize;
+            float maxSize = _cameraController.MaxOrthographicSize;
             Vector2 center = _camera.pixelRect.center;
 
             // 맵 이동
@@ -402,19 +402,19 @@ namespace Pioneer.Validation
             _result.AddUseCase(Group, "맵 확대", "확대 기준점이 손가락 사이에서 벗어나지 않음", anchorKept, $"기준점 이동 {(anchorBefore - anchorAfter).magnitude:0.000}");
             ValidationUtil.RaiseEvent(_router, "Pinched", 1000f, center);
             yield return null;
-            _result.AddUseCase(Group, "맵 확대", "최대 줌에서 멈춤", Mathf.Abs(_camera.orthographicSize - fit * minRatio) < 1e-3f,
-                $"크기 {_camera.orthographicSize:0.000}, 기대 {fit * minRatio:0.000}");
+            _result.AddUseCase(Group, "맵 확대", "최대 줌에서 멈춤", Mathf.Abs(_camera.orthographicSize - minSize) < 1e-3f,
+                $"크기 {_camera.orthographicSize:0.000}, 기대 {minSize:0.000}");
 
             // 맵 축소
             ValidationUtil.RaiseEvent(_router, "Pinched", 0.0001f, center);
             yield return null;
-            _result.AddUseCase(Group, "맵 축소", "핀치 시 축소하고 최소 줌에서 멈춤", Mathf.Abs(_camera.orthographicSize - fit * maxRatio) < 1e-3f,
-                $"크기 {_camera.orthographicSize:0.000}, 기대 {fit * maxRatio:0.000}");
+            _result.AddUseCase(Group, "맵 축소", "핀치 시 축소하고 맵 전체가 보이는 크기에서 멈춤", Mathf.Abs(_camera.orthographicSize - maxSize) < 1e-3f,
+                $"크기 {_camera.orthographicSize:0.000}, 기대 {maxSize:0.000}");
             _cameraController.FocusOn(bounds);
             yield return null;
             bool allVisible = CornersVisible(bounds);
-            _result.AddUseCase(Group, "맵 축소", "NFR: 화면비와 관계없이 최소 줌에서 맵 전체가 보임",
-                allVisible && maxRatio >= 1f, $"맞춤 크기에서 네 꼭짓점 보임: {allVisible}, 최소 줌 배율 {maxRatio:0.00} (1 이상이어야 함), 화면비 {_camera.aspect:0.00}");
+            _result.AddUseCase(Group, "맵 축소", "NFR: 화면비·카메라 각도와 관계없이 최소 줌에서 맵 전체가 보임",
+                allVisible, $"최소 줌에서 네 꼭짓점 보임: {allVisible}, 화면비 {_camera.aspect:0.00}, 각도 {_camera.transform.eulerAngles:F0}");
 
             _cameraController.FocusOn(bounds);
             yield return null;
@@ -426,14 +426,14 @@ namespace Pioneer.Validation
         {
             if (_ui == null && !Bind()) yield break;
 
-            // 별 3개 미만 클리어가 없었는지 (탐색한 모든 런)
+            // 목표 개수 미만 클리어가 없었는지 (탐색한 모든 런)
             int badClear = 0;
             foreach (CaseRecord record in allCases)
             {
-                if (record.Outcome == RunOutcome.Clear && record.Stars < Pioneer.Ball.BallModel.StarCount) badClear++;
+                if (record.Outcome == RunOutcome.Clear && record.Stars < _ball.Model.RequiredStarCount) badClear++;
             }
-            _result.AddUseCase(Group, "클리어 판정", "NFR: 별 3개를 얻지 않으면 클리어되지 않음(탐색한 모든 런)", badClear == 0,
-                $"탐색 런 {allCases.Count}개 중 별 3개 미만 클리어 {badClear}개");
+            _result.AddUseCase(Group, "클리어 판정", "NFR: 목표 개수만큼 별을 얻지 않으면 클리어되지 않음(탐색한 모든 런)", badClear == 0,
+                $"탐색 런 {allCases.Count}개 중 목표 개수 미만 클리어 {badClear}개");
 
             // 실패 판정: 사망한 경우 중 배치가 가장 적은 것을 런 버튼으로 실행
             CaseRecord deathCase = null;
@@ -484,8 +484,8 @@ namespace Pioneer.Validation
                 _manager.Cleared -= onCleared;
                 // 클리어 창은 열 때 짧게 페이드하므로 다 보일 때까지 기다린다
                 yield return ValidationUtil.WaitUntil(() => ValidationUtil.IsVisible(_clear), 1f, _ => { });
-                _result.AddUseCase(Group, "클리어 판정", "별 3개 획득 시 클리어 화면 표시",
-                    cleared && _manager.CurrentState is ClearState && ValidationUtil.IsVisible(_clear) && _ball.Model.CollectedCount >= BallModel.StarCount,
+                _result.AddUseCase(Group, "클리어 판정", "목표 개수의 별 획득 시 클리어 화면 표시",
+                    cleared && _manager.CurrentState is ClearState && ValidationUtil.IsVisible(_clear) && _ball.Model.CollectedCount >= _ball.Model.RequiredStarCount,
                     $"정답 #{solution.Index} ({solution.Direction}, {solution.PlacementText()}), 별 {_ball.Model.CollectedCount}개");
                 if (_clear != null)
                 {
@@ -503,7 +503,7 @@ namespace Pioneer.Validation
             }
             else
             {
-                _result.AddUseCase(Group, "클리어 판정", "별 3개 획득 시 클리어 화면 표시", CheckStatus.Skip, "정답이 없어 클리어할 배치가 없습니다.");
+                _result.AddUseCase(Group, "클리어 판정", "목표 개수의 별 획득 시 클리어 화면 표시", CheckStatus.Skip, "정답이 없어 클리어할 배치가 없습니다.");
             }
 
             _map.RemoveAllPlaced();

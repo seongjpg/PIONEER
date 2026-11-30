@@ -124,7 +124,9 @@ namespace Pioneer.Ball
             }
 
             // 정렬이 끝난 스텝에는 스냅·적용 후 바뀐 이동으로 이어서 움직여 멈칫거림을 없앤다
-            if (HasPendingChange && _alignStepsRemaining <= 0)
+            // 바람 도착 칸의 반사판은 정렬 스텝 계산에 오차가 있어도 바람 이동이 끝나는 스텝에 적용한다.
+            // 원래 방향을 먼저 복원하면 실제로 밀려온 방향이 아닌 방향으로 반사될 수 있다.
+            if (HasPendingChange && (_alignStepsRemaining <= 0 || IsTemporaryEndReflection()))
             {
                 ApplyPendingChange();
                 if (!_isRunning || _isDying) return;
@@ -290,6 +292,17 @@ namespace Pioneer.Ball
             return distance <= 0f ? 0 : Mathf.FloorToInt(distance / StepDistance);
         }
 
+        // 임시 이동의 도착 칸에 예약된 일반·회전 반사판만 처리 시점을 맞춘다.
+        // 벽·포탈·파이프 등 다른 오브젝트와 도착 칸 밖의 예약은 기존 정렬 순서를 유지한다.
+        private bool IsTemporaryEndReflection()
+        {
+            if (!HasTimedTemporary || _temporaryStepsRemaining > 0) return false;
+            if (!(_pendingMovementChanger is Rotate90Object) && !(_pendingMovementChanger is RotateReflector))
+                return false;
+
+            return _mapGrid.WorldToCell(_pendingSnapPosition) == _mapGrid.WorldToCell(_temporaryEndPosition);
+        }
+
         // 막는 오브젝트면 앞 칸 중앙, 아니면 오브젝트 칸 중앙을 스냅 위치로 반환한다
         private Vector3 GetSnapPosition(Vector3 targetPosition, bool isSolid)
         {
@@ -348,7 +361,15 @@ namespace Pioneer.Ball
         private void ApplyContactMovement(IBallMovementChanger source)
         {
             Vector2Int incoming = _currentMovement.Direction;
+            bool reflectsTemporary = _currentMovement.IsTemporary &&
+                (source is Rotate90Object || source is RotateReflector);
             ApplyMovement(source.CreateMovement(_currentMovement));
+            // 반사판의 영구 이동이 바람 이동을 대체했으므로 이전 방향 복귀 기록도 끝낸다.
+            if (reflectsTemporary && !_currentMovement.IsTemporary)
+            {
+                _suspendedMovements.Clear();
+                _temporaryStepsRemaining = 0;
+            }
             Vector2Int outgoing = _currentMovement.Direction;
             if (incoming != outgoing && source is GridObject surface)
                 TurnedAtContact?.Invoke(surface, incoming, outgoing);

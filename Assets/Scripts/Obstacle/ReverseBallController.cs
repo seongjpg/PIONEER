@@ -1,6 +1,6 @@
 ﻿// 역할: 원본 공의 이동량을 반대로 따라가고, 접촉한 오브젝트의 상태 변경과 사망·클리어를 처리한다.
 // 의존: BallController, BallModel, BallView, MapGrid, IBallStateChanger, IDirectionalInteractor
-// 원본의 직전 물리 스텝 위치를 읽으므로 한 스텝 늦게 추종하며, 별 획득 상태는 원본과 별도로 관리한다.
+// 원본의 직전 물리 스텝 위치를 읽으므로 한 스텝 늦게 추종하며, 별 획득 개수와 클리어는 원본에 합산한다.
 using System;
 using Pioneer.Ball;
 using Pioneer.Objects;
@@ -28,6 +28,7 @@ namespace Pioneer.ReverseBall
         private bool _isFailed;
         private bool _isSourceEnded;
         private bool _isCleared;
+        private bool _hasSpawn;
 
         public event Action Failed;
         public event Action Cleared;
@@ -39,8 +40,8 @@ namespace Pioneer.ReverseBall
         public Vector2Int InteractionDirection => CanInteract ? _interactionDirection : Vector2Int.zero;
 
         // 원본과 추종체가 실행 중일 때만 접촉 효과를 받는다.
-        private bool CanInteract => isActiveAndEnabled && _source != null && _source.isActiveAndEnabled
-            && _source.IsRunning && _wasRunning && !_isFailed && !_isSourceEnded && !_isCleared;
+        private bool CanInteract => _hasSpawn && isActiveAndEnabled && _source != null && _source.isActiveAndEnabled
+            && _source.IsRunning && !_source.IsDying && _wasRunning && !_isFailed && !_isSourceEnded && !_isCleared;
 
         // Rigidbody2D 캐싱과 Model 생성
         private void Awake()
@@ -63,7 +64,6 @@ namespace Pioneer.ReverseBall
         {
             _model.StarCollected += HandleStarCollected;
             _model.Died += Kill;
-            _model.Cleared += HandleCleared;
             if (_rigidbody != null) SubscribeSource();
         }
 
@@ -72,7 +72,6 @@ namespace Pioneer.ReverseBall
         {
             _model.StarCollected -= HandleStarCollected;
             _model.Died -= Kill;
-            _model.Cleared -= HandleCleared;
             UnsubscribeSource();
         }
 
@@ -81,6 +80,7 @@ namespace Pioneer.ReverseBall
         {
             _spawnPosition = mapGrid.CellToWorldCenter(spawnCell);
             Teleport(_spawnPosition);
+            _hasSpawn = true;
         }
 
         // 추종할 원본을 교체하고 현재 위치부터 이동량을 관찰한다
@@ -96,6 +96,7 @@ namespace Pioneer.ReverseBall
         {
             if (_source == null || _source.Model == null || _boundSource == _source) return;
             _boundSource = _source;
+            _model.SetStarSource(_source.Model);
             _sourceRigidbody = _source.GetComponent<Rigidbody2D>();
             _previousSourcePosition = _sourceRigidbody.position;
             _source.Model.Died += HandleSourceDied;
@@ -117,7 +118,7 @@ namespace Pioneer.ReverseBall
         // 원본의 실행 상태를 확인하고 직전 물리 스텝의 이동량만큼 반대로 움직인다
         private void FixedUpdate()
         {
-            if (_source == null || !_source.isActiveAndEnabled) return;
+            if (!_hasSpawn || _source == null || !_source.isActiveAndEnabled) return;
             SubscribeSource();
             if (_sourceRigidbody == null) return;
             Vector2 current = _sourceRigidbody.position;
@@ -161,7 +162,7 @@ namespace Pioneer.ReverseBall
             return Vector2Int.zero;
         }
 
-        // 추종체를 스폰 위치로 되돌리고 별·사망·클리어 상태를 초기화한다
+        // 추종체를 스폰 위치로 되돌리고 재질·사망·클리어 상태를 초기화한다
         public void ResetFollower()
         {
             Teleport(_spawnPosition);
@@ -170,7 +171,8 @@ namespace Pioneer.ReverseBall
             _isSourceEnded = false;
             _isCleared = false;
             _interactionDirection = Vector2Int.zero;
-            _model.ResetStars();
+            // 공유 별 개수는 원본 Launch에서 한 번만 초기화한다.
+            _model.ResetMaterial();
             if (_view != null) _view.SetVisible(true);
         }
 
@@ -190,25 +192,15 @@ namespace Pioneer.ReverseBall
             if (_view != null) _view.PlayStarCollected();
         }
 
-        // Model의 클리어를 받아 양쪽 이동을 멈추고 알린다
-        private void HandleCleared()
-        {
-            if (!CanInteract) return;
-            _isCleared = true;
-            _rigidbody.velocity = Vector2.zero;
-            _source.SetPaused(true);
-            Cleared?.Invoke();
-        }
-
         // 추종체 사망 연출을 시작하고 원본의 사망 처리로 게임 실패를 전달한다
         public void Kill()
         {
             if (_isFailed || _isSourceEnded || _isCleared || _source == null || !_source.IsRunning) return;
+            // 원본의 중복 사망·일시정지 검사와 사망 연출 흐름을 함께 사용한다.
+            if (!_source.TryKill()) return;
             _isFailed = true;
             _rigidbody.velocity = Vector2.zero;
             if (_view != null) _view.PlayDeath();
-            // 원본의 기존 공개 API를 사용해 사망 대기와 게임 실패 흐름에 연결한다.
-            _source.Model.Kill();
             Failed?.Invoke();
         }
 
@@ -222,13 +214,18 @@ namespace Pioneer.ReverseBall
         // 원본이 클리어하면 추종 이동을 멈추고 현재 위치를 유지한다
         private void HandleSourceCleared()
         {
+            if (_isCleared) return;
+            _isCleared = true;
             _isSourceEnded = true;
             _rigidbody.velocity = Vector2.zero;
+            Cleared?.Invoke();
         }
 
         // 물리 보간 없이 공을 즉시 옮긴다
         private void Teleport(Vector3 position)
         {
+            // 비활성 상태로 배치된 추종체도 맵 로드 시 스폰을 지정할 수 있다.
+            if (_rigidbody == null) _rigidbody = GetComponent<Rigidbody2D>();
             _rigidbody.position = position;
             transform.position = position;
         }

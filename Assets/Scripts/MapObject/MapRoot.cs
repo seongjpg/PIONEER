@@ -8,6 +8,7 @@ using UnityEngine.Tilemaps;
 namespace Pioneer.Objects
 {
     // 맵 루트: 오브젝트 등록·배치 반영·런 상태 관리
+    [RequireComponent(typeof(MapStarGoal))]
     public class MapRoot : MonoBehaviour
     {
         [SerializeField] private Grid _grid;
@@ -31,6 +32,8 @@ namespace Pioneer.Objects
             }
         }
         public PlacementInventory Inventory => _inventory;
+        public int RequiredStarCount => TryGetComponent<MapStarGoal>(out var goal)
+            ? goal.RequiredStarCount : Pioneer.Ball.BallModel.DefaultRequiredStarCount;
 
         // MapGrid 생성과 참조 캐싱
         private void Awake()
@@ -181,11 +184,7 @@ namespace Pioneer.Objects
         // 카메라 맞춤용 맵 영역을 반환한다
         public Bounds GetWorldBounds()
         {
-            Vector3 min = _grid.CellToWorld(_cellBounds.min);
-            Vector3 max = _grid.CellToWorld(_cellBounds.max);
-            Bounds bounds = new Bounds();
-            bounds.SetMinMax(Vector3.Min(min, max), Vector3.Max(min, max));
-            return bounds;
+            return MapGrid.GetWorldBounds();
         }
 
         // 플레이어 배치 칸을 비운다 (타일을 지우면 생성된 오브젝트도 함께 파괴된다)

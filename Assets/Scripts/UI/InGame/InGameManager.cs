@@ -1,4 +1,4 @@
-﻿// 역할: 편집·실행·클리어 상태를 전환하고 런·정지·클리어·맵 이동 흐름을 총괄한다.
+// 역할: 편집·실행·클리어 상태를 전환하고 런·정지·클리어·맵 이동 흐름을 총괄한다.
 // 의존: InGameState·EditState·RunState·ClearState, MapLoader, PlacementController, BallController(Ball), GameManager
 // 비고: 정지·사망은 모두 Stop으로 처리하고, 클리어는 Cleared 이벤트로 알린다. 맵 씬 로드 중에는 상태가 없고, 로드가 끝나면 편집 상태로 들어간다.
 using System;
@@ -148,7 +148,7 @@ namespace Pioneer.UI
             Cleared?.Invoke();
         }
 
-        // 공이 별 3개를 모두 얻으면 클리어를 보고하고 클리어 상태로 전환한다
+        // 공이 맵의 목표 개수만큼 별을 얻으면 클리어를 보고하고 클리어 상태로 전환한다
         private void HandleBallCleared()
         {
             GameManager gameManager = GameManager.Instance;

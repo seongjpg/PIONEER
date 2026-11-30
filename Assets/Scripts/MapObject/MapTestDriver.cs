@@ -1,4 +1,4 @@
-﻿//// 역할: UI 없이 템플릿 스크립트의 작동을 보여주기 위한 스크립트. 1번 키는 별 하나의 바로 아래에 벽 배치, Enter는 런·정지 전환이다.
+//// 역할: UI 없이 템플릿 스크립트의 작동을 보여주기 위한 스크립트. 1번 키는 별 하나의 바로 아래에 벽 배치, Enter는 런·정지 전환이다.
 //// 의존: MapRoot·PlaceableTile(Objects), BallController(Ball), StarObject(Test)
 //// UI 구현 이전에 플레이테스트 용 스크립트입니다
 //using Pioneer.Ball;
@@ -102,7 +102,7 @@
 //        // 별 획득을 기록한다
 //        private void HandleStarCollected()
 //        {
-//            Debug.Log($" 별 획득 ({_ball.Model.CollectedCount}/{BallModel.StarCount})");
+//            Debug.Log($" 별 획득 ({_ball.Model.CollectedCount}/{_ball.Model.RequiredStarCount})");
 //        }
 
 //        // 클리어를 기록한다 (공은 그 자리에 멈추고, Enter로 정지·복원)
