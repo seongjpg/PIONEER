@@ -2,6 +2,7 @@
 // 의존: WorldCardView, UITween, CanvasGroup, EventSystem (입력을 이벤트로 TitleUIController에 알린다)
 // 입력: 화면 폭의 왼쪽 1/3 탭 = 이전, 오른쪽 1/3 탭 = 다음, 왼쪽으로 스와이프 = 다음, 오른쪽 = 이전 (사용자 결정 2026-11-14, 화살표 대신).
 //       탭과 스와이프는 이 화면의 배경 Image가 받은 이벤트가 이 컴포넌트까지 올라와서 처리된다. 화살표 버튼 칸은 비워도 된다.
+//       좌우 꺾쇠 화살표(요청 2026-11-30): 넘길 수 있다는 표시. 애니메이션 없이 고정이고, 월드가 하나면 숨긴다.
 // 비고: 카드 수와 내용(번호, 열림)은 Controller가 BuildCards·SetCard로 준다. 카드 오브젝트는 두 장만 만들어 번갈아 쓴다.
 //       넘김: 0.3초 ease-out, 나가는 카드는 화면 폭만큼 밀려 나가고 들어오는 카드는 반대쪽 화면 밖에서 들어온다(명세 4.4).
 //       넘기는 도중 다시 누르면 진행 중인 넘김을 끝 상태로 보낸 뒤 다음 넘김을 시작한다.
@@ -90,6 +91,21 @@ namespace Pioneer.UI
             if (_settingsButton != null) _settingsButton.onClick.AddListener(() => SettingsClicked?.Invoke());
             if (_prevButton != null) _prevButton.onClick.AddListener(() => Slide(-1));
             if (_nextButton != null) _nextButton.onClick.AddListener(() => Slide(1));
+        }
+
+        // 좌우 화살표: 애니메이션 없이 고정 (사용자 결정 2026-11-30). 넘길 월드가 하나뿐이면 숨긴다
+        private void Update()
+        {
+            if (_canvasGroup.alpha <= 0f) return;
+            bool canSlide = _data.Count > 1;
+            SetArrowVisible(_prevButton, canSlide);
+            SetArrowVisible(_nextButton, canSlide);
+        }
+
+        // 화살표 버튼을 켜거나 끈다 (바뀔 때만)
+        private static void SetArrowVisible(Button button, bool visible)
+        {
+            if (button != null && button.gameObject.activeSelf != visible) button.gameObject.SetActive(visible);
         }
 
         // 화면 왼쪽·오른쪽 영역 탭: 이전·다음 월드 (가운데는 카드 버튼이 먼저 받는다)
