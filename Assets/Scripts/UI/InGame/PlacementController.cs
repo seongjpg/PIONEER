@@ -210,39 +210,30 @@ namespace Pioneer.UI
         }
 
         // 공 칸 네 변의 가운데를 화면 좌표로 구한다 (방향 화살표 위치). 편집 중에는 항상 (지금 방향 화살표는 늘 보인다)
-        public bool TryGetBallArrowAnchors(out Vector2 up, out Vector2 down, out Vector2 left, out Vector2 right)
+        // 공 칸의 위·아래·왼쪽·오른쪽 이웃 칸 가운데를 화면 좌표로 구한다 (방향 화살표 위치, 사용자 결정: 맵 타일 기준)
+        // cellScreenSize는 칸 한 변의 화면 길이(픽셀)다. 확대·축소에 맞춰 화살표 크기를 정하는 데 쓴다
+        // 편집 중에는 항상 참이다 (지금 방향 화살표는 늘 보인다)
+        public bool TryGetBallArrowAnchors(out Vector2 up, out Vector2 down, out Vector2 left, out Vector2 right, out float cellScreenSize)
         {
             up = down = left = right = default;
+            cellScreenSize = 0f;
             if (!_isEditable || _map == null) return false;
 
             Vector3Int cell = _map.MapGrid.SpawnCell;
-            Vector2 floorUp = EdgeScreen(cell, Vector3Int.up, new Vector3Int(1, 1, 0));
-            Vector2 floorDown = EdgeScreen(cell, Vector3Int.zero, Vector3Int.right);
-            Vector2 floorLeft = EdgeScreen(cell, Vector3Int.zero, Vector3Int.up);
-            Vector2 floorRight = EdgeScreen(cell, Vector3Int.right, new Vector3Int(1, 1, 0));
-
-            // 공은 바닥보다 떠 있어 원근 때문에 칸 가운데와 어긋나 보인다.
-            // 칸의 화면 크기 절반만 바닥에서 재고, 네 화살표는 공이 보이는 중심에서 위아래·좌우로 같은 거리에 둔다
-            Vector2 center = (floorUp + floorDown + floorLeft + floorRight) * 0.25f;
-            if (_inGameManager != null && _inGameManager.Ball != null)
-            {
-                center = _cameraController.WorldToScreen(_inGameManager.Ball.transform.position);
-            }
-            float halfWidth = Mathf.Abs(floorRight.x - floorLeft.x) * 0.5f;
-            float halfHeight = Mathf.Abs(floorUp.y - floorDown.y) * 0.5f;
-            up = center + new Vector2(0f, halfHeight);
-            down = center - new Vector2(0f, halfHeight);
-            left = center - new Vector2(halfWidth, 0f);
-            right = center + new Vector2(halfWidth, 0f);
+            up = CellCenterScreen(cell + Vector3Int.up);
+            down = CellCenterScreen(cell + Vector3Int.down);
+            left = CellCenterScreen(cell + Vector3Int.left);
+            right = CellCenterScreen(cell + Vector3Int.right);
+            cellScreenSize = 0.25f * (Mathf.Abs(right.x - left.x) + Mathf.Abs(up.y - down.y));
             return true;
         }
 
-        // 칸의 두 모서리(cell + a, cell + b) 가운데를 화면 좌표로 바꾼다
-        private Vector2 EdgeScreen(Vector3Int cell, Vector3Int a, Vector3Int b)
+        // 칸 가운데의 화면 좌표
+        private Vector2 CellCenterScreen(Vector3Int cell)
         {
-            MapGrid grid = _map.MapGrid;
-            return _cameraController.WorldToScreen((grid.CellToWorld(cell + a) + grid.CellToWorld(cell + b)) * 0.5f);
+            return _cameraController.WorldToScreen(CellCenterWorld(cell));
         }
+
 
         // 이동 버튼을 끄는 중이면 옮겨 갈 칸 가운데의 화면 좌표를 준다 (UI 끌기라 입력 라우터에는 위치가 없다)
         public bool TryGetSelectionMovePointer(out Vector2 screenPosition)

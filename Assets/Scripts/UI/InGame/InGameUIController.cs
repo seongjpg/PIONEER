@@ -177,9 +177,9 @@ namespace Pioneer.UI
             Vector2 pointer = Input.touchCount > 0 ? Input.GetTouch(0).position : (Vector2)Input.mousePosition;
             _placementController.UpdateDirectionHover(pointer, hasPointer);
 
-            if (_placementController.TryGetBallArrowAnchors(out Vector2 up, out Vector2 down, out Vector2 left, out Vector2 right))
+            if (_placementController.TryGetBallArrowAnchors(out Vector2 up, out Vector2 down, out Vector2 left, out Vector2 right, out float cellSize))
             {
-                _selectionActionView.ShowDirectionArrows(up, down, left, right, _placementController.CurrentDirection,
+                _selectionActionView.ShowDirectionArrows(up, down, left, right, cellSize, _placementController.CurrentDirection,
                     _placementController.HoverDirection, _placementController.IsChoosingDirection);
             }
             else
