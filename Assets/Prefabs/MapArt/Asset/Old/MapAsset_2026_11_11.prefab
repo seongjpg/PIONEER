@@ -112,6 +112,18 @@ MonoBehaviour:
     Sprite: {fileID: 0}
     SpriteRendererPath:
     SpriteZ: 0
+  - Tile: {fileID: 11400000, guid: 9f51558430f51564888a8cb7c85f46a4, type: 2}
+    Model: {fileID: -8679921383154817045, guid: c0aa09dcae0da7948bd77a6504f58e9a, type: 3}
+    ModelPart:
+    ModelOffset: {x: 0, y: 0, z: -0.0060000895}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: ForgeBasin
+      Slot: 0
+      Material: {fileID: 2100000, guid: b76d61fa6cb300b4c8344090f26e5286, type: 2}
+    Sprite: {fileID: 0}
+    SpriteRendererPath:
+    SpriteZ: 0
   - Tile: {fileID: 11400000, guid: 69041a1824246534b97e48c9305508fd, type: 2}
     Model: {fileID: -8679921383154817045, guid: 4dcf433f086a502aa6059a9d291c3dc8, type: 3}
     ModelPart: NF_F04_State_G1_OFF
@@ -928,25 +940,8 @@ MonoBehaviour:
     SpriteRendererPath: FiringArrow
     SpriteZ: 0
     SpawnedModel: {fileID: 8625449494099473443, guid: b8cd47dd2b1cd384cbe181745d90a5fa, type: 3}
-  - Tile: {fileID: 11400000, guid: 8c4675cbc270178429b4f59530e6b5ab, type: 2}
-    Model: {fileID: -8679921383154817045, guid: 03f4660bc9a051709b7f0013f34dd1bf, type: 3}
-    ModelPart: 
-    ModelOnPart: 
-    ModelOnPartOffset: {x: 0, y: 0, z: 0}
-    ModelParentPath: 
-    OmittedModelPrefix: 
-    ModelOffset: {x: 0, y: 0, z: -0.006}
-    ModelEulerOffset: {x: -90, y: 0, z: 0}
-    ModelMaterial:
-      RendererPath: NF_F07_Housing
-      Slot: 1
-      Material: {fileID: 0}
-    Sprite: {fileID: 0}
-    SpriteRendererPath: 
-    SpriteZ: 0
-    SpawnedModel: {fileID: 0}
   - Tile: {fileID: 11400000, guid: 4809fd138c1c4bd41831f0d7c761c7a1, type: 2}
-    Model: {fileID: -8679921383154817045, guid: d65c6838bdfc5e5fa38fd07b0f518734, type: 3}
+    Model: {fileID: -8679921383154817045, guid: a491a77de8bcdad42bd8ebb2f12dcfa8, type: 3}
     ModelPart: 
     ModelOnPart: 
     ModelOnPartOffset: {x: 0, y: 0, z: 0}
@@ -963,7 +958,7 @@ MonoBehaviour:
     SpriteZ: 0
     SpawnedModel: {fileID: 0}
   - Tile: {fileID: 11400000, guid: 3606e4b80022e4147ad0ca34d073f4e6, type: 2}
-    Model: {fileID: -8679921383154817045, guid: d65c6838bdfc5e5fa38fd07b0f518734, type: 3}
+    Model: {fileID: -8679921383154817045, guid: a491a77de8bcdad42bd8ebb2f12dcfa8, type: 3}
     ModelPart: 
     ModelOnPart: 
     ModelOnPartOffset: {x: 0, y: 0, z: 0}

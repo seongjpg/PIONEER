@@ -18,6 +18,8 @@ namespace Pioneer.Objects
         private bool _savedIsSlash;
         private Quaternion _savedVisualRotation;
         private ObjectSound objectSound;
+        internal event System.Action<CircleCollider2D> TravellerReflected;
+        internal event System.Action PoseRestored;
 
         // 소리 컴포넌트를 찾는다
         public void Awake()
@@ -26,12 +28,15 @@ namespace Pioneer.Objects
         }
 
         // 공을 반사한 뒤 모양을 뒤집는다
-        public override BallMovement CreateMovement(BallMovement current)
+        public override BallMovement CreateMovement(BallMovement current) => ReflectTraveller(current, null);
+
+        internal BallMovement ReflectTraveller(BallMovement current, CircleCollider2D traveller)
         {   
             objectSound.PlayInteractionSound();
             
             BallMovement reflected = Rotate90Object.Reflect(current.Direction, _isSlash);
             Flip();
+            TravellerReflected?.Invoke(traveller);
             return reflected;
         }
 
@@ -47,6 +52,7 @@ namespace Pioneer.Objects
         {
             _isSlash = _savedIsSlash;
             _visual.localRotation = _savedVisualRotation;
+            PoseRestored?.Invoke();
         }
 
         // 값과 모양을 함께 뒤집는다

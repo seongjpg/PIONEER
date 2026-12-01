@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Pioneer.Ball;
 using Pioneer.Templet;
 using UnityEngine;
@@ -155,8 +155,9 @@ namespace Pioneer.Objects
                 case WindCellObject _:
                     _handledContacts.Add(other);
                     return ApplyMovement(target.CreateMovement(_movement), target.Cell, other);
+                case RotateReflector rotor:
+                    return ApplyMovement(rotor.ReflectTraveller(_movement, _collider), target.Cell, other);
                 case Rotate90Object _:
-                case RotateReflector _:
                     return ApplyMovement(target.CreateMovement(_movement), target.Cell, other);
                 default:
                     if (target.IsSolid) return Consume();
