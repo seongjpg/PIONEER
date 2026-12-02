@@ -578,8 +578,8 @@ Tilemap:
     m_Data: {fileID: 933894936767307401, guid: 302332e23c306aa4d9322503e57ec733, type: 3}
   - m_RefCount: 3
     m_Data: {fileID: 1002550455100178073, guid: 96cd334516387bf4cad77a433d184242, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 6110230598499913897, guid: 5b137bb69fe91f34385cef0a1f682849, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: 9201966369958995829, guid: e22d313be5c452fb937d154fe144db46, type: 3}
   - m_RefCount: 2

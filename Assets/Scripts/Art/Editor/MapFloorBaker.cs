@@ -20,6 +20,9 @@ public static class MapFloorBaker
     internal const string FloorName = "Floor";
     internal const string RimName = "Descending rim";
     private const string MenuPath = "PIONEER/Map Art/Bake Selected Map Floor";
+    private const string HeightMenu = "PIONEER/Map Art/Bake Floor/";
+    private const string LowLabel = "PIONEER_FloorLow";
+    private const string HighLabel = "PIONEER_FloorHigh";
     private const string BorderPath = "Assets/Tile/MapObject/Border.asset";
     private const string MaterialFolder = AssetFolder + "/Materials";
     private const string WallMaterialPath = MaterialFolder + "/MistWall.mat";
@@ -27,7 +30,12 @@ public static class MapFloorBaker
     private const float LipDepth = .115f;
     private const float WallDepth = 6.4f;
 
+    internal enum FloorHeight { Normal, Low, High }
+
     [MenuItem(MenuPath, true)]
+    [MenuItem(HeightMenu + "낮게", true)]
+    [MenuItem(HeightMenu + "보통", true)]
+    [MenuItem(HeightMenu + "높게", true)]
     private static bool CanBakeSelection()
     {
         var selected = Selection.activeGameObject;
@@ -35,7 +43,18 @@ public static class MapFloorBaker
     }
 
     [MenuItem(MenuPath)]
-    private static void BakeSelection()
+    private static void RebakeSelection() => BakeSelection(null);
+
+    [MenuItem(HeightMenu + "낮게", false, 100)]
+    private static void BakeLow() => BakeSelection(FloorHeight.Low);
+
+    [MenuItem(HeightMenu + "보통", false, 101)]
+    private static void BakeNormal() => BakeSelection(FloorHeight.Normal);
+
+    [MenuItem(HeightMenu + "높게", false, 102)]
+    private static void BakeHigh() => BakeSelection(FloorHeight.High);
+
+    private static void BakeSelection(FloorHeight? height)
     {
         if (!CanBakeSelection()) return;
         var root = Selection.activeGameObject.GetComponentInParent<MapRoot>();
@@ -44,7 +63,7 @@ public static class MapFloorBaker
         if (FindMaps(scene).Count() != 1)
             throw new InvalidOperationException("The scene needs exactly one MapRoot to bake.");
 
-        BakeOwned(root, output);
+        BakeOwned(root, output, height: height);
         EditorSceneManager.MarkSceneDirty(scene);
     }
 
@@ -104,6 +123,7 @@ public static class MapFloorBaker
 
     internal sealed class FloorShape
     {
+        public readonly FloorHeight Height;
         public readonly Grid Grid;
         public readonly BoundsInt Bounds;
         public readonly Vector3 XAxis;
@@ -116,8 +136,9 @@ public static class MapFloorBaker
         private readonly Vector3 _localDepth;
 
         public FloorShape(Transform root, Grid grid, Tilemap tiles, TileBase border, BoundsInt bounds,
-            Vector3 origin, Vector3 xAxis, Vector3 yAxis, Vector3 up)
+            Vector3 origin, Vector3 xAxis, Vector3 yAxis, Vector3 up, FloorHeight height)
         {
+            Height = height;
             Grid = grid;
             Bounds = bounds;
             XAxis = xAxis;
@@ -135,13 +156,36 @@ public static class MapFloorBaker
 
         public bool Matches(FloorShape other)
         {
-            return Bounds.Equals(other.Bounds) && _localOrigin == other._localOrigin &&
+            return Height == other.Height && Bounds.Equals(other.Bounds) && _localOrigin == other._localOrigin &&
                 _localX == other._localX && _localY == other._localY && _localDepth == other._localDepth &&
                 OccupiedFloor.SetEquals(other.OccupiedFloor);
         }
     }
 
-    internal static bool TryReadShape(MapRoot root, out FloorShape shape)
+    private static FloorHeight ReadHeight(MapRoot root)
+    {
+        var filter = root.transform.Find(GroupName + "/" + FloorName)?.GetComponent<MeshFilter>();
+        var mesh = filter ? filter.sharedMesh : null;
+        if (!mesh && ProjectScenePath(root.gameObject.scene.path) is string path)
+            mesh = AssetDatabase.LoadAssetAtPath<Mesh>(OutputFolder(path) + "/Floor.asset");
+        if (!mesh) return FloorHeight.Normal;
+        var labels = AssetDatabase.GetLabels(mesh);
+        if (labels.Contains(LowLabel)) return FloorHeight.Low;
+        return labels.Contains(HighLabel) ? FloorHeight.High : FloorHeight.Normal;
+    }
+
+    private static void SaveHeight(Mesh mesh, FloorHeight height)
+    {
+        var labels = AssetDatabase.GetLabels(mesh);
+        if (labels.Contains(LowLabel) == (height == FloorHeight.Low) &&
+            labels.Contains(HighLabel) == (height == FloorHeight.High)) return;
+        var kept = labels.Where(label => label != LowLabel && label != HighLabel).ToList();
+        if (height == FloorHeight.Low) kept.Add(LowLabel);
+        if (height == FloorHeight.High) kept.Add(HighLabel);
+        AssetDatabase.SetLabels(mesh, kept.ToArray());
+    }
+
+    internal static bool TryReadShape(MapRoot root, out FloorShape shape, FloorHeight? height = null)
     {
         shape = null;
         using var data = new SerializedObject(root);
@@ -157,7 +201,8 @@ public static class MapFloorBaker
         Vector3 yAxis = grid.CellToWorld(Vector3Int.up) - origin;
         Vector3 up = Vector3.Cross(yAxis, xAxis).normalized;
         if (up.sqrMagnitude < .5f) return false;
-        shape = new FloorShape(root.transform, grid, tiles, border, bounds, origin, xAxis, yAxis, up);
+        shape = new FloorShape(root.transform, grid, tiles, border, bounds, origin, xAxis, yAxis, up,
+            height ?? ReadHeight(root));
         return true;
     }
 
@@ -173,9 +218,12 @@ public static class MapFloorBaker
 
         var floor = new QuadMesh(2);
         var rim = new QuadMesh(1);
-        Vector3 lip = -up * (LipDepth * tileWidth);
-        Vector3 slab = -up * (FloorDepth * tileWidth);
-        Vector3 bottom = slab - up * (WallDepth * tileWidth);
+        // Apricot Junction's thin tile ends at its solid edge, 0.387 cell widths below the surface.
+        float scale = shape.Height == FloorHeight.High ? 2f : 1f;
+        bool thin = shape.Height == FloorHeight.Low;
+        Vector3 lip = -up * ((thin ? .025f : LipDepth * scale) * tileWidth);
+        Vector3 slab = -up * ((thin ? .387f : FloorDepth * scale) * tileWidth);
+        Vector3 bottom = slab - up * (WallDepth * scale * tileWidth);
         foreach (var cell in bounds.allPositionsWithin)
         {
             if (!occupiedFloor.Contains(cell)) continue;
@@ -197,14 +245,15 @@ public static class MapFloorBaker
         {
             floor.Add(root.transform, a, b, b + lip, a + lip, outward, 1);
             floor.Add(root.transform, a + lip, b + lip, b + slab, a + slab, outward, 1);
-            rim.Add(root.transform, a + slab, b + slab, b + bottom, a + bottom, outward, 0, rampColumn);
+            if (!thin)
+                rim.Add(root.transform, a + slab, b + slab, b + bottom, a + bottom, outward, 0, rampColumn);
         }
     }
 
     private static Transform BakeOwned(MapRoot root, string outputFolder, Material[] floorMaterials = null,
-        Material[] rimMaterials = null)
+        Material[] rimMaterials = null, FloorHeight? height = null)
     {
-        if (!TryReadShape(root, out var shape))
+        if (!TryReadShape(root, out var shape, height))
             throw new InvalidOperationException("The MapRoot must reference a rectangular Grid, its object Tilemap and a one-layer map range.");
 
         var group = BakedGroup(root);
@@ -232,6 +281,8 @@ public static class MapFloorBaker
             }
             SetPart(group, FloorName, floor, floorMaterials);
             SetPart(group, RimName, rim, rimMaterials);
+            SaveHeight(floor, shape.Height);
+            MapFloorPreview.RequestRefresh();
             return group;
         }
         finally

@@ -24,6 +24,7 @@ namespace Pioneer.Objects
         private BoxCollider2D _collider;
         private BallController _ball;
 
+        internal bool HasFixedFiringDirection => _firingDirection != FiringDirection.Incoming;
         public override bool IsSolid => true;
 
         private ObjectSound _objectSound;

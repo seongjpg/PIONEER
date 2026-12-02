@@ -36,6 +36,11 @@ namespace Pioneer.Objects
 
         [SerializeField] private VisualBinding[] _visuals = Array.Empty<VisualBinding>();
 
+        [SerializeField] private Transform _reverseBallModel;
+        [SerializeField] private ObjectTile _triggerStarTile;
+        internal Transform ReverseBallModel => _reverseBallModel;
+        internal ObjectTile TriggerStarTile => _triggerStarTile;
+
         internal bool TryGetVisual(ObjectTile tile, out VisualBinding visual)
         {
             return TryFindVisual(tile, out visual) ||

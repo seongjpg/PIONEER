@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d60e98972819184795cab1d4edea264, type: 3}
   m_Name: Forge_Placeable
   m_EditorClassIdentifier: 
-  _sprite: {fileID: 21300000, guid: 7fc36724d4a126748919c3be4b380d9d, type: 3}
+  _sprite: {fileID: 21300000, guid: 88fd499336f628542be870a3aec7921b, type: 3}
   _objectPrefab: {fileID: 5820193746102837714, guid: 90ed5f12d03c4c50aa7012639a048183, type: 3}
-  _listIcon: {fileID: 21300000, guid: 7fc36724d4a126748919c3be4b380d9d, type: 3}
+  _listIcon: {fileID: 21300000, guid: 88fd499336f628542be870a3aec7921b, type: 3}
