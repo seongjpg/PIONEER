@@ -24,6 +24,7 @@ namespace Pioneer.Objects
         private BoxCollider2D _collider;
         private BallController _ball;
 
+        internal bool HasFixedFiringDirection => _firingDirection != FiringDirection.Incoming;
         public override bool IsSolid => true;
 
         private ObjectSound _objectSound;
@@ -34,47 +35,66 @@ namespace Pioneer.Objects
             _collider = GetComponent<BoxCollider2D>();
         }
 
-        // 탄환의 발사 방향과 공의 반사 방향은 독립적으로 결정한다.
         public override BallMovement CreateMovement(BallMovement current)
         {
-            if (_ball == null)
-                _ball = FindFirstObjectByType<BallController>();
+            Vector2Int reboundDirection = -current.Direction;
+            Vector2Int firingDirection = GetFiringDirection(current.Direction);
 
-            if (_projectilePrefab != null && _ball != null)
+            // 발사구로 들어오는 공은 반사 후 발사 방향과 같은 쪽으로 되돌아간다.
+            if (_firingDirection == FiringDirection.Incoming || firingDirection != reboundDirection)
             {
-                Vector2Int direction = _firingDirection switch
-                {
-                    FiringDirection.Up => Vector2Int.up,
-                    FiringDirection.Down => Vector2Int.down,
-                    FiringDirection.Left => Vector2Int.left,
-                    FiringDirection.Right => Vector2Int.right,
-                    _ => current.Direction
-                };
-                Bounds bounds = _collider.bounds;
+                if (_ball == null)
+                    _ball = FindFirstObjectByType<BallController>();
 
-                float extent = direction.x != 0
-                    ? bounds.extents.x
-                    : bounds.extents.y;
-
-                float radius = _projectilePrefab
-                    .GetComponent<CircleCollider2D>().radius;
-
-                Vector3 offset = new Vector3(
-                    direction.x, direction.y, 0f)
-                    * (extent + radius + 0.05f);
-
-                ProjectileController projectile = Instantiate(
-                    _projectilePrefab,
-                    bounds.center + offset,
-                    Quaternion.identity,
-                    transform
-                );
-
-                projectile.Initialize(direction, _ball, Map, this);
-                _objectSound?.PlayInteractionSound();
+                SpawnProjectile(firingDirection, _ball);
             }
 
-            return BallMovement.Straight(current.Direction * -1);
+            return BallMovement.Straight(reboundDirection);
+        }
+
+        internal void Fire(Vector2Int incomingDirection, BallController ball)
+        {
+            SpawnProjectile(GetFiringDirection(incomingDirection), ball);
+        }
+
+        private Vector2Int GetFiringDirection(Vector2Int incomingDirection)
+        {
+            return _firingDirection switch
+            {
+                FiringDirection.Up => Vector2Int.up,
+                FiringDirection.Down => Vector2Int.down,
+                FiringDirection.Left => Vector2Int.left,
+                FiringDirection.Right => Vector2Int.right,
+                _ => incomingDirection
+            };
+        }
+
+        private void SpawnProjectile(Vector2Int direction, BallController ball)
+        {
+            if (_projectilePrefab == null || ball == null) return;
+
+            Bounds bounds = _collider.bounds;
+
+            float extent = direction.x != 0
+                ? bounds.extents.x
+                : bounds.extents.y;
+
+            float radius = _projectilePrefab
+                .GetComponent<CircleCollider2D>().radius;
+
+            Vector3 offset = new Vector3(
+                direction.x, direction.y, 0f)
+                * (extent + radius + 0.05f);
+
+            ProjectileController projectile = Instantiate(
+                _projectilePrefab,
+                bounds.center + offset,
+                Quaternion.identity,
+                transform
+            );
+
+            projectile.Initialize(direction, ball, Map);
+            _objectSound?.PlayInteractionSound();
         }
 
         // 런 종료 시 이 블록에서 발사한 탄환을 모두 정리한다.

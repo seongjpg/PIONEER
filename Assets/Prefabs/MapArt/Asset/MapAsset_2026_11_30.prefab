@@ -1,0 +1,1664 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1640112202611110001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1640112202611110002}
+  - component: {fileID: 1640112202611110003}
+  m_Layer: 0
+  m_Name: MapAsset_2026_11_30
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1640112202611110002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640112202611110001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1640112202611110003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640112202611110001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc426d9679784ad2bf53b7ea21c83f15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _visuals:
+  - Tile: {fileID: 11400000, guid: b7879db6a9799d642a07d30f7bbc7b5d, type: 2}
+    Model: {fileID: 12163411736478371, guid: 46a60da302e5eec4f8a5329da4b7fe12, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 2962b8eff515cc24eba7f1491d5012ef, type: 2}
+    Model: {fileID: 12163411736478371, guid: 46a60da302e5eec4f8a5329da4b7fe12, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 90}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 82c7a65a04a8896489be355b8661ff04, type: 2}
+    Model: {fileID: 12163411736478371, guid: 46a60da302e5eec4f8a5329da4b7fe12, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 81edf9b14b3ea644b99ac478ff9d7f81, type: 2}
+    Model: {fileID: 12163411736478371, guid: 46a60da302e5eec4f8a5329da4b7fe12, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 90}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 1d8438e4c4a47d245960fc1ac1a50df2, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 1a0855e293d69af4c9a56a0b851a9774, type: 3}
+    ModelPart: NF_W01_GridAnchorSWCell_013/NF_W01_State_EndN
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0.00000047683716, z: -0.00000035762787}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 44f1e5e40ef6f4145ac0a7d4ffe807f1, type: 2}
+    Model: {fileID: 5206392303886732592, guid: 61984f4c01b045649aae14b774621611, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: f6234738797a8824791ecf1c398a31c6, type: 2}
+    Model: {fileID: 6585265569788964564, guid: ade1101edacfa424390857c931621a54, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 001de20c1e7c1c24482142d762b25772, type: 2}
+    Model: {fileID: 3244134493617459403, guid: ca7d5500edde0d548a7a4114bfe2cfd7, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 87e6fd3d989346598d62321d5d81d928, type: 2}
+    Model: {fileID: 3082587281174717094, guid: b55031789dfd67648a35fddb10afacef, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 9f51558430f51564888a8cb7c85f46a4, type: 2}
+    Model: {fileID: 3082587281174717094, guid: b55031789dfd67648a35fddb10afacef, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 69041a1824246534b97e48c9305508fd, type: 2}
+    Model: {fileID: 8676778512818767448, guid: 4d0f7fddd05715f43afb5a03e47948a0, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: ForgeBasin
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 8017cf7eda064090a155f8d256d0f4cd, type: 2}
+    Model: {fileID: 4205013376511711445, guid: 056924a75c8996f40aa00e2938752a9e, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 5f5f2abe74334cccb945a2b0dfb97cc2, type: 2}
+    Model: {fileID: 3745818129914273121, guid: e65c2f0086acb8248bd2963a3a92f7d6, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 180}
+    ModelMaterial:
+      RendererPath: ForgeBasin
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 2da50dd1e07158a486b8c9d482bb05b0, type: 2}
+    Model: {fileID: 3745818129914273121, guid: e65c2f0086acb8248bd2963a3a92f7d6, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: -90}
+    ModelMaterial:
+      RendererPath: ForgeBasin
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 3bad98c6efc057799d80cd13cd608664, type: 2}
+    Model: {fileID: 3745818129914273121, guid: e65c2f0086acb8248bd2963a3a92f7d6, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: ForgeBasin
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 1478de25fdc45fe79f5610f0b1708825, type: 2}
+    Model: {fileID: 3745818129914273121, guid: e65c2f0086acb8248bd2963a3a92f7d6, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 90}
+    ModelMaterial:
+      RendererPath: ForgeBasin
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: b1f92bfdcd5855a98b21ac711146e710, type: 2}
+    Model: {fileID: 7465637023480274281, guid: f2b1c4a54d6311f418c0a874a62a9f02, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: ForgeBasin
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: f09d58ad0d695e609bbb52edc685577c, type: 2}
+    Model: {fileID: 4085448087993334872, guid: 9987c7774e1996b4fabeb5e3a00af2fe, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 6bd91bd7baed5cb3bb377df0c212ff01, type: 2}
+    Model: {fileID: 5821302014975524319, guid: 6b74a9aaec4f1c44f9498b567b1cd0c0, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 180}
+    ModelMaterial:
+      RendererPath: ForgeBasin
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 3bb2fc9cab5959a3b8d387e9767a9a1c, type: 2}
+    Model: {fileID: 5821302014975524319, guid: 6b74a9aaec4f1c44f9498b567b1cd0c0, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: -90}
+    ModelMaterial:
+      RendererPath: ForgeBasin
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: e81cf8cc74b35c40b7c775eb3fe3a253, type: 2}
+    Model: {fileID: 5821302014975524319, guid: 6b74a9aaec4f1c44f9498b567b1cd0c0, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: ForgeBasin
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 71d16ad88ea750bb8c8840b879297ac4, type: 2}
+    Model: {fileID: 5821302014975524319, guid: 6b74a9aaec4f1c44f9498b567b1cd0c0, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 90}
+    ModelMaterial:
+      RendererPath: ForgeBasin
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: a4b6e403cfa755f4e8ada1172e3806b2, type: 2}
+    Model: {fileID: 9175020844190839121, guid: 6e690f736f0d1c74b956ab708c77518c, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 7efb180883b5ce245940a6d76e1afa6f, type: 2}
+    Model: {fileID: 9175020844190839121, guid: 6e690f736f0d1c74b956ab708c77518c, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 90}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 2a769fe972b70024abacd1317aac1d60, type: 2}
+    Model: {fileID: 9175020844190839121, guid: 6e690f736f0d1c74b956ab708c77518c, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 180}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 451992ff77cedf747a14dba9dcc01352, type: 2}
+    Model: {fileID: 9175020844190839121, guid: 6e690f736f0d1c74b956ab708c77518c, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 270}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 5fb7b5020a3269c49b5395878472e5b1, type: 2}
+    Model: {fileID: 6584684938463047666, guid: 1f769ff3e72970a4c96ed25d7382f60a, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 888eb7ee87d2d8e4f85a1dff3d19f391, type: 2}
+    Model: {fileID: 8028259550420029131, guid: e1096a96e46385c41be17f96e9d6000c, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: b757e7a1b18abcc478d7f42021c7e3e7, type: 2}
+    Model: {fileID: 8028259550420029131, guid: e1096a96e46385c41be17f96e9d6000c, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 90}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: deb8f3d5527ee6c4f8cc19844a6063d3, type: 2}
+    Model: {fileID: 8028259550420029131, guid: e1096a96e46385c41be17f96e9d6000c, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 180}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 7b7ccf32cf67cf1468c18daaab8a9968, type: 2}
+    Model: {fileID: 8028259550420029131, guid: e1096a96e46385c41be17f96e9d6000c, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 270}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 917695a1260d82242b31fdcf308da910, type: 2}
+    Model: {fileID: 1214187779107434380, guid: ddca4c04ba30f4946b7adbf07d9966b4, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 3c2403a4bb189514d9d390960ad23d11, type: 2}
+    Model: {fileID: 7406316580440526880, guid: a16d7a42913bf8e48a35078a8d5773cc, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: a13c1239b651ef24594c2a0e5708cd25, type: 2}
+    Model: {fileID: 7406316580440526880, guid: a16d7a42913bf8e48a35078a8d5773cc, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 90}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 186a01c42f973f44aafa9957e775e7a7, type: 2}
+    Model: {fileID: 7406316580440526880, guid: a16d7a42913bf8e48a35078a8d5773cc, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 180}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: a849820908013574cbaa31d124f18166, type: 2}
+    Model: {fileID: 7406316580440526880, guid: a16d7a42913bf8e48a35078a8d5773cc, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 270}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 4291f3d2998fdb844a8aaabda22cd25f, type: 2}
+    Model: {fileID: 2548977472590739958, guid: fb158ec54255cf14f83bdfcead2493a7, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: c434dac72ce175a428c61502584db22d, type: 2}
+    Model: {fileID: 350900991329748413, guid: 42dc512146b2890489c2c9c386c9415e, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: b750fb16fec753d5a0d8e706a0df29d9, type: 2}
+    Model: {fileID: 350900991329748413, guid: 42dc512146b2890489c2c9c386c9415e, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 90a9feb7db78531099686713d2eee6a6, type: 2}
+    Model: {fileID: 350900991329748413, guid: 42dc512146b2890489c2c9c386c9415e, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: f652186b59835a7a97c747e659d02025, type: 2}
+    Model: {fileID: 350900991329748413, guid: 42dc512146b2890489c2c9c386c9415e, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 43edd80130d45751b88a11f9b224992e, type: 2}
+    Model: {fileID: 3766433944505840644, guid: 6c34b8304fac1fa4f96f9a4bb2dd8155, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 1b811ff3f3b75ea89e2d70708bf63125, type: 2}
+    Model: {fileID: 3766433944505840644, guid: 6c34b8304fac1fa4f96f9a4bb2dd8155, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 94f753dad2e35f5e9cce97e3111303bb, type: 2}
+    Model: {fileID: 3766433944505840644, guid: 6c34b8304fac1fa4f96f9a4bb2dd8155, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: aab3cb49f7e7503ca436f388aa5e12db, type: 2}
+    Model: {fileID: 3766433944505840644, guid: 6c34b8304fac1fa4f96f9a4bb2dd8155, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 9994bec2d95d577cb0548aa1612d05ec, type: 2}
+    Model: {fileID: 3881103492866403939, guid: 0b32efebe7acbfb498e9a1b13a173702, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 56fa6bfa62b85056a1c42eeb53e2156f, type: 2}
+    Model: {fileID: 3881103492866403939, guid: 0b32efebe7acbfb498e9a1b13a173702, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: e6facd3b4f225381a3b654b681b3cfad, type: 2}
+    Model: {fileID: 3881103492866403939, guid: 0b32efebe7acbfb498e9a1b13a173702, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: b79f125caae95cf780d5f085d38819e0, type: 2}
+    Model: {fileID: 3881103492866403939, guid: 0b32efebe7acbfb498e9a1b13a173702, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: b5f56f23bf0df0b4da47aa96507a4e87, type: 2}
+    Model: {fileID: 2444413133685972941, guid: 02006beddb1e21d43baad518b2bef21a, type: 3}
+    ModelPart: Durability_3
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: a429f0967fcf48c6a2ca429462661eab, type: 2}
+    Model: {fileID: 2444413133685972941, guid: 02006beddb1e21d43baad518b2bef21a, type: 3}
+    ModelPart: Durability_3
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 8875bc9b2ca11f04aab3448151dd4313, type: 2}
+    Model: {fileID: 2444413133685972941, guid: 02006beddb1e21d43baad518b2bef21a, type: 3}
+    ModelPart: Durability_3
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: fdfba4a4bf17482db510a55c157097bd, type: 2}
+    Model: {fileID: 2444413133685972941, guid: 02006beddb1e21d43baad518b2bef21a, type: 3}
+    ModelPart: Durability_3
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: a200176ec79367a42996d7ef85c38587, type: 2}
+    Model: {fileID: -8679921383154817045, guid: b65d8c37b59550c1a4363ab706955bc8, type: 3}
+    ModelPart: NF_F11_State_Omnidirectional
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 8625449494099473443, guid: b8cd47dd2b1cd384cbe181745d90a5fa, type: 3}
+  - Tile: {fileID: 11400000, guid: f7d514068b5a4d89a0d92ef867ef0f2c, type: 2}
+    Model: {fileID: 370652066878727753, guid: 5e4b43705e48da742980a1c46613ad0a, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 90}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 8625449494099473443, guid: b8cd47dd2b1cd384cbe181745d90a5fa, type: 3}
+  - Tile: {fileID: 11400000, guid: 2d7e69f38d384b73829fc429645f0353, type: 2}
+    Model: {fileID: 370652066878727753, guid: 5e4b43705e48da742980a1c46613ad0a, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 270}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 8625449494099473443, guid: b8cd47dd2b1cd384cbe181745d90a5fa, type: 3}
+  - Tile: {fileID: 11400000, guid: 9bcacbf6642f43349d4e63cb2365d14b, type: 2}
+    Model: {fileID: 370652066878727753, guid: 5e4b43705e48da742980a1c46613ad0a, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 180}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 8625449494099473443, guid: b8cd47dd2b1cd384cbe181745d90a5fa, type: 3}
+  - Tile: {fileID: 11400000, guid: fa0474e8fd654904a794a2f1bdd77cd2, type: 2}
+    Model: {fileID: 370652066878727753, guid: 5e4b43705e48da742980a1c46613ad0a, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 8625449494099473443, guid: b8cd47dd2b1cd384cbe181745d90a5fa, type: 3}
+  - Tile: {fileID: 11400000, guid: 4809fd138c1c4bd41831f0d7c761c7a1, type: 2}
+    Model: {fileID: 8213067060927379588, guid: 1bbe19efad7c1854d9ce9156dd974838, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: visual
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 90}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 3606e4b80022e4147ad0ca34d073f4e6, type: 2}
+    Model: {fileID: 8213067060927379588, guid: 1bbe19efad7c1854d9ce9156dd974838, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: visual
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 5c8a241c5edb481c9ac886795199cb82, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 7e0bbba0b28347358cd61341fe08d332, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 1c26e58635ea432b84a1c50196391da7, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: bf4cf2fd26a14f7bad711b340b7a0547, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 1184e2fca8df40a484dbf798c09f5978, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 251219811aa50ae40856011cb663821a, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 9f729f54304a4a7baa518a107fe49602, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 4d1cc29105ce47d89b722093541367fc, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 46fe6a1ffaae478c8e5eef48e534fab0, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 67abbb898c57493b8e54769e802cfa74, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 2d9e8015c0aa4f878a01743b7e6bffb5, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 661bed2cf64a460b92830d102ee4a658, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 1b145ccb03db4f268c71c01b537e3680, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 8361d92373c948ecb0436505ef91a6ff, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 07d6ede7124f30447ab867a8224014d0, type: 2}
+    Model: {fileID: -8679921383154817045, guid: 0ed59862d93a559e98a7c7c0f48fe65d, type: 3}
+    ModelPart: NF_F18_State_None
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: NF_F07_Housing
+      Slot: 1
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 15e3093ced67f0d44a64b3611d6f27b3, type: 2}
+    Model: {fileID: 350900991329748413, guid: 42dc512146b2890489c2c9c386c9415e, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 7576cce115a3fd3469e5a78c6305b554, type: 2}
+    Model: {fileID: 350900991329748413, guid: 42dc512146b2890489c2c9c386c9415e, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 67864edfc4e73724ead495fdf4940df6, type: 2}
+    Model: {fileID: 350900991329748413, guid: 42dc512146b2890489c2c9c386c9415e, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 88ecd401107785140b6a8f0df1aa1a58, type: 2}
+    Model: {fileID: 350900991329748413, guid: 42dc512146b2890489c2c9c386c9415e, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 4f8a2705e64812a468c2841b415df0a0, type: 2}
+    Model: {fileID: 3766433944505840644, guid: 6c34b8304fac1fa4f96f9a4bb2dd8155, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: a10e194b0a0559041a4861ec92744912, type: 2}
+    Model: {fileID: 3766433944505840644, guid: 6c34b8304fac1fa4f96f9a4bb2dd8155, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: eac542b7d86ad7e4bad3f11a552edbc7, type: 2}
+    Model: {fileID: 3766433944505840644, guid: 6c34b8304fac1fa4f96f9a4bb2dd8155, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: b47c589650d2f99408ad976222339b38, type: 2}
+    Model: {fileID: 3766433944505840644, guid: 6c34b8304fac1fa4f96f9a4bb2dd8155, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 33ffb2ef1efc21744819707395985583, type: 2}
+    Model: {fileID: 3881103492866403939, guid: 0b32efebe7acbfb498e9a1b13a173702, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 0e7039f9da4e2c645ac345f22e47d96a, type: 2}
+    Model: {fileID: 3881103492866403939, guid: 0b32efebe7acbfb498e9a1b13a173702, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: d41d7915cadaabb47b32da3bfb13845f, type: 2}
+    Model: {fileID: 3881103492866403939, guid: 0b32efebe7acbfb498e9a1b13a173702, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 14bca6902208c3045882435770dded59, type: 2}
+    Model: {fileID: 3881103492866403939, guid: 0b32efebe7acbfb498e9a1b13a173702, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 6620869193619166704, guid: 14555e25a5cc31f4e8db8df125774ebf, type: 3}
+  - Tile: {fileID: 11400000, guid: 5a9c1e3b7d2f4a6c8e0b2d4f6a8c1e57, type: 2}
+    Model: {fileID: 2577547782165731666, guid: 6cb55a0b54c4aa34ca7091628d167ac8, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 0c0c5b15a5c11ca41a6b45e124d78aac, type: 2}
+    Model: {fileID: 2577547782165731666, guid: 6cb55a0b54c4aa34ca7091628d167ac8, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 90}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 6cc0b486414817442a541c7c57b1db6e, type: 2}
+    Model: {fileID: 2577547782165731666, guid: 6cb55a0b54c4aa34ca7091628d167ac8, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 180}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: a72caa1432930a24f9f67b1adb270d24, type: 2}
+    Model: {fileID: 2577547782165731666, guid: 6cb55a0b54c4aa34ca7091628d167ac8, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 270}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: e29e0fffe9e753d4b91083031d3c7700, type: 2}
+    Model: {fileID: 2577547782165731666, guid: 6cb55a0b54c4aa34ca7091628d167ac8, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 270}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 032358ff94679e343b73bd5222299485, type: 2}
+    Model: {fileID: 4205013376511711445, guid: 056924a75c8996f40aa00e2938752a9e, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 6a278afcc7076324ba97521c0a7ff2bc, type: 2}
+    Model: {fileID: 4085448087993334872, guid: 9987c7774e1996b4fabeb5e3a00af2fe, type: 3}
+    ModelPart: Off
+    ModelOnPart: On
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: 
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: -90, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: 
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  - Tile: {fileID: 11400000, guid: 8c4675cbc270178429b4f59530e6b5ab, type: 2}
+    Model: {fileID: 8244439232047806158, guid: 91cceffe62bb35941bd1babe55989465, type: 3}
+    ModelPart: 
+    ModelOnPart: 
+    ModelOnPartOffset: {x: 0, y: 0, z: 0}
+    ModelParentPath: Morningstar head
+    OmittedModelPrefix: 
+    ModelOffset: {x: 0, y: 0, z: 0}
+    ModelEulerOffset: {x: 0, y: 0, z: 0}
+    ModelMaterial:
+      RendererPath: 
+      Slot: 0
+      Material: {fileID: 0}
+    Sprite: {fileID: 0}
+    SpriteRendererPath: Spike floor glow
+    SpriteZ: 0
+    SpawnedModel: {fileID: 0}
+  _reverseBallModel: {fileID: 1518093219066323718, guid: 59eb3d93919d11148895a3cc6c641e10, type: 3}
+  _triggerStarTile: {fileID: 11400000, guid: 001de20c1e7c1c24482142d762b25772, type: 2}
