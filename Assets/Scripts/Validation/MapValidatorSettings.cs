@@ -2,6 +2,7 @@
 // 의존: UnityEditor(ScriptableSingleton·FilePath·AssetDatabase)
 // 비고: ProjectSettings/PioneerMapValidator.asset에 저장되므로 Git으로 팀과 공유된다.
 //       씬은 경로가 바뀌어도 따라가도록 GUID로 저장한다. 검증기는 여기에 지정한 씬만 연다(프로젝트 전체 씬을 찾지 않는다).
+#if UNITY_EDITOR
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -66,3 +67,4 @@ namespace Pioneer.Validation.EditorTools
         }
     }
 }
+#endif
