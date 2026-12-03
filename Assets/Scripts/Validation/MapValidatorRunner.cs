@@ -3,6 +3,7 @@
 // 의존: MapValidatorSettings, TestLogWriter, ValidationModels(작업·결과), UnityEditor(EditorSceneManager·SessionState)
 // 비고: 플레이 모드에 들어갈 때 스크립트가 다시 로드될 수 있어 진행 상태를 Library/MapValidator/queue.json에 둔다.
 //       검증기는 설정에 지정한 씬만 연다. Title UI 작업도 지정한 맵 씬으로만 인게임에 들어간다.
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -503,3 +504,4 @@ namespace Pioneer.Validation.EditorTools
         public List<ValidationResult> Results = new List<ValidationResult>();
     }
 }
+#endif

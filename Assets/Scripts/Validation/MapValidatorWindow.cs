@@ -2,6 +2,7 @@
 //       정답 등 배치 경우를 고르면 씬 뷰에 배치 오브젝트 위치를 표시하고, '재생'으로 실제 속도 런을 볼 수 있다.
 // 의존: MapValidatorSettings, MapValidatorRunner, TestLogWriter, ValidationModels, MapRoot(씬 뷰 표시용 Grid 찾기)
 // 비고: 메뉴 Pioneer > 맵 검증기. 지정한 씬만 검증하며 프로젝트의 다른 씬은 열지 않는다. 전체 경우 목록은 testLog.txt에 있다.
+#if UNITY_EDITOR
 using System.Collections.Generic;
 using System.IO;
 using Pioneer.Objects;
@@ -389,3 +390,4 @@ namespace Pioneer.Validation.EditorTools
         }
     }
 }
+#endif
