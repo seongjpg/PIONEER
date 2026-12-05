@@ -17,6 +17,7 @@ public sealed class MapArt : MonoBehaviour
     public MapTheme Theme => _theme;
 
     private MapRoot _map;
+    private MapAppearanceBinding _background;
     private bool _initialize;
     private readonly Dictionary<Vector3Int, int> _pending = new Dictionary<Vector3Int, int>();
     private readonly List<Vector3Int> _cells = new List<Vector3Int>();
@@ -41,6 +42,7 @@ public sealed class MapArt : MonoBehaviour
     {
         public Transform Model;
         public BreakableWallVisual Wall;
+        public FunctionModelFeedback Feedback;
         public Transform OffPart;
         public Transform OnPart;
         public Transform WallSparks;
@@ -86,6 +88,7 @@ public sealed class MapArt : MonoBehaviour
         if (!Application.IsPlaying(gameObject)) return;
         if (!_theme && !_asset) return;
         _map = GetComponent<MapRoot>();
+        if (_theme) _background = new MapAppearanceBinding(gameObject.scene, ApplyBackground);
         if (!_objectTilemap || _objectTilemap.GetComponentInParent<MapRoot>(true) != _map)
         {
             Debug.LogWarning("Save the map with its Object Tilemap assigned before applying map art.", this);
@@ -96,8 +99,13 @@ public sealed class MapArt : MonoBehaviour
         _initialize = true;
     }
 
+    private System.Action ApplyBackground(MapRoot map, Camera view) =>
+        map == _map && _theme ? _theme.ApplyBackground(map.gameObject.scene, view) : null;
+
     private void OnDisable()
     {
+        _background?.Dispose();
+        _background = null;
         Tilemap.tilemapPositionsChanged -= OnTilePositionsChanged;
         _initialize = false;
         _pending.Clear();
@@ -136,7 +144,11 @@ public sealed class MapArt : MonoBehaviour
             if (_theme)
                 foreach (var renderer in GetStaticRenderers()) Apply(renderer);
             foreach (var cell in _map.MapGrid.CellBounds.allPositionsWithin)
-                if (_objectTilemap.GetTile<ObjectTile>(cell)) _pending[cell] = InitializationRetries;
+            {
+                var tile = _objectTilemap.GetTile(cell);
+                if (tile is ObjectTile || (tile is ReverseBallTile && _asset && _asset.ReverseBallModel))
+                    _pending[cell] = InitializationRetries;
+            }
         }
         if (_pending.Count != 0)
         {
@@ -171,8 +183,15 @@ public sealed class MapArt : MonoBehaviour
 
     private bool ApplyCell(Vector3Int cell)
     {
-        var tile = _objectTilemap.GetTile<ObjectTile>(cell);
-        if (!tile || !tile.ObjectPrefab) return true;
+        var source = _objectTilemap.GetTile(cell);
+        if (source is ReverseBallTile && _asset && _asset.ReverseBallModel)
+        {
+            var follower = _objectTilemap.GetInstantiatedObject(cell);
+            if (!follower || !follower.TryGetComponent<Pioneer.ReverseBall.ReverseBallController>(out var controller)) return false;
+            ApplySpawnedVisual(controller, _asset.ReverseBallModel, 0f);
+            return true;
+        }
+        if (!(source is ObjectTile tile) || !tile.ObjectPrefab) return true;
         var instance = _objectTilemap.GetInstantiatedObject(cell);
         if (!instance || !instance.TryGetComponent<GridObject>(out var item) || _map.GetObjectAt(cell) != item)
             return false;
@@ -246,7 +265,7 @@ public sealed class MapArt : MonoBehaviour
                 Quaternion.Euler(angles.x, angles.y, 0) * change.Model.localRotation;
             change.SpawnedModel = binding.SpawnedModel;
             if (item is BreakableWallObject && binding.ModelPart == "Durability_3")
-                change.Wall = BreakableWallVisual.Bind(change.Model);
+                change.Wall = BreakableWallVisual.Bind(change.Model, tile.ObjectPrefab is BreakableWallObject originalWall ? originalWall.RemainingHits : 3);
             if (change.Wall == null && !string.IsNullOrEmpty(binding.ModelPart))
             {
                 change.OffPart = change.Model.Find(binding.ModelPart);
@@ -302,12 +321,18 @@ public sealed class MapArt : MonoBehaviour
             renderer.forceRenderingOff = true;
             change.HiddenRenderers.Add(renderer);
         }
+        if (item is Trigger gate && change.Model && _asset.TriggerStarTile &&
+            _asset.TryGetVisual(_asset.TriggerStarTile, out var content) &&
+            change.Model.Find("NF_F18_State_None") is Transform shell)
+            TriggerPadVisual.Bind(gate, shell, content.Model, content.ModelOffset, content.ModelEulerOffset, _theme);
+        if (change.Model) change.Feedback = FunctionModelFeedback.Bind(item, change.Model);
         _visualChanges.Add(item, change);
     }
 
     private void UpdateVisual(GridObject item, VisualChange change)
     {
         if (!change.Model) return;
+        change.Feedback?.Refresh();
         if (change.OnPart)
         {
             bool isOn = item switch
@@ -356,6 +381,7 @@ public sealed class MapArt : MonoBehaviour
             foreach (var projectile in _projectiles)
             {
                 if (_spawnedVisuals.ContainsKey(projectile)) continue;
+                change.Feedback?.PressButton();
                 Vector3 direction = projectile.transform.position - item.transform.position;
                 float turn = Mathf.Round(Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg / 90f) * 90f;
                 ApplySpawnedVisual(projectile, change.SpawnedModel, turn);

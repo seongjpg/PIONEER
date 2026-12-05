@@ -35,10 +35,12 @@ namespace Pioneer.Objects
         public int RequiredStarCount => TryGetComponent<MapStarGoal>(out var goal)
             ? goal.RequiredStarCount : Pioneer.Ball.BallModel.DefaultRequiredStarCount;
 
-        // MapGrid 생성과 참조 캐싱
+        // MapGrid 생성과 참조 캐싱, 실행 중에는 프리팹이 그리므로 오브젝트 타일맵 스프라이트를 끈다
         private void Awake()
         {
             _ = MapGrid;
+            if (_objectTilemap != null && _objectTilemap.TryGetComponent(out TilemapRenderer tilemapRenderer))
+                tilemapRenderer.enabled = false;
         }
 
         // 오브젝트를 등록한다
@@ -184,7 +186,11 @@ namespace Pioneer.Objects
         // 카메라 맞춤용 맵 영역을 반환한다
         public Bounds GetWorldBounds()
         {
-            return MapGrid.GetWorldBounds();
+            Vector3 min = _grid.CellToWorld(_cellBounds.min);
+            Vector3 max = _grid.CellToWorld(_cellBounds.max);
+            Bounds bounds = new Bounds();
+            bounds.SetMinMax(Vector3.Min(min, max), Vector3.Max(min, max));
+            return bounds;
         }
 
         // 플레이어 배치 칸을 비운다 (타일을 지우면 생성된 오브젝트도 함께 파괴된다)

@@ -54,7 +54,10 @@ namespace Pioneer.Test
         private Vector2 _lastProjectilePosition;
         private int _maxProjectiles;
         private int _approachCells;
+        private ProjectileController _firstProjectile;
         private bool _fired;
+        private bool _firedAgain;
+        private bool _expectShot;
         private bool _alive;
         private bool _ballDied;
         private bool _expectBallDeath;
@@ -116,7 +119,24 @@ namespace Pioneer.Test
                 ("Solid toggle consumes projectile", () => ArrangeToggle(false)),
                 ("Open toggle passes projectile", () => ArrangeToggle(true)),
                 ("Shift block consumes projectile", () => StopsAt(_shift)),
-                ("Second shooting block consumes projectile", () => StopsAt(_shooter)),
+                ("Second shooting block replaces projectile in its incoming direction", () =>
+                {
+                    Place(_shooter, 2, 0);
+                    return CollectAt(4, 0);
+                }),
+                ("Shooting block chain redirects projectile in the final block's fixed direction", () =>
+                {
+                    Place(_shooter, 2, 0);
+                    Place(_shootUp.ObjectPrefab, 3, 0);
+                    return CollectAt(3, 2);
+                }),
+                ("Projectile hitting a firing face still triggers another shot", () =>
+                {
+                    _shooterTile = _shootRight;
+                    _direction = Vector2Int.up;
+                    Place(_shootLeft.ObjectPrefab, 2, 0);
+                    return () => _firedAgain && _ball.InteractionDirection == Vector2Int.down;
+                }),
                 ("Wind source consumes projectile", () => StopsAt(_wind)),
                 ("Trigger records entry and projectile continues through", () => ArrangeTrigger(false)),
                 ("Projectile opens trigger and collects the exposed star", () => ArrangeTrigger(true)),
@@ -152,7 +172,10 @@ namespace Pioneer.Test
                 _direction = Vector2Int.right;
                 _shooterCell = Vector3Int.zero;
                 _approachCells = 2;
+                _firstProjectile = null;
                 _fired = false;
+                _firedAgain = false;
+                _expectShot = true;
                 _alive = false;
                 _ballDied = false;
                 _expectBallDeath = false;
@@ -181,7 +204,7 @@ namespace Pioneer.Test
 
                 bool success = _expectBallDeath
                     ? _ballDied && verify()
-                    : _fired && !_ballDied && _ball.IsRunning && verify();
+                    : _fired == _expectShot && !_ballDied && _ball.IsRunning && verify();
                 if (success)
                 {
                     passed++;
@@ -217,7 +240,15 @@ namespace Pioneer.Test
                 if (!projectile.isActiveAndEnabled) continue;
                 _alive = true;
                 _lastProjectilePosition = projectile.GetComponent<Rigidbody2D>().position;
-                if (!_fired) _firstProjectilePosition = _lastProjectilePosition;
+                if (!_fired)
+                {
+                    _firstProjectile = projectile;
+                    _firstProjectilePosition = _lastProjectilePosition;
+                }
+                else if (!ReferenceEquals(projectile, _firstProjectile))
+                {
+                    _firedAgain = true;
+                }
                 _fired = true;
                 break;
             }
@@ -237,8 +268,12 @@ namespace Pioneer.Test
                 cases.Add(($"Normal shot from {incoming.Name} movement",
                     () => ArrangeDirection(null, incoming.Vector, incoming.Vector)));
                 foreach (var outgoing in directions)
-                    cases.Add(($"Fixed {outgoing.Name} shot from {incoming.Name} movement",
+                {
+                    bool hitsFiringFace = incoming.Vector == -outgoing.Vector;
+                    string result = hitsFiringFace ? "reflects without firing" : "fires";
+                    cases.Add(($"Fixed {outgoing.Name} block {result} on {incoming.Name} movement",
                         () => ArrangeDirection(outgoing.Tile, incoming.Vector, outgoing.Vector)));
+                }
             }
         }
 
@@ -246,6 +281,12 @@ namespace Pioneer.Test
         {
             _shooterTile = tile;
             _direction = incoming;
+            if (incoming == -outgoing)
+            {
+                _expectShot = false;
+                return () => _maxProjectiles == 0 && _ball.InteractionDirection == outgoing;
+            }
+
             Vector2 center = _map.MapGrid.CellToWorldCenter(Vector3Int.zero);
             Vector2 perpendicular = Vector2.Perpendicular(outgoing);
             return () =>

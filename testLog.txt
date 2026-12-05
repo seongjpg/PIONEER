@@ -1,55 +1,164 @@
 ﻿Pioneer 맵 검증 로그
-시작 2026-11-30 12:18:13 / 끝 2026-11-30 12:18:34
+시작 2026-12-03 22:32:22 / 끝 2026-12-03 22:34:18
 설정: 시뮬레이터 (런 한도 200000000회, 물리 재검증 무작위 2개, 시드 12345), 물리 탐색 런 한도 20000회, 이동 상한 2000칸, 가속 ×100, 결정성 10회, 두 번째 정답에서 멈춤 아니오, 인게임 use case 아니오, UI use case 아니오
 판정 기준: 정답(클리어 + 놓은 배치 오브젝트가 모두 실제로 상호작용)이 정확히 1개면 통과, 0개 또는 2개 이상이면 불통과.
           출발 방향이 다르면 다른 정답으로 센다. 일부 오브젝트만 써도 정답이다. 쓰이지 않은 오브젝트가 있는 배치는 정답에서 뺀다.
 
 ==== 요약 ====
-[불통과 (정답 2개 이상)] 00503 — 정답 2개, 런 23회, use case 통과 3 / 불통과 0 / 기타 0, 14초
+[불통과 (정답 2개 이상)] 00509 — 정답 5개, 런 52551회, use case 통과 4 / 불통과 0 / 기타 0, 90초
+[불통과 (정답 2개 이상)] 00504 — 정답 25개, 런 9755회, use case 통과 4 / 불통과 0 / 기타 0, 14초
 
-==== 맵: 00503 (Assets/Scenes/Build/World/W_005/00503.unity) ====
-판정: 불통과 (정답 2개 이상) — 정답 2개 (물리 재검증 5개 모두 일치)
-탐색: 시뮬레이터, 모든 경우 완료, 실행한 배치 경우 23개, 0.1초
-물리 재검증: 5개 (정답 2개 + 무작위 2개 요청, 시드 12345), 불일치 0개
+==== 맵: 00509 (Assets/Scenes/Build/World/W_005/00509.unity) ====
+판정: 불통과 (정답 2개 이상) — 정답 5개 (물리 재검증 8개 모두 일치)
+탐색: 시뮬레이터, 모든 경우 완료, 실행한 배치 경우 52551개, 13.1초
+물리 재검증: 8개 (정답 5개 + 무작위 2개 요청, 시드 12345), 불일치 0개
 시뮬레이터가 실행한 모든 경우: C:\Users\SeongJ\Documents\GitHub\PIONEER\Library\MapValidator\result_000_sim_cases.txt
-스폰 칸: (0,-4)
-배치 오브젝트: Reflector90Back ×2, Reflector90 ×2, pWall ×1
+스폰 칸: (-6,-3)
+배치 오브젝트: Portal_Amber ×1, Reflector90Back ×2, Reflector90 ×1
 
-정답 (2개):
-  [정답] #6 출발 아래 | Reflector90Back@(-7,-9), Reflector90@(0,-9), Reflector90@(-7,1), Reflector90Back@(7,1) | 물리 확인
-  [정답] #15 출발 아래 | Reflector90Back@(0,-9), Reflector90@(7,-9), Reflector90@(-7,1), Reflector90Back@(7,1) | 물리 확인
+정답 (5개):
+  [정답] #47277 출발 오른쪽 | Reflector90Back@(8,-6), Reflector90@(9,-6), Reflector90Back@(8,-3), Portal_Amber@(4,0) | 물리 확인
+  [정답] #52313 출발 오른쪽 | Reflector90Back@(8,-7), Reflector90@(9,-7), Reflector90Back@(8,-3), Portal_Amber@(4,0) | 물리 확인
+  [정답] #52322 출발 오른쪽 | Reflector90Back@(8,-8), Reflector90@(9,-8), Reflector90Back@(8,-3), Portal_Amber@(4,0) | 물리 확인
+  [정답] #52330 출발 오른쪽 | Reflector90Back@(8,-9), Reflector90@(9,-9), Reflector90Back@(8,-3), Portal_Amber@(4,0) | 물리 확인
+  [정답] #52340 출발 오른쪽 | Reflector90Back@(8,-10), Reflector90@(9,-10), Reflector90Back@(8,-3), Portal_Amber@(4,0) | 물리 확인
 
 시뮬레이터 참고:
   접촉 여유 거리 0.01 (Physics2D.Distance로 7개 측정)
 
-근접 실패 (별을 많이 모은 순, 16개):
-  [근접 실패] #5 출발 아래 | Reflector90Back@(-7,-9), Reflector90@(0,-9), Reflector90@(-7,1) | 사망 | 별 2 | 이동 42.1칸
-  [근접 실패] #9 출발 아래 | Reflector90Back@(-7,-9), Reflector90@(0,-9), pWall@(-7,1) | 사망 | 별 2 | 이동 52.4칸
-  [근접 실패] #14 출발 아래 | Reflector90Back@(0,-9), Reflector90@(7,-9), Reflector90Back@(7,1) | 사망 | 별 2 | 이동 42.1칸
-  [근접 실패] #17 출발 아래 | Reflector90Back@(0,-9), Reflector90@(7,-9), pWall@(7,1) | 사망 | 별 2 | 이동 52.4칸
-  [근접 실패] #7 출발 아래 | Reflector90Back@(-7,-9), Reflector90@(0,-9), Reflector90@(-7,1), pWall@(7,1) | 사망 | 별 2 | 이동 81.8칸
-  [근접 실패] #16 출발 아래 | Reflector90Back@(0,-9), Reflector90@(7,-9), pWall@(-7,1), Reflector90Back@(7,1) | 사망 | 별 2 | 이동 81.8칸
-  [근접 실패] #21 출발 왼쪽 | (배치 없음) | 사망 | 별 1 | 이동 9.9칸
-  [근접 실패] #22 출발 위 | (배치 없음) | 사망 | 별 1 | 이동 7.8칸
-  [근접 실패] #23 출발 오른쪽 | (배치 없음) | 사망 | 별 1 | 이동 10.0칸
-  [근접 실패] #20 출발 아래 | pWall@(0,-9) | 사망 | 별 1 | 이동 16.6칸
-  [근접 실패] #4 출발 아래 | Reflector90Back@(-7,-9), Reflector90@(0,-9) | 사망 | 별 1 | 이동 26.6칸
-  [근접 실패] #10 출발 아래 | pWall@(-7,-9), Reflector90@(0,-9) | 사망 | 별 1 | 이동 31.3칸
-  [근접 실패] #12 출발 아래 | Reflector90Back@(0,-9), Reflector90@(7,-9) | 사망 | 별 1 | 이동 26.6칸
-  [근접 실패] #19 출발 아래 | Reflector90Back@(0,-9), pWall@(7,-9) | 사망 | 별 1 | 이동 31.3칸
-  [근접 실패] #8 출발 아래 | Reflector90Back@(-7,-9), Reflector90@(0,-9), Reflector90Back@(-7,1) | 사망 | 별 1 | 이동 26.6칸
-  [근접 실패] #13 출발 아래 | Reflector90Back@(0,-9), Reflector90@(7,-9), Reflector90@(7,1) | 사망 | 별 1 | 이동 26.6칸
+근접 실패 (별을 많이 모은 순, 20개):
+  [근접 실패] #52288 출발 오른쪽 | Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #45766 출발 오른쪽 | Reflector90@(3,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #46365 출발 오른쪽 | Reflector90@(4,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #46956 출발 오른쪽 | Reflector90@(8,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #47547 출발 오른쪽 | Reflector90@(9,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #48146 출발 오른쪽 | Reflector90@(10,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #48745 출발 오른쪽 | Reflector90@(11,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #49344 출발 오른쪽 | Reflector90@(12,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #49833 출발 오른쪽 | Reflector90Back@(3,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #50327 출발 오른쪽 | Reflector90Back@(4,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #50761 출발 오른쪽 | Reflector90Back@(8,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #51135 출발 오른쪽 | Reflector90Back@(9,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #51449 출발 오른쪽 | Reflector90Back@(10,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #51703 출발 오른쪽 | Reflector90Back@(11,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #51897 출발 오른쪽 | Reflector90Back@(12,-6)*, Portal_Amber@(4,0) | 사망 | 별 2 | 이동 36.0칸
+  [근접 실패] #52293 출발 오른쪽 | Reflector90@(5,-3), Portal_Amber@(4,0) | 사망 | 별 2 | 이동 25.9칸
+  [근접 실패] #52294 출발 오른쪽 | Reflector90Back@(5,-3), Portal_Amber@(4,0) | 사망 | 별 2 | 이동 25.9칸
+  [근접 실패] #52295 출발 오른쪽 | Reflector90@(6,-3), Portal_Amber@(4,0) | 사망 | 별 2 | 이동 26.9칸
+  [근접 실패] #52296 출발 오른쪽 | Reflector90Back@(6,-3), Portal_Amber@(4,0) | 사망 | 별 2 | 이동 26.9칸
+  [근접 실패] #52297 출발 오른쪽 | Reflector90@(7,-3), Portal_Amber@(4,0) | 사망 | 별 2 | 이동 27.8칸
 
-Use case 검사 (통과 3 / 불통과 0 / 기타 0):
-  [통과] 인게임 / 런 실행 / NFR: 같은 배치 10회 런 결과 100% 일치 — 경우 #6 (아래, Reflector90Back@(-7,-9), Reflector90@(0,-9), Reflector90@(-7,1), Reflector90Back@(7,1)): 10/10회 일치, 결과 클리어
-  [통과] 검증기 / 가속 실행 / 가속 실행과 실제 속도 실행의 결과 일치 — 경우 #6: 실제 속도 결과 클리어
-  [통과] 인게임 / 런 실행 / NFR: 같은 배치 10회 런 결과 100% 일치 — 경우 #15 (아래, Reflector90Back@(0,-9), Reflector90@(7,-9), Reflector90@(-7,1), Reflector90Back@(7,1)): 10/10회 일치, 결과 클리어
+Use case 검사 (통과 4 / 불통과 0 / 기타 0):
+  [통과] 인게임 / 런 실행 / NFR: 같은 배치 10회 런 결과 100% 일치 — 경우 #47277 (오른쪽, Reflector90Back@(8,-6), Reflector90@(9,-6), Reflector90Back@(8,-3), Portal_Amber@(4,0)): 10/10회 일치, 결과 클리어
+  [통과] 검증기 / 가속 실행 / 가속 실행과 실제 속도 실행의 결과 일치 — 경우 #47277: 실제 속도 결과 클리어
+  [통과] 인게임 / 런 실행 / NFR: 같은 배치 10회 런 결과 100% 일치 — 경우 #52313 (오른쪽, Reflector90Back@(8,-7), Reflector90@(9,-7), Reflector90Back@(8,-3), Portal_Amber@(4,0)): 10/10회 일치, 결과 클리어
+  [통과] 인게임 / 런 실행 / NFR: 같은 배치 10회 런 결과 100% 일치 — 경우 #52322 (오른쪽, Reflector90Back@(8,-8), Reflector90@(9,-8), Reflector90Back@(8,-3), Portal_Amber@(4,0)): 10/10회 일치, 결과 클리어
 
-물리 재검증한 경우 (5개)  * 표시는 쓰이지 않은(상호작용 없는) 배치 오브젝트
-  [정답] #6 출발 아래 | Reflector90Back@(-7,-9), Reflector90@(0,-9), Reflector90@(-7,1), Reflector90Back@(7,1) | 클리어 | 별 3 | 이동 45.5칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
-  [정답] #15 출발 아래 | Reflector90Back@(0,-9), Reflector90@(7,-9), Reflector90@(-7,1), Reflector90Back@(7,1) | 클리어 | 별 3 | 이동 45.5칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
-  [무작위] #7 출발 아래 | Reflector90Back@(-7,-9), Reflector90@(0,-9), Reflector90@(-7,1), pWall@(7,1) | 사망 | 별 2 | 이동 81.8칸 | 물리: 사망, 별 2 → 일치
-  [무작위] #13 출발 아래 | Reflector90Back@(0,-9), Reflector90@(7,-9), Reflector90@(7,1) | 사망 | 별 1 | 이동 26.6칸 | 물리: 사망, 별 1 → 일치
-  [사망 최단] #1 출발 아래 | (배치 없음) | 사망 | 별 0 | 이동 7.6칸 | 물리: 사망, 별 0 → 일치
-시뮬레이터가 실행한 모든 경우 23개는 C:\Users\SeongJ\Documents\GitHub\PIONEER\Library\MapValidator\result_000_sim_cases.txt 에 있습니다.
+물리 재검증한 경우 (8개)  * 표시는 쓰이지 않은(상호작용 없는) 배치 오브젝트
+  [정답] #47277 출발 오른쪽 | Reflector90Back@(8,-6), Reflector90@(9,-6), Reflector90Back@(8,-3), Portal_Amber@(4,0) | 클리어 | 별 3 | 이동 47.8칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #52313 출발 오른쪽 | Reflector90Back@(8,-7), Reflector90@(9,-7), Reflector90Back@(8,-3), Portal_Amber@(4,0) | 클리어 | 별 3 | 이동 49.8칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #52322 출발 오른쪽 | Reflector90Back@(8,-8), Reflector90@(9,-8), Reflector90Back@(8,-3), Portal_Amber@(4,0) | 클리어 | 별 3 | 이동 51.8칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #52330 출발 오른쪽 | Reflector90Back@(8,-9), Reflector90@(9,-9), Reflector90Back@(8,-3), Portal_Amber@(4,0) | 클리어 | 별 3 | 이동 53.8칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #52340 출발 오른쪽 | Reflector90Back@(8,-10), Reflector90@(9,-10), Reflector90Back@(8,-3), Portal_Amber@(4,0) | 클리어 | 별 3 | 이동 55.8칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [무작위] #23 출발 아래 | Portal_Amber@(3,-6)*, Reflector90Back@(4,-6)*, Reflector90@(8,-6)*, Reflector90Back@(11,-6)* | 사망 | 별 0 | 이동 0.9칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #34109 출발 위 | Reflector90Back@(10,-6)*, Portal_Amber@(9,-3), Reflector90@(5,0), Reflector90Back@(9,0) | 사망 | 별 0 | 이동 8.6칸 | 물리: 사망, 별 0 → 일치
+  [사망 최단] #2020 출발 위 | Portal_Amber@(3,-6) | 사망 | 별 0 | 이동 0.9칸 | 물리: 사망, 별 0 → 일치
+시뮬레이터가 실행한 모든 경우 52551개는 C:\Users\SeongJ\Documents\GitHub\PIONEER\Library\MapValidator\result_000_sim_cases.txt 에 있습니다.
+
+==== 맵: 00504 (Assets/Scenes/Build/World/W_005/00504.unity) ====
+판정: 불통과 (정답 2개 이상) — 정답 25개 (물리 재검증 28개 모두 일치)
+탐색: 시뮬레이터, 모든 경우 완료, 실행한 배치 경우 9755개, 2.6초
+물리 재검증: 28개 (정답 25개 + 무작위 2개 요청, 시드 12345), 불일치 0개
+시뮬레이터가 실행한 모든 경우: C:\Users\SeongJ\Documents\GitHub\PIONEER\Library\MapValidator\result_001_sim_cases.txt
+스폰 칸: (6,-1)
+배치 오브젝트: RotateReflector ×1, RotateReflectorBack ×3, Forge_Placeable ×1
+
+정답 (25개):
+  [정답] #1886 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(5,-1) | 물리 확인
+  [정답] #2599 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(4,-1) | 물리 확인
+  [정답] #3237 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(3,-1) | 물리 확인
+  [정답] #3807 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(2,-1) | 물리 확인
+  [정답] #4216 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(1,-1) | 물리 확인
+  [정답] #5919 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(-1,-1) | 물리 확인
+  [정답] #6235 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(-2,-1) | 물리 확인
+  [정답] #6426 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(-3,-1) | 물리 확인
+  [정답] #6614 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(-4,-1) | 물리 확인
+  [정답] #6799 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(-5,-1) | 물리 확인
+  [정답] #6963 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(-6,-1) | 물리 확인
+  [정답] #7209 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), Forge_Placeable@(-7,-2), RotateReflectorBack@(-7,-1) | 물리 확인
+  [정답] #7317 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), Forge_Placeable@(-7,-3), RotateReflectorBack@(-7,-1) | 물리 확인
+  [정답] #7396 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(-7,-4), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 물리 확인
+  [정답] #7463 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(-7,-5), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 물리 확인
+  [정답] #7520 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(-7,-6), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 물리 확인
+  [정답] #7568 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(-7,-7), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 물리 확인
+  [정답] #7619 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-6,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 물리 확인
+  [정답] #7641 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-5,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 물리 확인
+  [정답] #7660 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-4,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 물리 확인
+  [정답] #7678 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-3,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 물리 확인
+  [정답] #7695 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-2,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 물리 확인
+  [정답] #7719 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(0,-7), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 물리 확인
+  [정답] #7732 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(0,-6), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 물리 확인
+  [정답] #7745 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(0,-5), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 물리 확인
+
+시뮬레이터 참고:
+  접촉 여유 거리 0.01 (Physics2D.Distance로 7개 측정)
+
+근접 실패 (별을 많이 모은 순, 20개):
+  [근접 실패] #7609 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(-7,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #1875 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(-7,-1), Forge_Placeable@(5,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #2588 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(-7,-1), Forge_Placeable@(4,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #3226 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(-7,-1), Forge_Placeable@(3,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #3796 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(-7,-1), Forge_Placeable@(2,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #4205 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(-7,-1), Forge_Placeable@(1,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #5716 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(-7,-1), RotateReflectorBack@(1,-1) | 사망 | 별 2 | 이동 33.3칸
+  [근접 실패] #5908 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(-7,-1), Forge_Placeable@(-1,-1) | 사망 | 별 2 | 이동 28.8칸
+  [근접 실패] #6224 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(-7,-1), Forge_Placeable@(-2,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #6415 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(-7,-1), Forge_Placeable@(-3,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #6603 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(-7,-1), Forge_Placeable@(-4,-1) | 사망 | 별 2 | 이동 28.8칸
+  [근접 실패] #6788 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(-7,-1), Forge_Placeable@(-5,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #6952 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(-7,-1), Forge_Placeable@(-6,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #7198 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-7,-2), RotateReflectorBack@(-7,-1) | 사망 | 별 2 | 이동 28.8칸
+  [근접 실패] #7306 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-7,-3), RotateReflectorBack@(-7,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #7385 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-7,-4), RotateReflectorBack@(-7,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #7452 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-7,-5), RotateReflectorBack@(-7,-1) | 사망 | 별 2 | 이동 28.8칸
+  [근접 실패] #7509 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-7,-6), RotateReflectorBack@(-7,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #7557 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-7,-7), RotateReflectorBack@(-7,-1) | 사망 | 별 2 | 이동 28.9칸
+  [근접 실패] #7610 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-6,-8), RotateReflectorBack@(-7,-1) | 사망 | 별 2 | 이동 28.9칸
+
+Use case 검사 (통과 4 / 불통과 0 / 기타 0):
+  [통과] 인게임 / 런 실행 / NFR: 같은 배치 10회 런 결과 100% 일치 — 경우 #1886 (왼쪽, RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(5,-1)): 10/10회 일치, 결과 클리어
+  [통과] 검증기 / 가속 실행 / 가속 실행과 실제 속도 실행의 결과 일치 — 경우 #1886: 실제 속도 결과 클리어
+  [통과] 인게임 / 런 실행 / NFR: 같은 배치 10회 런 결과 100% 일치 — 경우 #2599 (왼쪽, RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(4,-1)): 10/10회 일치, 결과 클리어
+  [통과] 인게임 / 런 실행 / NFR: 같은 배치 10회 런 결과 100% 일치 — 경우 #3237 (왼쪽, RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(3,-1)): 10/10회 일치, 결과 클리어
+
+물리 재검증한 경우 (28개)  * 표시는 쓰이지 않은(상호작용 없는) 배치 오브젝트
+  [정답] #1886 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(5,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #2599 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(4,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #3237 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(3,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #3807 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(2,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #4216 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(1,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #5919 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(-1,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #6235 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(-2,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #6426 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(-3,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #6614 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(-4,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #6799 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(-5,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #6963 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1), Forge_Placeable@(-6,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7209 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), Forge_Placeable@(-7,-2), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7317 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), Forge_Placeable@(-7,-3), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7396 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(-7,-4), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7463 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(-7,-5), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7520 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(-7,-6), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7568 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(-7,-7), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7619 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-6,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7641 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-5,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7660 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-4,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7678 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-3,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7695 출발 왼쪽 | RotateReflector@(-7,-8), Forge_Placeable@(-2,-8), RotateReflectorBack@(0,-8), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7719 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(0,-7), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7732 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(0,-6), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [정답] #7745 출발 왼쪽 | RotateReflector@(-7,-8), RotateReflectorBack@(0,-8), Forge_Placeable@(0,-5), RotateReflectorBack@(0,-4), RotateReflectorBack@(-7,-1) | 클리어 | 별 3 | 이동 37.4칸 | 정답 | 물리: 클리어, 별 3, 정답 → 일치
+  [무작위] #344 출발 아래 | RotateReflector@(2,-2), Forge_Placeable@(3,-2), RotateReflectorBack@(6,-2), RotateReflectorBack@(2,0), RotateReflectorBack@(5,0) | 사망 | 별 0 | 이동 10.6칸 | 물리: 사망, 별 0 → 일치
+  [무작위] #4401 출발 왼쪽 | RotateReflector@(1,-2), Forge_Placeable@(4,-2), RotateReflectorBack@(8,-2), RotateReflectorBack@(1,-1) | 사망 | 별 0 | 이동 13.7칸 | 물리: 사망, 별 0 → 일치
+  [사망 최단] #9755 출발 오른쪽 | RotateReflectorBack@(7,-1) | 사망 | 별 0 | 이동 1.8칸 | 물리: 사망, 별 0 → 일치
+시뮬레이터가 실행한 모든 경우 9755개는 C:\Users\SeongJ\Documents\GitHub\PIONEER\Library\MapValidator\result_001_sim_cases.txt 에 있습니다.
 

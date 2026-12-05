@@ -9,6 +9,9 @@ namespace Pioneer.Ball
     // 공 외관과 연출
     public class BallView : MonoBehaviour
     {
+        [SerializeField] private MeshRenderer _bodyMesh;
+        [SerializeField] private Material _porcelainFinish;
+        [SerializeField] private Material _ironFinish;
         [SerializeField] private SpriteRenderer _spriteRenderer;
         [SerializeField] private SpriteRenderer _starEffect;// 애니메이션 연출을 사용할 예정이므로 SpriteRender는 수정할 예정
         [SerializeField] private SpriteRenderer _deathEffect;// 애니메이션 연출을 사용할 예정이므로 SpriteRender는 수정할 예정
@@ -27,6 +30,17 @@ namespace Pioneer.Ball
         // 재질에 맞는 스프라이트로 공 외관을 바꾼다 (목록에 없으면 그대로 둔다)
         public void ShowMaterial(BallMaterial material)
         {
+            if (_bodyMesh)
+            {
+                Material finish = material switch
+                {
+                    BallMaterial.Normal => _porcelainFinish,
+                    BallMaterial.Iron => _ironFinish,
+                    _ => null
+                };
+                if (finish && _bodyMesh.sharedMaterial != finish) _bodyMesh.sharedMaterial = finish;
+            }
+
             if (_spriteRenderer == null || _materialSprites == null) return;
 
             for (int i = 0; i < _materialSprites.Length; i++)

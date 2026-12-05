@@ -73,6 +73,7 @@ namespace Pioneer.Ball
 
         private void ShowContact(GridObject surface, Vector2Int incoming, Vector2Int outgoing)
         {
+            if (surface is ShootingBlockObject shooter && shooter.HasFixedFiringDirection) return;
             Vector3 point = transform.position;
             Vector2 approach = incoming;
             if (outgoing == -incoming && surface.IsSolid)

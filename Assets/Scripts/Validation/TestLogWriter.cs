@@ -1,6 +1,7 @@
 ﻿// 역할: 검증 결과 전체를 사람이 읽는 텍스트(testLog.txt)로 쓴다. 요약 → 맵별 판정·정답·근접 실패·use case → 실행한 모든 배치 경우 순서다.
 // 의존: ValidationReport·ValidationResult·CaseRecord·UseCaseResult
 // 비고: 경로가 상대 경로면 프로젝트 폴더(Assets의 상위) 기준이다. 배치는 배치 오브젝트의 위치(칸 좌표)와 종류만 적는다.
+#if UNITY_EDITOR
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -176,3 +177,4 @@ namespace Pioneer.Validation.EditorTools
         }
     }
 }
+#endif

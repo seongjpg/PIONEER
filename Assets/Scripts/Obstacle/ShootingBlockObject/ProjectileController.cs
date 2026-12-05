@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Pioneer.Ball;
 using Pioneer.Templet;
 using UnityEngine;
@@ -20,7 +20,6 @@ namespace Pioneer.Objects
         private Vector2 _windEnd;
         private BallController _ball;
         private MapRoot _map;
-        private GridObject _owner;
         private bool _isConsumed;
 
         private ContactFilter2D _filter;
@@ -44,16 +43,11 @@ namespace Pioneer.Objects
         public void Initialize(
             Vector2Int direction,
             BallController ball,
-            MapRoot map,
-            GridObject owner)
+            MapRoot map)
         {
             _movement = BallMovement.Straight(direction);
             _ball = ball;
             _map = map;
-            _owner = owner;
-
-            Physics2D.IgnoreCollision(
-                _collider, owner.GetComponent<Collider2D>());
 
             Physics2D.IgnoreCollision(
                 _collider, ball.GetComponent<Collider2D>());
@@ -133,7 +127,7 @@ namespace Pioneer.Objects
             }
 
             GridObject target = other.GetComponentInParent<GridObject>();
-            if (target == null || target == _owner) return false;
+            if (target == null) return false;
 
             switch (target)
             {
@@ -147,6 +141,10 @@ namespace Pioneer.Objects
                     return true;
                 case StarObject star:
                     return star.TryCollect(_ball.Model) && Consume();
+                case ShootingBlockObject shooter:
+                    Despawn();
+                    shooter.Fire(_movement.Direction, _ball);
+                    return true;
                 case BreakableWallObject wall when wall.IsSolid:
                     wall.CreateMovement(_movement);
                     return Consume();
@@ -157,8 +155,9 @@ namespace Pioneer.Objects
                 case WindCellObject _:
                     _handledContacts.Add(other);
                     return ApplyMovement(target.CreateMovement(_movement), target.Cell, other);
+                case RotateReflector rotor:
+                    return ApplyMovement(rotor.ReflectTraveller(_movement, _collider), target.Cell, other);
                 case Rotate90Object _:
-                case RotateReflector _:
                     return ApplyMovement(target.CreateMovement(_movement), target.Cell, other);
                 default:
                     if (target.IsSolid) return Consume();

@@ -227,7 +227,7 @@ Tilemap:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 94658351}
   m_Enabled: 1
-  m_Tiles: []
+  m_Tiles: {}
   m_AnimatedTiles: {}
   m_TileAssetArray: []
   m_TileSpriteArray: []
@@ -605,20 +605,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _map: {fileID: 15621573}
-  _ball: {fileID: 100397332}
   _tiles: {fileID: 94658352}
-  _spike: {fileID: -2398273559443956597, guid: 3100c500937e69849b55dfe7e976500a, type: 3}
-  _wind: {fileID: 746263474843451224, guid: 4e709db2b3b189d4cbbd57412b3b96cd, type: 3}
-  _windCell: {fileID: 4718203956120384714, guid: 8d2e4b6a1c3f4e7a9b5d0c2e6f8a1b34, type: 3}
-  _portal: {fileID: 8844596772777875461, guid: 39280a508e11f7547bc4412dcfde6167, type: 3}
-  _pipeLeft: {fileID: 9000091440308084143, guid: 60367299925e8eb43917609caa80a70d, type: 3}
-  _pipeRight: {fileID: 5415947144011397204, guid: c877f7b3030d83f4f90d298b35eaa432, type: 3}
-  _pipeUp: {fileID: 484258820218986827, guid: 1bc270d8d7dceec459fd5f85f492e7ab, type: 3}
-  _switch: {fileID: 5654503691040259062, guid: 0aae04985e0961c45b223726679acd1d, type: 3}
-  _forge: {fileID: 5820193746102837714, guid: 90ed5f12d03c4c50aa7012639a048183, type: 3}
-  _toggle: {fileID: 1985541185672877022, guid: ddcceff10682494d99bc9f1d95ad604d, type: 3}
-  _shift: {fileID: 1985541185672877022, guid: 70cc6cd5af8b50448df3714583398ff9, type: 3}
-  _laser: {fileID: 3968226721014880371, guid: f9e593076f135edb828478a9cea5c777, type: 3}
+  _ball: {fileID: 100397332}
   _shooter: {fileID: -1267737766537615680, guid: 90d8e8da6b5202b4a91314b5cb9fd286, type: 3}
   _shootUp: {fileID: 11400000, guid: f7d514068b5a4d89a0d92ef867ef0f2c, type: 2}
   _shootDown: {fileID: 11400000, guid: 2d7e69f38d384b73829fc429645f0353, type: 2}
@@ -626,11 +614,23 @@ MonoBehaviour:
   _shootRight: {fileID: 11400000, guid: fa0474e8fd654904a794a2f1bdd77cd2, type: 2}
   _wall: {fileID: 1985541185672877022, guid: 08baf54a0223e36418ec85c4afa7a74b, type: 3}
   _border: {fileID: -2398273559443956597, guid: 46216ec1bb6a35745a897b3c7a493428, type: 3}
+  _spike: {fileID: -2398273559443956597, guid: 3100c500937e69849b55dfe7e976500a, type: 3}
   _breakable: {fileID: 3708738862737609859, guid: 8da8da06e65ac5c40abdbfcaa426e13d, type: 3}
   _bronze: {fileID: -8143663308710013011, guid: 0de1517cc4bffe64f9f623c1d6bba28e, type: 3}
   _silver: {fileID: 3438311019521514093, guid: 302332e23c306aa4d9322503e57ec733, type: 3}
+  _switch: {fileID: 5654503691040259062, guid: 0aae04985e0961c45b223726679acd1d, type: 3}
+  _forge: {fileID: 5820193746102837714, guid: 90ed5f12d03c4c50aa7012639a048183, type: 3}
+  _toggle: {fileID: 1985541185672877022, guid: ddcceff10682494d99bc9f1d95ad604d, type: 3}
+  _shift: {fileID: 1985541185672877022, guid: 70cc6cd5af8b50448df3714583398ff9, type: 3}
   _trigger: {fileID: 1690795078256187703, guid: 02a399e851563714085d2d38f46dcb91, type: 3}
+  _portal: {fileID: 8844596772777875461, guid: 39280a508e11f7547bc4412dcfde6167, type: 3}
+  _pipeLeft: {fileID: 9000091440308084143, guid: 60367299925e8eb43917609caa80a70d, type: 3}
+  _pipeRight: {fileID: 5415947144011397204, guid: c877f7b3030d83f4f90d298b35eaa432, type: 3}
+  _pipeUp: {fileID: 484258820218986827, guid: 1bc270d8d7dceec459fd5f85f492e7ab, type: 3}
   _reflector: {fileID: 389104959405871853, guid: c4c075b7ade99ff49b6baa2c0ad6c4a6, type: 3}
+  _windCell: {fileID: 4718203956120384714, guid: 8d2e4b6a1c3f4e7a9b5d0c2e6f8a1b34, type: 3}
+  _wind: {fileID: 746263474843451224, guid: 4e709db2b3b189d4cbbd57412b3b96cd, type: 3}
+  _laser: {fileID: 3968226721014880371, guid: f9e593076f135edb828478a9cea5c777, type: 3}
 --- !u!4 &1594707638
 Transform:
   m_ObjectHideFlags: 0
@@ -698,21 +698,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: PioneerEnvironment
       objectReference: {fileID: 0}
+    - target: {fileID: 3546435054446915217, guid: b2811ce6aa366c04494a185e3430c2d1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b2811ce6aa366c04494a185e3430c2d1, type: 3}
---- !u!1660057539 &9223372036854775807
-SceneRoots:
-  m_ObjectHideFlags: 0
-  m_Roots:
-  - {fileID: 15621575}
-  - {fileID: 100397331}
-  - {fileID: 1594707638}
-  - {fileID: 866776608}
-  - {fileID: 1059540228}
-  - {fileID: 2024989156}
 --- !u!114 &900000000000000000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -723,6 +717,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5a84caa66814423cabce7738306b0334, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   _requiredStarCount: 3
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 15621575}
+  - {fileID: 100397331}
+  - {fileID: 1594707638}
+  - {fileID: 866776608}
+  - {fileID: 1059540228}
+  - {fileID: 2024989156}
