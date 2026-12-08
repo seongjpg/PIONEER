@@ -40,6 +40,8 @@ namespace Pioneer.UI
 
         [Header("미리보기 (명세 3.6: 65%)")]
         [SerializeField, Range(0f, 1f)] private float _ghostAlpha = 0.65f;
+        [SerializeField, Tooltip("모델 사진 미리보기를 세울 카메라 (비우면 Main Camera)")] private Camera _camera;
+        [SerializeField, Tooltip("모델 사진 미리보기를 카메라 쪽으로 당기는 거리 (바닥·벽에 가려지지 않게)")] private float _modelGhostLift = 3f;
 
         [Header("맵에서 고른 오브젝트 테두리 (칸 단위 두께)")]
         [SerializeField] private Color _selectionColor = new Color32(0xe8, 0x70, 0x40, 0xff);
@@ -231,6 +233,28 @@ namespace Pioneer.UI
             float fit = Mathf.Max(size.x, size.y);
             float scale = fit > 0f ? _cellSize / fit : 1f;
             ghost.localScale = new Vector3(scale, scale, 1f);
+            _ghost.enabled = true;
+        }
+
+        // 게임 카메라 각도로 찍은 모델 사진(ModelIconCache)을 카메라를 보게 세워, 칸에 놓인 실제 모델과 같은 자리·크기로 보여 준다.
+        // 사진의 Pivot이 오브젝트 원점, Pixels Per Unit이 월드 1칸 크기에 맞춰져 있어 크기를 따로 맞추지 않는다
+        public void SetModelGhost(Sprite sprite, Vector3Int cell)
+        {
+            if (!enabled) return;
+            Camera view = _camera != null ? _camera : Camera.main;
+            if (sprite == null || view == null || _mapGrid == null || !_floorCells.Contains(cell))
+            {
+                HideGhost();
+                return;
+            }
+
+            _ghost.sprite = sprite;
+            Transform ghost = _ghost.transform;
+            Quaternion rotation = view.transform.rotation;
+            // 정사영이라 시선 방향으로 당겨도 화면 위치는 그대로다. 바닥과 모델에 가려지지 않게 카메라 쪽으로 당긴다
+            ghost.SetPositionAndRotation(_mapGrid.CellToWorldCenter(cell) - rotation * Vector3.forward * _modelGhostLift, rotation);
+            Vector3 parentScale = ghost.parent != null ? ghost.parent.lossyScale : Vector3.one;
+            ghost.localScale = new Vector3(1f / parentScale.x, 1f / parentScale.y, 1f / parentScale.z);
             _ghost.enabled = true;
         }
 
