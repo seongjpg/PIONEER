@@ -312,9 +312,10 @@ public sealed class MapArt : MonoBehaviour
             sprite.gameObject.SetActive(true);
         }
 
+        var beamEndFade = (item as LaserObject)?.BeamEndFade;
         foreach (var renderer in renderers)
         {
-            if (renderer == sprite || renderer.forceRenderingOff) continue;
+            if (renderer == sprite || renderer == beamEndFade || renderer.forceRenderingOff) continue;
             if (change.SpawnedModel && (renderer.GetComponentInParent<LaserBeam>() ||
                                        renderer.GetComponentInParent<ProjectileController>()))
                 continue;

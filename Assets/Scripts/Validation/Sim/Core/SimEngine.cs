@@ -697,7 +697,7 @@ namespace Pioneer.Validation.Sim
         }
 
         // 활성 오브젝트 중 막는 것이 있는지 (Map.GetComponentsInChildren<GridObject>() 기준)
-        private bool ActiveSolidAt(int x, int y)
+        private bool ActiveLaserBlockerAt(int x, int y)
         {
             MarkCell(x, y);
             int index = CellIndex(x, y);
@@ -707,10 +707,13 @@ namespace Pioneer.Validation.Sim
             for (int i = 0; i < list.Count; i++)
             {
                 Obj obj = _objs[list[i]];
-                if (obj.Active && IsSolid(obj)) return true;
+                if (obj.Active && BlocksLaser(obj)) return true;
             }
             return false;
         }
+
+        private static bool BlocksLaser(Obj obj) =>
+            obj.Kind == SimKind.Rotate90 || obj.Kind == SimKind.RotateReflector || IsSolid(obj);
 
         private static bool IsSolid(Obj obj)
         {
@@ -1623,15 +1626,16 @@ namespace Pioneer.Validation.Sim
             {
                 int dx = laser.Def.DirX;
                 int dy = laser.Def.DirY;
-                if (dx > 0) freeCells = _map.TileMaxX - laser.X - 1;
-                else if (dx < 0) freeCells = laser.X - _map.TileMinX;
-                else if (dy > 0) freeCells = _map.TileMaxY - laser.Y - 1;
-                else freeCells = laser.Y - _map.TileMinY;
-                if (dx != 0 || dy != 0)
+                if (Math.Abs(dx) + Math.Abs(dy) == 1)
                 {
+                    if (dx > 0) freeCells = _map.MaxX - laser.X - 1;
+                    else if (dx < 0) freeCells = laser.X - _map.MinX;
+                    else if (dy > 0) freeCells = _map.MaxY - laser.Y - 1;
+                    else freeCells = laser.Y - _map.MinY;
+
                     for (int k = 1; k <= freeCells; k++)
                     {
-                        if (ActiveSolidAt(laser.X + dx * k, laser.Y + dy * k))
+                        if (ActiveLaserBlockerAt(laser.X + dx * k, laser.Y + dy * k))
                         {
                             freeCells = k - 1;
                             break;
@@ -2080,7 +2084,7 @@ namespace Pioneer.Validation.Sim
                 Obj laser = _objs[check.LaserId];
                 if (laser.On) continue;
                 Obj placed = PlacedRoot(check.Placement);
-                if (placed == null || !IsSolid(placed)) continue;
+                if (placed == null || !BlocksLaser(placed)) continue;
                 int beams = laser.Active ? laser.BeamCount : 0;
                 if (beams == check.Distance - 1) _contacted[check.Placement] = true;
             }

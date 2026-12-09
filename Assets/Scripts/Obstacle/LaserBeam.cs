@@ -7,6 +7,10 @@ namespace Pioneer.Objects
 {
     public class LaserBeam : MonoBehaviour
     {
+        [SerializeField] private SpriteRenderer _endFadePrefab;
+
+        internal SpriteRenderer EndFadePrefab => _endFadePrefab;
+
         private ObjectSound _objectSound;
 
         private void Awake()

@@ -146,6 +146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9440ec175e62496cbf88254c963e05fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _endFadePrefab: {fileID: 8836327337489610741, guid: e946e97c4dfa401f9f165e494314638b, type: 3}
 --- !u!82 &6529069007294125523
 AudioSource:
   m_ObjectHideFlags: 0

@@ -263,7 +263,7 @@ namespace Pioneer.Validation
             for (int i = 0; i < _laserChecks.Count; i++)
             {
                 LaserBlockCheck check = _laserChecks[i];
-                if (check.Laser == null || check.Placed == null || check.Laser.IsOn || !check.Placed.IsSolid) continue;
+                if (check.Laser == null || check.Placed == null || check.Laser.IsOn || !check.Placed.BlocksLaser) continue;
                 int beams = check.Laser.GetComponentsInChildren<LaserBeam>(false).Length;
                 if (beams == check.Distance - 1) _contacted.Add(check.Placed);
             }
