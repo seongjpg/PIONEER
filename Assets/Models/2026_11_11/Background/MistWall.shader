@@ -7,7 +7,7 @@ Shader "Pioneer/AnimalsFactory/NearestMistWall"
     }
     SubShader
     {
-        Tags { "Queue"="Transparent" "RenderType"="Transparent" "IgnoreProjector"="True" }
+        Tags { "Queue"="Transparent-21" "RenderType"="Transparent" "IgnoreProjector"="True" }
         Cull Back
 
         CGINCLUDE
