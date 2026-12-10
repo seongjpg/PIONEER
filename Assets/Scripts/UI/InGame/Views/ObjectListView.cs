@@ -48,7 +48,7 @@ namespace Pioneer.UI
         [Header("시안 비교 (플레이 중에 바꿔도 바로 반영)")]
         [SerializeField, Tooltip("서랍 판 배경 이미지 (비우면 서랍 판의 Image)")] private Image _panelBackground;
         [SerializeField, Tooltip("체크하면 서랍에 배경, 끄면 완전 투명 (터치는 어느 쪽이든 받는다)")] private bool _translucentBackground = true;
-        [SerializeField] private Color _translucentColor = new Color(0.957f, 0.973f, 0.984f, 0.97f);
+        [SerializeField] private Color _translucentColor = new Color(0.957f, 0.973f, 0.984f, 0.6f);
         [SerializeField, Tooltip("체크하면 오브젝트 칸의 배경·테두리를 보인다")] private bool _showSlotFrame = true;
 
         [Header("시간과 처음 상태")]
@@ -182,6 +182,13 @@ namespace Pioneer.UI
             ApplyScroll();
             ApplyRaycastBlocking();
             SetSelected(null);
+        }
+
+        // 슬롯 아이콘을 바꾼다 (지금 맵의 모델로 찍은 아이콘)
+        public void SetIcon(PlaceableTile tile, Sprite sprite)
+        {
+            int index = _tiles.IndexOf(tile);
+            if (index >= 0 && sprite != null) _slotViews[index].SetIcon(sprite);
         }
 
         // 슬롯의 남은 수량을 표시한다
