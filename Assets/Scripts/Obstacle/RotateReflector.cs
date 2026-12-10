@@ -20,6 +20,7 @@ namespace Pioneer.Objects
         private ObjectSound objectSound;
         internal event System.Action<CircleCollider2D> TravellerReflected;
         internal event System.Action PoseRestored;
+        internal override bool BlocksLaser => true;
 
         // 소리 컴포넌트를 찾는다
         public void Awake()

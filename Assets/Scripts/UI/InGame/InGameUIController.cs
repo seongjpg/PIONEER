@@ -23,6 +23,8 @@ namespace Pioneer.UI
         [SerializeField] private SelectionActionView _selectionActionView;
 
         private PlacementInventory _inventory;
+        // 지금 맵의 모델·테마로 찍은 서랍 아이콘과 배치 미리보기 (맵을 불러올 때마다 다시 찍는다)
+        private readonly ModelIconCache _modelIcons = new ModelIconCache();
         // 공 방향 화살표 4개의 화면 모양 (매 프레임 다시 채운다)
         private readonly PlacementController.ArrowAnchor[] _arrowAnchors = new PlacementController.ArrowAnchor[4];
 
@@ -117,6 +119,12 @@ namespace Pioneer.UI
             if (_inventory != null) _inventory.CountChanged -= HandleInventoryChanged;
         }
 
+        // 찍어 둔 아이콘 텍스처를 지운다
+        private void OnDestroy()
+        {
+            _modelIcons.Clear();
+        }
+
         // 시작할 때 창은 닫아 둔다
         private void Start()
         {
@@ -134,10 +142,14 @@ namespace Pioneer.UI
             {
                 _inventory.CountChanged += HandleInventoryChanged;
                 _objectListView.Build(_inventory.Slots);
+                _modelIcons.Rebuild(map, _inventory.Slots, Camera.main);
                 for (int i = 0; i < _inventory.Slots.Count; i++)
                 {
                     PlaceableTile tile = _inventory.Slots[i].Tile;
-                    if (tile != null) _objectListView.SetCount(tile, _inventory.GetRemaining(tile));
+                    if (tile == null) continue;
+                    _objectListView.SetCount(tile, _inventory.GetRemaining(tile));
+                    // 설치했을 때와 같은 모양·색으로 보이게 지금 맵에서 찍은 아이콘을 쓴다 (못 찍었으면 List Icon 그대로)
+                    if (_modelIcons.TryGet(tile, out Sprite icon)) _objectListView.SetIcon(tile, icon);
                 }
             }
 
@@ -209,8 +221,16 @@ namespace Pioneer.UI
             {
                 _placementPreview.SetPointer(world);
                 PlaceableTile tile = _placementController.PreviewTile;
-                Sprite sprite = tile == null ? null : tile.Sprite != null ? tile.Sprite : tile.ListIcon;
-                _placementPreview.SetGhost(canPlace ? sprite : null, cell);
+                if (_modelIcons.TryGet(tile, out Sprite modelIcon))
+                {
+                    // 지금 맵에서 찍은 모델 사진을 세워서 실제로 놓인 모델과 같게 보인다
+                    _placementPreview.SetModelGhost(canPlace ? modelIcon : null, cell);
+                }
+                else
+                {
+                    Sprite sprite = tile == null ? null : tile.Sprite != null ? tile.Sprite : tile.ListIcon;
+                    _placementPreview.SetGhost(canPlace ? sprite : null, cell);
+                }
             }
             else
             {

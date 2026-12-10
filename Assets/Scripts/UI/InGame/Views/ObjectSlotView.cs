@@ -43,6 +43,8 @@ namespace Pioneer.UI
         private int _count;
         private bool _isSelected;
         private bool _isInteractable = true;
+        // 칸 배경·테두리·눈금을 보일지 (서랍 시안 비교용). 꺼도 배경은 투명하게만 해서 누르는 범위는 그대로다
+        private bool _frameVisible = true;
 
         public event Action Clicked;
 
@@ -88,6 +90,20 @@ namespace Pioneer.UI
             Refresh();
         }
 
+        // 칸 배경·테두리·눈금을 보이거나 숨긴다 (아이콘·수량·선택 표시는 그대로)
+        public void SetFrameVisible(bool visible)
+        {
+            _frameVisible = visible;
+            Refresh();
+        }
+
+        // 프레임이 숨겨져 있으면 알파를 0으로 만든다
+        private Color Frame(Color color)
+        {
+            if (!_frameVisible) color.a = 0f;
+            return color;
+        }
+
         // 현재 개수·선택·조작 가능 여부로 모든 부품의 모양을 다시 정한다
         private void Refresh()
         {
@@ -98,19 +114,20 @@ namespace Pioneer.UI
 
             if (_background != null)
             {
-                _background.color = exhausted ? _backgroundExhausted : selected ? _backgroundSelected : _backgroundNormal;
+                _background.color = Frame(exhausted ? _backgroundExhausted : selected ? _backgroundSelected : _backgroundNormal);
             }
 
             if (_border != null)
             {
                 Sprite sprite = selected ? _borderSelectedSprite : _borderNormalSprite;
                 if (sprite != null) _border.sprite = sprite;
-                _border.color = selected ? _accentColor : _lineColor;
+                // 프레임을 숨겨도 선택 테두리는 보인다 (어떤 칸을 골랐는지 알 수 있게)
+                _border.color = selected ? _accentColor : Frame(_lineColor);
             }
 
             if (_ticks != null)
             {
-                Color tickColor = selected ? _accentColor : _mutedColor;
+                Color tickColor = selected ? _accentColor : Frame(_mutedColor);
                 for (int i = 0; i < _ticks.Length; i++)
                 {
                     if (_ticks[i] != null) _ticks[i].color = tickColor;

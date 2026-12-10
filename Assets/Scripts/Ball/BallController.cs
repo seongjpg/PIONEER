@@ -160,6 +160,14 @@ namespace Pioneer.Ball
             if (_wallReturnReflector != null && ReferenceEquals(movementChanger, _wallReturnReflector)) return;
             other.TryGetComponent(out IBallStateChanger stateChanger);
 
+            // 쇠 공이 파괴 가능한 벽에 닿으면 그 자리에서 바로 부수고 그대로 지나간다 (정렬·스냅 없음).
+            // 정렬을 거치면 벽을 막는 오브젝트로 보고 앞 칸 중앙으로 되돌아가 멈칫거리므로 따로 처리한다.
+            if (movementChanger is BreakableWallObject wall && wall.IsSolid && Model.Material == BallMaterial.Iron)
+            {
+                wall.ApplyState(Model);
+                return;
+            }
+
             if (HasPendingChange)
             {
                 Debug.LogWarning($"[BallController] 정렬 중에 새 오브젝트({other.name})에 닿아 이전 대기를 덮음.");

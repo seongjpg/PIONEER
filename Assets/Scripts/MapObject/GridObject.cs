@@ -18,6 +18,7 @@ namespace Pioneer.Objects
 
         // 공을 막는 오브젝트인지 반환한다 (기본: 통과, 벽 등은 true로 재정의)
         public virtual bool IsSolid => false;
+        internal virtual bool BlocksLaser => IsSolid;
 
         // 소속 맵과 칸을 정하고 칸 중앙에 놓은 뒤 맵에 등록한다
         public void Initialize(MapRoot map, Vector3Int cell, bool isPlacedByPlayer)

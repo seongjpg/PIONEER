@@ -15,6 +15,8 @@ public sealed class MapArt : MonoBehaviour
     [SerializeField, HideInInspector] private Tilemap _objectTilemap;
 
     public MapTheme Theme => _theme;
+    // 서랍 아이콘을 지금 맵의 모델로 찍을 때 쓴다 (ModelIconCache)
+    internal MapAsset Asset => _asset;
 
     private MapRoot _map;
     private MapAppearanceBinding _background;
@@ -312,9 +314,10 @@ public sealed class MapArt : MonoBehaviour
             sprite.gameObject.SetActive(true);
         }
 
+        var beamEndFade = (item as LaserObject)?.BeamEndFade;
         foreach (var renderer in renderers)
         {
-            if (renderer == sprite || renderer.forceRenderingOff) continue;
+            if (renderer == sprite || renderer == beamEndFade || renderer.forceRenderingOff) continue;
             if (change.SpawnedModel && (renderer.GetComponentInParent<LaserBeam>() ||
                                        renderer.GetComponentInParent<ProjectileController>()))
                 continue;

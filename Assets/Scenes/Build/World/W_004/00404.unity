@@ -2839,7 +2839,7 @@ Tilemap:
       m_TileSpriteIndex: 6
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
-      m_TileObjectToInstantiateIndex: 8
+      m_TileObjectToInstantiateIndex: 9
       dummyAlignment: 0
       m_AllTileFlags: 6
   - first: {x: 8, y: 2, z: 0}
@@ -3296,10 +3296,10 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 6
     m_Data: {fileID: 6400557442047074478, guid: 4a3231b405fc253428326b278b7e5031, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: 933894936767307401, guid: 302332e23c306aa4d9322503e57ec733, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 933894936767307401, guid: 302332e23c306aa4d9322503e57ec733, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: 6743717870146494934, guid: 90d8e8da6b5202b4a91314b5cb9fd286, type: 3}
   - m_RefCount: 2
@@ -3376,6 +3376,19 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &900000000000000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8860215449404666272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a84caa66814423cabce7738306b0334, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _requiredStarCount: 3
 --- !u!4 &1015285705071503904
 Transform:
   m_ObjectHideFlags: 0
@@ -3537,7 +3550,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _theme: {fileID: 535484361961174072, guid: 7e01893007aa5591afc536b14a41ae32, type: 3}
-  _asset: {fileID: 1640112202611110003, guid: 7c3ab9221e5741db9e298a7269756168, type: 3}
+  _asset: {fileID: 1640112202611110003, guid: cbff0477c5c71d646abb0e6f8dff7a66, type: 3}
   _objectTilemap: {fileID: 565849126659317717}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
@@ -3546,16 +3559,3 @@ SceneRoots:
   - {fileID: 862155435}
   - {fileID: 1015285705071503904}
   - {fileID: 1483900367}
---- !u!114 &900000000000000000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8860215449404666272}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a84caa66814423cabce7738306b0334, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  _requiredStarCount: 3

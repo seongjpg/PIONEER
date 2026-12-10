@@ -212,6 +212,8 @@ namespace Pioneer.UI
         // 방향 화살표 하나가 놓일 타일의 화면 모양: 가운데 위치, 바깥 방향 각도(도), 진행 방향 길이와 옆 방향 길이(픽셀)
         public struct ArrowAnchor
         {
+            // 공 칸 가운데 (화살표를 공 쪽으로 당길 때의 기준)
+            public Vector2 Origin;
             public Vector2 Position;
             public float Angle;
             public float AlongSize;
@@ -228,6 +230,7 @@ namespace Pioneer.UI
             if (!_isEditable || _map == null || anchors == null || anchors.Length < 4) return false;
 
             Vector3Int spawn = _map.MapGrid.SpawnCell;
+            Vector2 origin = _cameraController.WorldToScreen(CellCenterWorld(spawn));
             for (int i = 0; i < 4; i++)
             {
                 Vector3Int dir = ArrowDirections[i];
@@ -240,6 +243,7 @@ namespace Pioneer.UI
                 Vector2 across = (Vector2)_cameraController.WorldToScreen(center + halfAcross) - (Vector2)_cameraController.WorldToScreen(center - halfAcross);
                 anchors[i] = new ArrowAnchor
                 {
+                    Origin = origin,
                     Position = _cameraController.WorldToScreen(center),
                     Angle = Mathf.Atan2(along.y, along.x) * Mathf.Rad2Deg,
                     AlongSize = along.magnitude,

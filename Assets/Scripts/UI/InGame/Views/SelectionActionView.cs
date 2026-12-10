@@ -38,6 +38,8 @@ namespace Pioneer.UI
         [SerializeField] private float _arrowCellRatio = 0.55f;
         [SerializeField] private float _arrowMinSize = 10f;
         [SerializeField] private float _arrowMaxSize = 48f;
+        // 공 칸 가운데에서 이웃 타일 가운데까지 중 화살표 가운데를 둘 비율 (1 = 이웃 타일 가운데, 작을수록 공에 붙는다)
+        [SerializeField, Range(0.3f, 1.2f)] private float _arrowDistanceRatio = 0.7f;
         // 지금 방향 화살표 색과 나머지 화살표 색, 나머지 화살표 크기 비율
         [SerializeField] private Color _arrowCurrentColor = new Color(0.910f, 0.439f, 0.251f, 1f);
         [SerializeField] private Color _arrowIdleColor = new Color(1f, 1f, 1f, 0.55f);
@@ -47,7 +49,7 @@ namespace Pioneer.UI
         // 크기가 목표로 다가가는 빠르기 (클수록 빠름)
         [SerializeField] private float _arrowScaleSpeed = 18f;
         private readonly float[] _arrowScales = { 1f, 1f, 1f, 1f };
-        // 화살표 윤곽선 (밝은 바닥 위에서도 보이게). 윤곽선 그림(icon_caret_outline)을 넣으면 그 그림을 화살표 위에 겹쳐 꼭짓점까지 깔끔하게 그린다.
+        // 화살표 윤곽선 (밝은 바닥 위에서도 보이게). 윤곽선 그림(icon_chevron_arrow_outline)을 넣으면 그 그림을 화살표 위에 겹쳐 꼭짓점까지 깔끔하게 그린다.
         // 비워 두면 Unity Outline 효과를 쓴다 (꼭짓점에 틈이 생길 수 있다)
         [SerializeField] private Sprite _arrowOutlineSprite;
         [SerializeField] private Color _arrowOutlineColor = Color.black;
@@ -201,7 +203,7 @@ namespace Pioneer.UI
                 : new Vector3(across * unit, along * unit, 1f);
             if (arrow.image != null) arrow.image.color = isCurrent || isHover ? _arrowCurrentColor : _arrowIdleColor;
 
-            Place(rect, anchor.Position, Vector2.zero);
+            Place(rect, Vector2.LerpUnclamped(anchor.Origin, anchor.Position, _arrowDistanceRatio), Vector2.zero);
         }
 
         // 선택된 칸 왼쪽에 삭제, 위에 이동, 회전할 수 있으면 오른쪽에 회전 아이콘을 보인다 (탭 이동 모드면 이동 아이콘 강조)

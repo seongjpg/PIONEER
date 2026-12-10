@@ -1,6 +1,8 @@
 ﻿// 역할: 월드 선택 화면 v3 (명세 4장). 카드 한 장을 화면 좌우 탭이나 가로 스와이프로 넘기고(끝에서 반대쪽으로), 열린 카드를 탭하면 공을 내보낸 뒤 알린다.
 // 의존: WorldCardView, UITween, CanvasGroup, EventSystem (입력을 이벤트로 TitleUIController에 알린다)
 // 입력: 화면 폭의 왼쪽 1/3 탭 = 이전, 오른쪽 1/3 탭 = 다음, 왼쪽으로 스와이프 = 다음, 오른쪽 = 이전 (사용자 결정 2026-11-14, 화살표 대신).
+//       스와이프는 끄는 동안 카드가 손가락을 따라오고 옆 월드 카드와 배경색이 같이 따라온다(사용자 결정 2026-11-30).
+//       놓을 때 _swipeDistance 이상 끌었거나 빠르게 튕겼으면 끝까지 넘기고, 아니면 제자리로 돌아온다.
 //       탭과 스와이프는 이 화면의 배경 Image가 받은 이벤트가 이 컴포넌트까지 올라와서 처리된다. 화살표 버튼 칸은 비워도 된다.
 //       좌우 꺾쇠 화살표(요청 2026-11-30): 넘길 수 있다는 표시. 애니메이션 없이 고정이고, 월드가 하나면 숨긴다.
 // 비고: 카드 수와 내용(번호, 열림)은 Controller가 BuildCards·SetCard로 준다. 카드 오브젝트는 두 장만 만들어 번갈아 쓴다.
@@ -19,13 +21,20 @@ namespace Pioneer.UI
 {
     // 월드 선택 View
     [RequireComponent(typeof(CanvasGroup))]
-    public class WorldSelectView : MonoBehaviour, IPointerClickHandler, IDragHandler, IEndDragHandler
+    public class WorldSelectView : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         // 카드 한 장의 표시 내용
         private struct CardData
         {
             public int Number;
             public bool Unlocked;
+        }
+
+        // 배경색과 빛 색 한 쌍
+        private struct ThemeColors
+        {
+            public Color Background;
+            public Color Glow;
         }
 
         [SerializeField] private Button _backButton;
@@ -50,7 +59,8 @@ namespace Pioneer.UI
 
         [Header("넘기기 입력")]
         [SerializeField, Range(0.1f, 0.5f), Tooltip("화면 폭에서 왼쪽·오른쪽 탭 영역이 차지하는 비율")] private float _sideTapRatio = 1f / 3f;
-        [SerializeField, Tooltip("넘기기로 인정할 가로 스와이프 거리 (Canvas 단위)")] private float _swipeDistance = 60f;
+        [SerializeField, Tooltip("넘기기로 인정할 가로 스와이프 거리 (Canvas 단위). 덜 끌고 놓으면 제자리로 돌아온다")] private float _swipeDistance = 60f;
+        [SerializeField, Tooltip("이 속도(Canvas 단위/초) 이상으로 튕기면 짧게 끌어도 넘긴다")] private float _flickSpeed = 900f;
 
         private readonly List<CardData> _data = new List<CardData>();
         private CanvasGroup _canvasGroup;
@@ -63,6 +73,13 @@ namespace Pioneer.UI
         private bool _isLeaving;
         private Coroutine _slideRoutine;
         private Coroutine _ballRoutine;
+        // 손가락으로 끄는 중인 넘김 상태 (방향 +1 다음, −1 이전, 0 아직 없음)
+        private bool _isDragging;
+        private int _dragDirection;
+        private int _dragNextWorld;
+        private bool _dragThemed;
+        private ThemeColors _dragThemeFrom;
+        private ThemeColors _dragThemeTo;
 
         public event Action<int> WorldSelected;
         public event Action BackClicked;
@@ -111,27 +128,147 @@ namespace Pioneer.UI
         // 화면 왼쪽·오른쪽 영역 탭: 이전·다음 월드 (가운데는 카드 버튼이 먼저 받는다)
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (eventData.dragging || Screen.width <= 0) return;
+            if (eventData.dragging || _isDragging || Screen.width <= 0) return;
 
             float x = eventData.position.x / Screen.width;
             if (x < _sideTapRatio) Slide(-1);
             else if (x > 1f - _sideTapRatio) Slide(1);
         }
 
-        // 끌기를 받기 위해 필요하다 (위치는 놓을 때 계산한다)
-        public void OnDrag(PointerEventData eventData)
+        // 끌기 시작: 가로로 끄는 경우에만 카드를 손가락에 붙인다 (세로 끌기는 무시)
+        public void OnBeginDrag(PointerEventData eventData)
         {
+            _isDragging = false;
+            if (_isLeaving || _data.Count <= 1 || _currentCard == null || _spareCard == null) return;
+            Vector2 delta = eventData.position - eventData.pressPosition;
+            if (Mathf.Abs(delta.x) < Mathf.Abs(delta.y)) return;
+
+            FinishSlide();
+            _isDragging = true;
+            _dragDirection = 0;
+            _dragThemeFrom = CurrentThemeColors();
         }
 
-        // 스와이프: 가로로 충분히 끌었으면 왼쪽으로 민 경우 다음, 오른쪽이면 이전 월드
+        // 끄는 중: 현재 카드가 손가락을 따라가고, 끄는 반대쪽에서 옆 월드 카드가 같이 따라온다 (배경색도 그만큼 섞인다)
+        public void OnDrag(PointerEventData eventData)
+        {
+            if (!_isDragging) return;
+            float width = CanvasWidth();
+            float dx = Mathf.Clamp((eventData.position.x - eventData.pressPosition.x) / CanvasScale(), -width, width);
+            SetDragOffset(dx);
+        }
+
+        // 놓음: 충분히 끌었거나 빠르게 튕겼으면 끝까지 넘기고, 아니면 제자리로 돌아온다
         public void OnEndDrag(PointerEventData eventData)
         {
-            Vector2 delta = eventData.position - eventData.pressPosition;
-            float scale = _rootCanvas != null && _rootCanvas.scaleFactor > 0f ? _rootCanvas.scaleFactor : 1f;
-            float dx = delta.x / scale;
-            if (Mathf.Abs(dx) < _swipeDistance || Mathf.Abs(delta.x) <= Mathf.Abs(delta.y)) return;
+            if (!_isDragging) return;
+            _isDragging = false;
 
-            Slide(dx < 0f ? 1 : -1);
+            float width = CanvasWidth();
+            float dx = _currentCard.RectTransform.anchoredPosition.x;
+            float speed = eventData.delta.x / CanvasScale() / Mathf.Max(Time.unscaledDeltaTime, 0.0001f);
+            bool flick = Mathf.Abs(speed) > _flickSpeed && Mathf.Sign(speed) == Mathf.Sign(dx);
+            bool commit = _dragDirection != 0 && (Mathf.Abs(dx) >= Mathf.Min(_swipeDistance, width * 0.5f) || flick);
+
+            if (commit) CompleteSlide(_dragDirection, dx);
+            else ReturnFromDrag(dx);
+        }
+
+        // 끄는 거리(dx, Canvas 단위)에 맞춰 두 카드 위치와 테마 색을 정한다. 끄는 방향이 바뀌면 옆 카드 내용을 바꾼다
+        private void SetDragOffset(float dx)
+        {
+            float width = CanvasWidth();
+            int direction = dx < 0f ? 1 : dx > 0f ? -1 : _dragDirection;
+            if (direction != 0 && direction != _dragDirection)
+            {
+                _dragDirection = direction;
+                _dragNextWorld = Wrap(_currentWorld + direction);
+                Fill(_spareCard, _dragNextWorld);
+                _spareCard.gameObject.SetActive(true);
+                _dragThemed = TryGetThemeColors(_dragNextWorld, out _dragThemeTo.Background, out _dragThemeTo.Glow);
+            }
+
+            _currentCard.RectTransform.anchoredPosition = new Vector2(Mathf.Round(dx), 0f);
+            if (_dragDirection == 0) return;
+            _spareCard.RectTransform.anchoredPosition = new Vector2(Mathf.Round(dx + _dragDirection * width), 0f);
+            if (_dragThemed) BlendTheme(_dragThemeFrom, _dragThemeTo, width > 0f ? Mathf.Abs(dx) / width : 0f);
+        }
+
+        // 끌던 카드를 제자리로 되돌린다 (남은 거리만큼만 시간을 쓴다)
+        private void ReturnFromDrag(float fromDx)
+        {
+            float width = CanvasWidth();
+            int direction = _dragDirection;
+            ThemeColors themeFrom = _dragThemeFrom;
+            ThemeColors themeTo = _dragThemeTo;
+            bool themed = _dragThemed;
+            float duration = _slideDuration * (width > 0f ? Mathf.Abs(fromDx) / width : 0f);
+            _slideRoutine = UITween.Play(this, duration, UIEase.EaseOut, t =>
+            {
+                float dx = Mathf.LerpUnclamped(fromDx, 0f, t);
+                _currentCard.RectTransform.anchoredPosition = new Vector2(Mathf.Round(dx), 0f);
+                if (direction != 0) _spareCard.RectTransform.anchoredPosition = new Vector2(Mathf.Round(dx + direction * width), 0f);
+                if (themed) BlendTheme(themeFrom, themeTo, width > 0f ? Mathf.Abs(dx) / width : 0f);
+            }, () =>
+            {
+                _slideRoutine = null;
+                _spareCard.gameObject.SetActive(false);
+                ApplyTheme(_currentWorld);
+            });
+        }
+
+        // 끈 위치에서 넘김을 끝까지 마친다 (현재 카드는 화면 밖으로, 옆 카드는 가운데로)
+        private void CompleteSlide(int direction, float fromDx)
+        {
+            float width = CanvasWidth();
+            WorldCardView outgoing = _currentCard;
+            WorldCardView incoming = _spareCard;
+            ThemeColors themeFrom = _dragThemeFrom;
+            ThemeColors themeTo = _dragThemeTo;
+            bool themed = _dragThemed;
+            float start = Mathf.Abs(fromDx) / Mathf.Max(width, 1f);
+
+            _currentCard = incoming;
+            _spareCard = outgoing;
+            _currentWorld = _dragNextWorld;
+
+            float duration = _slideDuration * (1f - start);
+            _slideRoutine = UITween.Play(this, duration, UIEase.EaseOut, t =>
+            {
+                float progress = Mathf.LerpUnclamped(start, 1f, t);
+                float dx = -direction * progress * width;
+                outgoing.RectTransform.anchoredPosition = new Vector2(Mathf.Round(dx), 0f);
+                incoming.RectTransform.anchoredPosition = new Vector2(Mathf.Round(dx + direction * width), 0f);
+                if (themed) BlendTheme(themeFrom, themeTo, progress);
+            }, () =>
+            {
+                _slideRoutine = null;
+                outgoing.gameObject.SetActive(false);
+                incoming.RectTransform.anchoredPosition = Vector2.zero;
+                ApplyTheme(_currentWorld);
+            });
+        }
+
+        // 지금 배경색과 빛 색
+        private ThemeColors CurrentThemeColors()
+        {
+            return new ThemeColors
+            {
+                Background = _background != null ? _background.color : Color.white,
+                Glow = _glow != null ? _glow.color : Color.clear,
+            };
+        }
+
+        // 두 테마 색을 t(0~1)만큼 섞어 배경과 빛에 칠한다
+        private void BlendTheme(ThemeColors from, ThemeColors to, float t)
+        {
+            if (_background != null) _background.color = Color.Lerp(from.Background, to.Background, t);
+            if (_glow != null) _glow.color = Color.Lerp(from.Glow, to.Glow, t);
+        }
+
+        private float CanvasScale()
+        {
+            return _rootCanvas != null && _rootCanvas.scaleFactor > 0f ? _rootCanvas.scaleFactor : 1f;
         }
 
         // 월드 수만큼 카드 내용 칸을 준비한다
@@ -195,7 +332,7 @@ namespace Pioneer.UI
         // direction(+1 다음, −1 이전)으로 카드를 넘긴다. 끝에서는 반대쪽으로 돌아간다
         private void Slide(int direction)
         {
-            if (_isLeaving || _data.Count <= 1 || _currentCard == null || _spareCard == null) return;
+            if (_isLeaving || _isDragging || _data.Count <= 1 || _currentCard == null || _spareCard == null) return;
             FinishSlide();
 
             int nextWorld = Wrap(_currentWorld + direction);
@@ -237,6 +374,14 @@ namespace Pioneer.UI
         // 진행 중인 넘김을 끝 상태(새 카드 가운데, 나간 카드 숨김, 새 월드 색)로 보낸다
         private void FinishSlide()
         {
+            // 끄는 도중에 끝내야 하면(화면 숨김 등) 카드를 제자리로 돌린다
+            if (_isDragging)
+            {
+                _isDragging = false;
+                if (_currentCard != null) _currentCard.RectTransform.anchoredPosition = Vector2.zero;
+                if (_spareCard != null) _spareCard.gameObject.SetActive(false);
+                ApplyTheme(_currentWorld);
+            }
             if (_slideRoutine == null) return;
             UITween.Stop(this, ref _slideRoutine);
             if (_currentCard != null) _currentCard.RectTransform.anchoredPosition = Vector2.zero;

@@ -411,10 +411,8 @@ namespace Pioneer.Validation.Sim
                 switch (def.Kind)
                 {
                     case SimKind.Laser:
-                        f = Math.Min(f, LineInfluence(reads, x, y, def.DirX, def.DirY, true));
-                        break;
                     case SimKind.Wind:
-                        f = Math.Min(f, LineInfluence(reads, x, y, def.DirX, def.DirY, false));
+                        f = Math.Min(f, LineInfluence(reads, x, y, def.DirX, def.DirY));
                         break;
                     case SimKind.Shift:
                         f = Math.Min(f, Read(reads, _engine.CellIndex(x + def.DirX, y + def.DirY)));
@@ -433,14 +431,12 @@ namespace Pioneer.Validation.Sim
                 return key >= 0 && key < reads.Length ? reads[key] : SimEngine.Never;
             }
 
-            private int LineInfluence(int[] reads, int x, int y, int dx, int dy, bool tileBounds)
+            private int LineInfluence(int[] reads, int x, int y, int dx, int dy)
             {
                 if (dx == 0 && dy == 0) return SimEngine.Never;
                 int f = SimEngine.Never;
-                for (int cx = x + dx, cy = y + dy; ; cx += dx, cy += dy)
+                for (int cx = x + dx, cy = y + dy; _engine.IsInsideMap(cx, cy); cx += dx, cy += dy)
                 {
-                    bool inside = tileBounds ? _engine.IsInsideTiles(cx, cy) : _engine.IsInsideMap(cx, cy);
-                    if (!inside) break;
                     f = Math.Min(f, Read(reads, _engine.CellIndex(cx, cy)));
                 }
                 return f;

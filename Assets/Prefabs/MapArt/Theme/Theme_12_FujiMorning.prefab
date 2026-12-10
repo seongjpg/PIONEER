@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3468710101637950207
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3665747746862034813}
+  - component: {fileID: 8449897533001181900}
+  m_Layer: 0
+  m_Name: Theme_12_FujiMorning
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3665747746862034813
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3468710101637950207}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8449897533001181900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3468710101637950207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dae447dc921547329a509484149607cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _materials:
+  - Source: {fileID: 2100000, guid: 27e74454f1cb92d48b26b7cf086fda10, type: 2}
+    Target: {fileID: 2100000, guid: c9f30e1623816e847a478259da860eb9, type: 2}
+  - Source: {fileID: 2100000, guid: b328cb40b07efc649b4f26cd1ea6968c, type: 2}
+    Target: {fileID: 2100000, guid: d8fdcfc21f0e6fd4aa2dc06dce5195d5, type: 2}
+  - Source: {fileID: 2100000, guid: 05423d6e8146dcf44b5a418e3598a2a2, type: 2}
+    Target: {fileID: 2100000, guid: d8fdcfc21f0e6fd4aa2dc06dce5195d5, type: 2}
+  - Source: {fileID: 2100000, guid: 15b181fc9de47d8409592d10fb3845ba, type: 2}
+    Target: {fileID: 2100000, guid: d8fdcfc21f0e6fd4aa2dc06dce5195d5, type: 2}
+  - Source: {fileID: 2100000, guid: 3e601f85542a1644fb01416646055c59, type: 2}
+    Target: {fileID: 2100000, guid: d8fdcfc21f0e6fd4aa2dc06dce5195d5, type: 2}
+  - Source: {fileID: 2100000, guid: 30f1b0be392de09438f3fdcea958b262, type: 2}
+    Target: {fileID: 2100000, guid: d8fdcfc21f0e6fd4aa2dc06dce5195d5, type: 2}
+  - Source: {fileID: 2100000, guid: 0ccbefac83b962044948ce4ee76bf5ee, type: 2}
+    Target: {fileID: 2100000, guid: cefac15c96c98af4bac132d24378538e, type: 2}
+  - Source: {fileID: 2100000, guid: 8d57228ae61be794687d2266e786b9dc, type: 2}
+    Target: {fileID: 2100000, guid: cefac15c96c98af4bac132d24378538e, type: 2}
+  - Source: {fileID: 2100000, guid: 8a6e82fb4ee16324c969de5867a97339, type: 2}
+    Target: {fileID: 2100000, guid: cefac15c96c98af4bac132d24378538e, type: 2}
+  - Source: {fileID: 2100000, guid: b76d61fa6cb300b4c8344090f26e5286, type: 2}
+    Target: {fileID: 2100000, guid: 1ed6431f9cd56e646b390113900e282d, type: 2}
+  - Source: {fileID: 2100000, guid: b9c7e6edb0be9a0419eacc70f785a095, type: 2}
+    Target: {fileID: 2100000, guid: 1ed6431f9cd56e646b390113900e282d, type: 2}
+  - Source: {fileID: 2100000, guid: 5d17eee8d7649c74d848ebfe75d6c09b, type: 2}
+    Target: {fileID: 2100000, guid: 1ed6431f9cd56e646b390113900e282d, type: 2}
+  - Source: {fileID: 2100000, guid: f571e97c45528054dbc396236b5d8076, type: 2}
+    Target: {fileID: 2100000, guid: 31c35a2f04bb5e444bd400da84240645, type: 2}
+  - Source: {fileID: 2100000, guid: a9f4dfbbbc3bdfd41ae8aea4ae5abb0d, type: 2}
+    Target: {fileID: 2100000, guid: 31c35a2f04bb5e444bd400da84240645, type: 2}
+  - Source: {fileID: 2100000, guid: d90fec51d60e533498e469a4858eb7a4, type: 2}
+    Target: {fileID: 2100000, guid: 31c35a2f04bb5e444bd400da84240645, type: 2}
+  - Source: {fileID: 2100000, guid: ea12c3d98ee01994aaa483002e5429b0, type: 2}
+    Target: {fileID: 2100000, guid: 7e1aac26b16fcba40bf53c50ae94abcb, type: 2}
+  - Source: {fileID: 2100000, guid: d5d145bf4316d474e9558559262424e5, type: 2}
+    Target: {fileID: 2100000, guid: 7e1aac26b16fcba40bf53c50ae94abcb, type: 2}
+  - Source: {fileID: 2100000, guid: 5e1e54f3283d6da4eb2a8b617b2209e3, type: 2}
+    Target: {fileID: 2100000, guid: 7e1aac26b16fcba40bf53c50ae94abcb, type: 2}
+  - Source: {fileID: 2100000, guid: 7ebdf718362d39343ac7b62b3e1b98b4, type: 2}
+    Target: {fileID: 2100000, guid: f4b80d7773e44424d8fb63c752b90e1a, type: 2}
+  - Source: {fileID: 2100000, guid: 8970e01c86c90c04ca210d2ed02b47cf, type: 2}
+    Target: {fileID: 2100000, guid: 672a92df23d26cc4984672d39de6c19c, type: 2}
+  - Source: {fileID: 2100000, guid: 54550b9d4f123d84ab28829e643d595c, type: 2}
+    Target: {fileID: 2100000, guid: 7d65b31ec284d5a438d03bef481bd9ef, type: 2}
+  - Source: {fileID: 2100000, guid: bdb9a0cb5e55c364494d396388d688e4, type: 2}
+    Target: {fileID: 2100000, guid: 3c839d4429413f94ca8c6efc93e73004, type: 2}
+  - Source: {fileID: 2100000, guid: 99d032e9f48d4d04ca48d4b239feb1fa, type: 2}
+    Target: {fileID: 2100000, guid: 7d212a4c11e4f3443b478704589b0326, type: 2}
+  - Source: {fileID: 2100000, guid: 90c36d98b2c0514c9a62c39df0772bca, type: 2}
+    Target: {fileID: 2100000, guid: 7cfcc7fcd3d98be42b3bba4dc333cb71, type: 2}
+  - Source: {fileID: 2100000, guid: 2254df60651614b44ad650d94e99828d, type: 2}
+    Target: {fileID: 2100000, guid: d43051297eda387408d09d1340c300da, type: 2}
+  - Source: {fileID: 2100000, guid: 3aeaabaad4db5c41a0803984879de9c5, type: 2}
+    Target: {fileID: 2100000, guid: afd9a0695de12034e9aa0b2237d2983e, type: 2}
+  - Source: {fileID: 2100000, guid: 5bbc4c97028c0d04083c4e72bf345878, type: 2}
+    Target: {fileID: 2100000, guid: 6944f70efd1b2ff4ebe9131d5ac0a2c4, type: 2}
+  - Source: {fileID: 2100000, guid: 2b558ca4bd0e5d74da2b9be1299468bd, type: 2}
+    Target: {fileID: 2100000, guid: 88b1ec07d138baa468f69c45353d546f, type: 2}
+  - Source: {fileID: 2100000, guid: 59ae9c54555f6d4429c6bcf536789e38, type: 2}
+    Target: {fileID: 2100000, guid: 0d3ed06f9f450f04c90b7ff47e5f29b7, type: 2}
+  - Source: {fileID: 2100000, guid: 117c183b22c8214428c59b0f70a4c415, type: 2}
+    Target: {fileID: 2100000, guid: 9b1fd8748a0943d4c95d5a088978c798, type: 2}
+  _overrideBackground: 1
+  _background: {r: 0.25, g: 0.22, b: 0.31, a: 1}
+  _backdropMesh: {fileID: 4300000, guid: ada97e43bb3e0c34c921b3cd07877331, type: 2}

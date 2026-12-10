@@ -2,12 +2,14 @@
 using Pioneer.Ball;
 using Pioneer.Sound;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 namespace Pioneer.Objects
 {
     public class LaserObject : GridObject
     {
+        private static readonly int FadeRange = Shader.PropertyToID("_FadeRange");
+        private static readonly int MainTexture = Shader.PropertyToID("_MainTex");
+
         public int switchIndex = 0;
         public Vector2Int direction = Vector2Int.right;
         public GameObject beamPrefab;
@@ -17,11 +19,13 @@ namespace Pioneer.Objects
         private bool _reverse;
 
         private readonly List<GameObject> _beams = new List<GameObject>();
+        private readonly List<GridObject> _obstacles = new List<GridObject>();
         private bool _savedIsOn;
 
         public bool IsOn => isOn;
         public override bool IsSolid => true;
         internal Vector3? BeamContactPoint { get; private set; }
+        internal SpriteRenderer BeamEndFade { get; private set; }
 
         private ObjectSound _objectSound;
 
@@ -79,17 +83,20 @@ namespace Pioneer.Objects
             int freeCells = 0;
             BeamContactPoint = null;
 
-            if (!isOn && Map && GetComponentInParent<Tilemap>() is Tilemap tilemap)
+            bool firing = !isOn && Map && Mathf.Abs(step.x) + Mathf.Abs(step.y) == 1;
+            if (firing)
             {
-                BoundsInt bounds = tilemap.cellBounds;
+                BoundsInt bounds = Map.MapGrid.CellBounds;
                 if (step.x > 0) freeCells = bounds.xMax - Cell.x - 1;
                 else if (step.x < 0) freeCells = Cell.x - bounds.xMin;
                 else if (step.y > 0) freeCells = bounds.yMax - Cell.y - 1;
                 else freeCells = Cell.y - bounds.yMin;
+                freeCells = Mathf.Max(0, freeCells);
 
-                foreach (GridObject other in Map.GetComponentsInChildren<GridObject>())
+                Map.GetComponentsInChildren(false, _obstacles);
+                foreach (GridObject other in _obstacles)
                 {
-                    if (!other.IsSolid) continue;
+                    if (!other.BlocksLaser) continue;
                     Vector3Int offset = other.Cell - Cell;
                     if (offset.z != 0) continue;
                     if (step.x != 0 && offset.y != 0) continue;
@@ -120,6 +127,38 @@ namespace Pioneer.Objects
                 Destroy(beam);
                 _beams.RemoveAt(last);
             }
+
+            RefreshEndFade(firing && !BeamContactPoint.HasValue, freeCells + 0.5f);
+        }
+
+        private void RefreshEndFade(bool visible, float boundary)
+        {
+            if (!visible)
+            {
+                if (BeamEndFade) BeamEndFade.enabled = false;
+                return;
+            }
+
+            if (!BeamEndFade)
+            {
+                if (!beamPrefab || !beamPrefab.TryGetComponent<LaserBeam>(out var template) ||
+                    !template.EndFadePrefab || !template.EndFadePrefab.sprite) return;
+
+                BeamEndFade = Instantiate(template.EndFadePrefab, transform, false);
+                Sprite sprite = BeamEndFade.sprite;
+                Bounds bounds = sprite.bounds;
+                var properties = new MaterialPropertyBlock();
+                BeamEndFade.GetPropertyBlock(properties);
+                properties.SetTexture(MainTexture, sprite.texture);
+                properties.SetVector(FadeRange, new Vector4(bounds.min.x, 1f / bounds.size.x, 0f, 0f));
+                BeamEndFade.SetPropertyBlock(properties);
+            }
+
+            var fadeTransform = BeamEndFade.transform;
+            Vector3 position = fadeTransform.localPosition;
+            position.x = boundary - BeamEndFade.sprite.bounds.min.x * fadeTransform.localScale.x;
+            fadeTransform.localPosition = position;
+            BeamEndFade.enabled = true;
         }
     }
 }
