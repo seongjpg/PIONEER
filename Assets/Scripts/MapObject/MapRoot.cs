@@ -15,6 +15,8 @@ namespace Pioneer.Objects
         [SerializeField] private Tilemap _objectTilemap;
         [SerializeField] private PlacementInventory _inventory;
         [SerializeField] private BoundsInt _cellBounds;
+        [Tooltip("Optional tilemap defining the placement area. Leave empty to use Cell Bounds.")]
+        [SerializeField] private Tilemap _placementArea;
 
         private MapGrid _mapGrid;
         private readonly List<GridObject> _objects = new List<GridObject>();
@@ -27,7 +29,7 @@ namespace Pioneer.Objects
         {
             get
             {
-                if (_mapGrid == null) _mapGrid = new MapGrid(_grid, _objectTilemap, _cellBounds);
+                if (_mapGrid == null) _mapGrid = new MapGrid(_grid, _objectTilemap, _cellBounds, _placementArea);
                 return _mapGrid;
             }
         }

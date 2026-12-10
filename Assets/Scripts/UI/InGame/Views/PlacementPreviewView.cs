@@ -166,7 +166,8 @@ namespace Pioneer.UI
                 for (int x = bounds.xMin; x < bounds.xMax; x++)
                 {
                     Vector3Int cell = new Vector3Int(x, y, bounds.zMin);
-                    if (!IsBorder(_mapGrid.GetTile(cell))) _floorCells.Add(cell);
+                    if (_mapGrid.IsInPlacementArea(cell) && !IsBorder(_mapGrid.GetTile(cell)))
+                        _floorCells.Add(cell);
                 }
             }
 
