@@ -16,6 +16,8 @@ namespace Pioneer.Objects
         [SerializeField, FormerlySerializedAs("clockwise")] private bool isSlash = true;
         private ObjectSound objectSound;
 
+        internal override bool BlocksLaser => true;
+
         // 소리 컴포넌트를 찾는다
         public void Awake()
         {

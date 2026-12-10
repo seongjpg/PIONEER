@@ -154,7 +154,7 @@ namespace Pioneer.Validation.Sim
         public int MinY;
         public int MaxX;
         public int MaxY;
-        public int TileMinX;           // 오브젝트 Tilemap.cellBounds (레이저 빔 길이에 쓰인다)
+        public int TileMinX;           // 오브젝트 Tilemap.cellBounds
         public int TileMinY;
         public int TileMaxX;
         public int TileMaxY;
