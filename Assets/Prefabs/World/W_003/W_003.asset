@@ -49,3 +49,18 @@ MonoBehaviour:
     _mapSceneName: M_003_7
     _spawnCell: {x: 6, y: -5, z: 0}
     _bgmClip: {fileID: 0}
+  - _mapId: 00308
+    _mapScene: {fileID: 102900000, guid: 8205f075544d41b3952d4b2028306bec, type: 3}
+    _mapSceneName: M_003_8
+    _spawnCell: {x: 6, y: -6, z: 0}
+    _bgmClip: {fileID: 0}
+  - _mapId: 00309
+    _mapScene: {fileID: 102900000, guid: 1da1988c38664a5aacc92375d096e1aa, type: 3}
+    _mapSceneName: M_003_9
+    _spawnCell: {x: 7, y: -3, z: 0}
+    _bgmClip: {fileID: 0}
+  - _mapId: 00310
+    _mapScene: {fileID: 102900000, guid: 9cabdfb115f64547b7397da3aa5df4d2, type: 3}
+    _mapSceneName: M_003_10
+    _spawnCell: {x: 6, y: -5, z: 0}
+    _bgmClip: {fileID: 0}

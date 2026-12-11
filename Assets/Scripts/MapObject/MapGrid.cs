@@ -13,15 +13,17 @@ namespace Pioneer.Objects
         private readonly Grid _grid;
         private readonly Tilemap _objectTilemap;
         private readonly BoundsInt _cellBounds;
+        private readonly Tilemap _placementArea;
         private Vector3Int _spawnCell;
         private bool _hasSpawnCell;
 
         // 맵의 Grid, 오브젝트 Tilemap, 칸 범위를 받아 만든다
-        public MapGrid(Grid grid, Tilemap objectTilemap, BoundsInt cellBounds)
+        public MapGrid(Grid grid, Tilemap objectTilemap, BoundsInt cellBounds, Tilemap placementArea = null)
         {
             _grid = grid;
             _objectTilemap = objectTilemap;
             _cellBounds = cellBounds;
+            _placementArea = placementArea;
         }
 
         public BoundsInt CellBounds => _cellBounds;
@@ -87,9 +89,14 @@ namespace Pioneer.Objects
         }
 
         // 플레이어 배치 전용 판정. 공·빔·바람·이동 블록의 이동 판정에는 사용하지 않는다.
+        public bool IsInPlacementArea(Vector3Int cell)
+        {
+            return IsInside(cell) && (_placementArea == null || _placementArea.HasTile(cell));
+        }
+
         public bool CanPlace(Vector3Int cell)
         {
-            return IsInside(cell) && !IsSpawnCell(cell) && !_objectTilemap.HasTile(cell);
+            return IsInPlacementArea(cell) && !IsSpawnCell(cell) && !_objectTilemap.HasTile(cell);
         }
     }
 }
